@@ -1,4 +1,5 @@
-import {quizzes,questions,getDifficulty} from './data.js?v=46';
+import {questionTitle, previousYearTitle, yearTitle} from './question-title.js';
+import {quizzes,questions,getDifficulty} from './data.js?v=52';
 import {filmQuestions} from './film-data.js?v=31';
 const KEY='quizhub-save-v1'; // Behold gamle spillere og lagrede poeng ved oppdatering
 // Separat historikk: beholdes også når spillere og poengtavle nullstilles.
@@ -8,13 +9,13 @@ try { const loaded=JSON.parse(localStorage.getItem(HISTORY_KEY)||'{}'); if(loade
 function questionKey(type,q){
  // Identisk spørsmål i Allmennquiz, Geografi og Sport får felles identitet.
  const shared=['general','geography','sports'].includes(type)&&q.category&&q.question;
- const identity=[shared?'knowledge':type,q.question||'',q.answer||'',q.spotify||'',...(q.clues||[])].join('\u001f');
+ const identity=[shared?'knowledge':type,(q.yearClues && q.question === yearTitle ? previousYearTitle : q.question)||'',q.answer||'',q.spotify||'',...(q.clues||[])].join('\u001f');
  let a=2166136261,b=5381;
  for(let i=0;i<identity.length;i++){const c=identity.charCodeAt(i);a=Math.imul(a^c,16777619);b=Math.imul(b,33)^c;}
  return (shared?'knowledge':type)+':'+(a>>>0).toString(36)+':'+(b>>>0).toString(36);
 }
 function legacyQuestionKey(type,q){
- const identity=[type,q.question||'',q.answer||'',q.spotify||'',...(q.clues||[])].join('\u001f');
+ const identity=[type,(q.yearClues && q.question === yearTitle ? previousYearTitle : q.question)||'',q.answer||'',q.spotify||'',...(q.clues||[])].join('\u001f');
  let a=2166136261,b=5381;
  for(let i=0;i<identity.length;i++){const c=identity.charCodeAt(i);a=Math.imul(a^c,16777619);b=Math.imul(b,33)^c;}
  return type+':'+(a>>>0).toString(36)+':'+(b>>>0).toString(36);
@@ -162,13 +163,13 @@ function play(){let q=active();if(!q)return `<h2>Ingen flere spørsmål</h2><but
  }else if(type==='film'){
   content+=`<span class="pill">${q.format==='quote'?'💬 Filmsitat':'🎭 Andre roller'}</span>`;
   if(q.format==='quote'){content+=`<p class="muted">Hvilken film kommer denne replikken fra?</p><blockquote class="film-quote">«${esc(q.quote)}»</blockquote>`;}
-  else {content+=`<h2 class="open-question">${esc(q.question)}</h2><p class="muted">Navnene tilhører roller skuespillerne har spilt i andre filmer. Hvilken film beskrives?</p>`;}
+  else {content+=`<h2 class="open-question">${esc(questionTitle(q))}</h2><p class="muted">Navnene tilhører roller skuespillerne har spilt i andre filmer. Hvilken film beskrives?</p>`;}
   content+=`<p class="tiny">Skriv svaret på papir. Fasit og rollekoblinger kommer når du trykker «Vis fasit».</p>`;
  }else if(type==='career'){
   content+=`<p class="muted">Hvilken spiller har denne karrieren?</p>`;
   content+=`<div class="career-kits">${q.clues.map((club,i)=>jersey(club,i)).join('<span class="kit-arrow" aria-hidden="true">→</span>')}</div>`;
  }else if(['general','geography','sports'].includes(type)){
-  content+=`<h2 class="open-question">${esc(q.question)}</h2>`;
+  content+=`<h2 class="open-question">${esc(questionTitle(q))}</h2>`;
   if(q.yearClues){
     content+=`<p class="muted">Alle fem hendelsene vises med en gang. Fasit er skjult til alle har svart.</p>`;
     content+=q.yearClues.map((c,i)=>`<div class="clue"><strong>Hendelse ${i+1}</strong><p style="margin:6px 0 0">${esc(c)}</p></div>`).join('');
@@ -177,7 +178,7 @@ function play(){let q=active();if(!q)return `<h2>Ingen flere spørsmål</h2><but
     if(q.yearRange)content+=`<p class="tiny">Alle hele årstall innenfor personens levetid er riktige.</p>`;
   }
  }else{
- content+=`<p class="sub">Spill låten uten å vise tittelen til deltakerne. Fasit ligger bak knappen.</p><a class="btn secondary" href="${esc(q.spotify)}" target="_blank" rel="noopener noreferrer" style="display:inline-block;text-decoration:none">🎵 Åpne låten i Spotify</a><h2>Bonusspørsmål (1 poeng)</h2><p>${esc(q.question)}</p><p class="tiny">1 poeng for riktig artist og låt, og 1 poeng for bonusspørsmålet (maks 2). Skriv svarene på papir før du viser fasit.</p>`;
+ content+=`<p class="sub">Spill låten uten å vise tittelen til deltakerne. Fasit ligger bak knappen.</p><a class="btn secondary" href="${esc(q.spotify)}" target="_blank" rel="noopener noreferrer" style="display:inline-block;text-decoration:none">🎵 Åpne låten i Spotify</a><h2>Bonusspørsmål (1 poeng)</h2><p>${esc(questionTitle(q))}</p><p class="tiny">1 poeng for riktig artist og låt, og 1 poeng for bonusspørsmålet (maks 2). Skriv svarene på papir før du viser fasit.</p>`;
  }
  content+=`<div class="actions"><button class="btn ${state.revealed?'good':''}" data-action="reveal">${state.revealed?'✓ Fasit vises':'👁 Vis fasit'}</button></div>`;
  if(state.revealed){
@@ -198,7 +199,7 @@ function resetQuestion(){state.index=0;state.revealed=false;state.clue=0;state.s
 function dispatch(action,el){switch(action){
  case 'live': {
   app.innerHTML=header()+'<main class="online-layout"><h1 class="heading">Live flerspiller</h1><p>Åpner flerspillermodusen …</p></main>';
-  import('./live.js?v=46').then(m=>m.startLive()).catch(e=>{
+  import('./live.js?v=52').then(m=>m.startLive()).catch(e=>{
     console.error(e);app.innerHTML=header()+'<main class="online-layout"><h1>Kunne ikke åpne live quiz</h1><div class="panel"><p>'+esc(e.message)+'</p><button class="btn" data-action="home">Tilbake</button></div></main>';
   });
   break;
@@ -206,7 +207,7 @@ function dispatch(action,el){switch(action){
  case 'online': {
   // Vis respons med én gang. Også nettverks-/importfeil må være synlige.
   app.innerHTML = header() + `<main class="online-layout"><h1 class="heading">Utfordre venner</h1><div class="panel"><p role="status">Åpner online-utfordringer …</p></div></main>`;
-  import('./online.js?v=51').then(module=>module.startOnline()).catch(error=>{
+  import('./online.js?v=52').then(module=>module.startOnline()).catch(error=>{
     console.error('QuizHub: kunne ikke starte online-modus',error);
     const message=esc(error?.message||'Ukjent feil');
     app.innerHTML=header()+`<main class="online-layout"><h1 class="heading">Online-utfordringer kunne ikke åpnes</h1><div class="panel"><p>Nettsiden klarte ikke å laste inn online-delen.</p><p class="notice" role="alert">Feil: ${message}</p><p>Kontroller at <code>online.js</code> og <code>config.js</code> ligger på GitHub og at Firebase er tilgjengelig.</p><div class="actions"><button class="btn" data-action="online">Prøv igjen</button><button class="btn secondary" data-action="home">Tilbake</button></div></div></main>`;

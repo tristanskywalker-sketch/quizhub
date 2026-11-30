@@ -1,5 +1,6 @@
+import {questionTitle} from './question-title.js';
 import {FIREBASE_CONFIG} from './config.js';
-import {questions} from './data.js?v=46';
+import {questions} from './data.js?v=52';
 import {checkOpenAnswer} from './answer-check.js';
 import {initializeApp,getApps,getApp} from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js';
 import {getAuth,onAuthStateChanged} from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js';
@@ -55,7 +56,7 @@ function render(){
   return '<div class="ol-answer"><span><strong>'+esc(p.name)+':</strong> '+esc(r?.value||'–')+' · '+verdict+'</span>'+
    (host&&r?'<span class="ol-manual">'+btn('Godkjenn','approve','data-player="'+esc(p.uid)+'"')+btn('Avvis','reject','data-player="'+esc(p.uid)+'" class="btn secondary"')+'</span>':'')+'</div>';
  }).join('');
- layout(roomHeader()+'<div class="panel"><div class="eyebrow">Spørsmål '+(idx+1)+' av '+room.total+'</div><h2 class="open-question">'+esc(q.question)+'</h2>'+
+ layout(roomHeader()+'<div class="panel"><div class="eyebrow">Spørsmål '+(idx+1)+' av '+room.total+'</div><h2 class="open-question">'+esc(questionTitle(q))+'</h2>'+
   (q.yearClues?.length?'<ol>'+q.yearClues.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ol>':'')+
   (!room.revealed?
    '<p class="muted">'+players.filter(p=>p.submitted===idx).length+' av '+players.length+' har levert.</p>'+

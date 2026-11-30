@@ -1046,7 +1046,7 @@ export const factBank = [
     "id": "qh-bc9967a4790f"
   },
   {
-    "question": "Hvilket år skjedde dette? Åpne ledetrådene én om gangen.",
+    "question": "Hvilket år skjedde dette?",
     "answer": "1969",
     "difficulty": "medium",
     "fact": "Alle fem hendelsene fant sted i 1969.",
@@ -1062,7 +1062,7 @@ export const factBank = [
     "id": "qh-112b12a3456a"
   },
   {
-    "question": "Hvilket år skjedde dette? Åpne ledetrådene én om gangen.",
+    "question": "Hvilket år skjedde dette?",
     "answer": "1989",
     "difficulty": "medium",
     "fact": "Alle fem hendelsene fant sted i 1989.",
@@ -1078,7 +1078,7 @@ export const factBank = [
     "id": "qh-97e91ed7f65b"
   },
   {
-    "question": "Hvilket år skjedde dette? Åpne ledetrådene én om gangen.",
+    "question": "Hvilket år skjedde dette?",
     "answer": "1997",
     "difficulty": "medium",
     "fact": "Alle fem hendelsene fant sted i 1997.",
@@ -1094,7 +1094,7 @@ export const factBank = [
     "id": "qh-3475ed3d8308"
   },
   {
-    "question": "Hvilket år skjedde dette? Åpne ledetrådene én om gangen.",
+    "question": "Hvilket år skjedde dette?",
     "answer": "2001",
     "difficulty": "easy",
     "fact": "Alle fem hendelsene fant sted i 2001.",
@@ -1110,7 +1110,7 @@ export const factBank = [
     "id": "qh-3bffdb2fc895"
   },
   {
-    "question": "Hvilket år skjedde dette? Åpne ledetrådene én om gangen.",
+    "question": "Hvilket år skjedde dette?",
     "answer": "2012",
     "difficulty": "medium",
     "fact": "Alle fem hendelsene fant sted i 2012.",
@@ -1126,7 +1126,7 @@ export const factBank = [
     "id": "qh-914dd0784021"
   },
   {
-    "question": "Hvilket år skjedde dette? Åpne ledetrådene én om gangen.",
+    "question": "Hvilket år skjedde dette?",
     "answer": "2020",
     "difficulty": "easy",
     "fact": "Alle fem hendelsene fant sted i 2020.",
