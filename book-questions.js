@@ -14938,5 +14938,696 @@ export const bookQuestions = [
     "acceptedAnswers": [
       "Mickey Mouse"
     ]
+  },
+  {
+    "id": "qh-family26-33696841",
+    "question": "Hvilket land gjennomførte sin første vellykkede månelanding med Chandrayaan-3 i 2023?",
+    "answer": "India",
+    "category": "Naturvitenskap",
+    "difficulty": "medium",
+    "acceptedAnswers": []
+  },
+  {
+    "id": "qh-family26-ee01f192",
+    "question": "Hvilken planet har høyest gjennomsnittlig overflatetemperatur?",
+    "answer": "Venus",
+    "category": "Naturvitenskap",
+    "difficulty": "medium",
+    "acceptedAnswers": []
+  },
+  {
+    "id": "qh-family26-dc21a6e5",
+    "question": "På hvilken måne landet romsonden Huygens i 2005?",
+    "answer": "Titan",
+    "category": "Naturvitenskap",
+    "difficulty": "medium",
+    "acceptedAnswers": []
+  },
+  {
+    "id": "qh-family26-ef8bb243",
+    "question": "Hva het den første kvinnelige kosmonauten?",
+    "answer": "Valentina Teresjkova",
+    "category": "Naturvitenskap",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Tereshkova"
+    ]
+  },
+  {
+    "id": "qh-family26-62273386",
+    "question": "Hva heter Neptuns største måne, oppkalt etter sønnen til Poseidon og Amfitrite?",
+    "answer": "Triton",
+    "category": "Naturvitenskap",
+    "difficulty": "medium",
+    "acceptedAnswers": []
+  },
+  {
+    "id": "qh-family26-7ff4bc43",
+    "question": "Hva het romfartøyet hunden Laika fløy med i 1957?",
+    "answer": "Sputnik 2",
+    "category": "Naturvitenskap",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Sputnik II"
+    ]
+  },
+  {
+    "id": "qh-family26-cf6e2159",
+    "question": "Hvilken planet ble oppdaget i 1846 etter beregninger av Urbain Le Verrier og John Couch Adams?",
+    "answer": "Neptun",
+    "category": "Naturvitenskap",
+    "difficulty": "medium",
+    "acceptedAnswers": []
+  },
+  {
+    "id": "qh-family26-95c2dc3a",
+    "question": "Hvilken planet ble opprinnelig kalt Georgium Sidus?",
+    "answer": "Uranus",
+    "category": "Naturvitenskap",
+    "difficulty": "medium",
+    "acceptedAnswers": []
+  },
+  {
+    "id": "qh-family26-e039a39c",
+    "question": "På hvilken planet ligger Mawrth Vallis, Oxia Planum, Hypanis Valles og Aram Dorsum?",
+    "answer": "Mars",
+    "category": "Naturvitenskap",
+    "difficulty": "medium",
+    "acceptedAnswers": []
+  },
+  {
+    "id": "qh-family26-ed6ed4",
+    "question": "Hvilket himmellegeme oppdaget Clyde Tombaugh i 1930?",
+    "answer": "Pluto",
+    "category": "Naturvitenskap",
+    "difficulty": "medium",
+    "acceptedAnswers": []
+  },
+  {
+    "id": "qh-family26-1cdbabc0",
+    "question": "På hvilken planet krasjlandet romsonden Messenger i 2015?",
+    "answer": "Merkur",
+    "category": "Naturvitenskap",
+    "difficulty": "medium",
+    "acceptedAnswers": []
+  },
+  {
+    "id": "qh-family26-dbe3009f",
+    "question": "Hva fotograferte det sovjetiske romfartøyet Lunik 3 for første gang i 1959?",
+    "answer": "Månens bakside",
+    "category": "Naturvitenskap",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Baksiden av månen"
+    ]
+  },
+  {
+    "id": "qh-family26-9c8d200b",
+    "question": "Hvem var tredjemann på Apollo 11 og kretset rundt månen mens Armstrong og Aldrin landet?",
+    "answer": "Michael Collins",
+    "category": "Naturvitenskap",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Collins"
+    ]
+  },
+  {
+    "id": "qh-family26-3a679f4a",
+    "question": "Fra hvilken norsk øy ble en bærerakett skutt opp i 2025?",
+    "answer": "Andøya",
+    "category": "Norge",
+    "difficulty": "medium",
+    "acceptedAnswers": []
+  },
+  {
+    "id": "qh-family26-31a4f01c",
+    "question": "Hva heter Norges første astronaut, som var Vehicle Commander på Fram2-ferden i 2025?",
+    "answer": "Jannicke Mikkelsen",
+    "category": "Norge",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Mikkelsen"
+    ]
+  },
+  {
+    "id": "qh-family26-fee392b9",
+    "question": "Hva har vært valgspråket til norske konger siden 1905?",
+    "answer": "Alt for Norge",
+    "category": "Norge",
+    "difficulty": "medium",
+    "acceptedAnswers": []
+  },
+  {
+    "id": "qh-family26-42f61391",
+    "question": "Hvilket metall ble oppdaget på Kongsberg i 1623?",
+    "answer": "Sølv",
+    "category": "Norge",
+    "difficulty": "medium",
+    "acceptedAnswers": []
+  },
+  {
+    "id": "qh-family26-6a401dc6",
+    "question": "Raumabanen går mellom Dombås og hvilken annen by?",
+    "answer": "Åndalsnes",
+    "category": "Norge",
+    "difficulty": "medium",
+    "acceptedAnswers": []
+  },
+  {
+    "id": "qh-family26-ac8915b8",
+    "question": "Hva slags jobb forbindes Yama Wolasmal med?",
+    "answer": "Korrespondent",
+    "category": "Norge",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Journalist",
+      "NRK-korrespondent"
+    ]
+  },
+  {
+    "id": "qh-family26-340406d9",
+    "question": "I hvilken kirke giftet Olav og Märtha, Harald og Sonja samt Haakon og Mette-Marit seg?",
+    "answer": "Oslo domkirke",
+    "category": "Norge",
+    "difficulty": "medium",
+    "acceptedAnswers": []
+  },
+  {
+    "id": "qh-family26-4ff022fe",
+    "question": "Hvilket etternavn deles av Hurtigrutens far Richard, Rottefella-oppfinneren Bror og Idol-vinneren Alexander?",
+    "answer": "With",
+    "category": "Norge",
+    "difficulty": "medium",
+    "acceptedAnswers": []
+  },
+  {
+    "id": "qh-family26-580ffb9a",
+    "question": "Hvilket radioprogram erstatter Nitimen om sommeren?",
+    "answer": "Reiseradioen",
+    "category": "Norge",
+    "difficulty": "medium",
+    "acceptedAnswers": []
+  },
+  {
+    "id": "qh-family26-34851552",
+    "question": "Hvem var Norges statsminister mens Jimmy Carter var president i USA?",
+    "answer": "Odvar Nordli",
+    "category": "Norge",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Nordli"
+    ]
+  },
+  {
+    "id": "qh-family26-deaa400",
+    "question": "Hvilke to fylker ble slått sammen til Vestland i 2020?",
+    "answer": "Hordaland og Sogn og Fjordane",
+    "category": "Norge",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Sogn og Fjordane og Hordaland"
+    ]
+  },
+  {
+    "id": "qh-family26-4df3a1b9",
+    "question": "Hvem ble Norges første kvinnelige professor i rettsvitenskap i 1987 og senere første kvinnelige rektor ved Universitetet i Oslo?",
+    "answer": "Lucy Smith",
+    "category": "Norge",
+    "difficulty": "medium",
+    "acceptedAnswers": []
+  },
+  {
+    "id": "qh-family26-5a18a1e0",
+    "question": "Hvilken dato i juli feires olsok?",
+    "answer": "29. juli",
+    "category": "Norge",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "29",
+      "29 juli"
+    ]
+  },
+  {
+    "id": "qh-family26-b35d4ae0",
+    "question": "Hva heter den 14,3 km lange undersjøiske veitunnelen i Ryfylke?",
+    "answer": "Ryfylketunnelen",
+    "category": "Norge",
+    "difficulty": "medium",
+    "acceptedAnswers": []
+  },
+  {
+    "id": "qh-family26-de0b95bf",
+    "question": "Hvem var konsernsjef i Norsk Hydro fra 2019 til 2024?",
+    "answer": "Hilde Aasheim",
+    "category": "Norge",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Aasheim"
+    ]
+  },
+  {
+    "id": "qh-family26-2cb3521b",
+    "question": "Hvilket direktorat står bak nettstedet dibk.no?",
+    "answer": "Direktoratet for byggkvalitet",
+    "category": "Norge",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "DiBK"
+    ]
+  },
+  {
+    "id": "qh-family26-6217538a",
+    "question": "Hvem ble valgt til LO-leder i 2025?",
+    "answer": "Kine Asper Vistnes",
+    "category": "Norge",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Vistnes"
+    ]
+  },
+  {
+    "id": "qh-family26-fcca6d6",
+    "question": "Hvilken skuespiller samarbeidet med Tim Burton i Edward Scissorhands, Ed Wood og Dark Shadows?",
+    "answer": "Johnny Depp",
+    "category": "Film",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Depp"
+    ]
+  },
+  {
+    "id": "qh-family26-73c7ce7",
+    "question": "Hvilken rapper spiller hovedrollen i 8 Mile fra 2002?",
+    "answer": "Eminem",
+    "category": "Film",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Marshall Mathers"
+    ]
+  },
+  {
+    "id": "qh-family26-8ec7cc52",
+    "question": "Hvilken film fra 1977 fikk den norske tittelen Lørdagskjøret?",
+    "answer": "Saturday Night Fever",
+    "category": "Film",
+    "difficulty": "medium",
+    "acceptedAnswers": []
+  },
+  {
+    "id": "qh-family26-5ad4dbbd",
+    "question": "Hvilke to filmer delte Oscar-rekorden på elleve priser med Ringenes herre: Atter en konge før 2026? Nevn én.",
+    "answer": "Ben-Hur eller Titanic",
+    "category": "Film",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Ben-Hur",
+      "Ben Hur",
+      "Titanic"
+    ]
+  },
+  {
+    "id": "qh-family26-851823d6",
+    "question": "Hvem vant Oscar for beste regi for Unforgiven og Million Dollar Baby?",
+    "answer": "Clint Eastwood",
+    "category": "Film",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Eastwood"
+    ]
+  },
+  {
+    "id": "qh-family26-6f470376",
+    "question": "Hva heter Mikke Mus-filmen fra 1928 som er kjent for sin synkroniserte lyd?",
+    "answer": "Steamboat Willie",
+    "category": "Film",
+    "difficulty": "medium",
+    "acceptedAnswers": []
+  },
+  {
+    "id": "qh-family26-eebc201d",
+    "question": "Hvem komponerte filmmusikken til Star Wars, Haisommer, E.T. og Jurassic Park?",
+    "answer": "John Williams",
+    "category": "Film",
+    "difficulty": "medium",
+    "acceptedAnswers": []
+  },
+  {
+    "id": "qh-family26-d36404d6",
+    "question": "Hvem spilte Sugar Kane Kowalczyk i Some Like It Hot fra 1959?",
+    "answer": "Marilyn Monroe",
+    "category": "Film",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Monroe"
+    ]
+  },
+  {
+    "id": "qh-family26-cd40bc7c",
+    "question": "Hvilken film vant Gullpalmen i 2024 og Oscar for beste film i 2025?",
+    "answer": "Anora",
+    "category": "Film",
+    "difficulty": "medium",
+    "acceptedAnswers": []
+  },
+  {
+    "id": "qh-family26-dbc5a887",
+    "question": "Hva er fornavnet til den eldre hovedpersonen i animasjonsfilmen Up?",
+    "answer": "Carl",
+    "category": "Film",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Carl Fredricksen"
+    ]
+  },
+  {
+    "id": "qh-family26-1881d9db",
+    "question": "Hvilke tre sifre brukes ofte i fiktive amerikanske telefonnumre på film, etter retningsnummeret?",
+    "answer": "555",
+    "category": "Film",
+    "difficulty": "medium",
+    "acceptedAnswers": []
+  },
+  {
+    "id": "qh-family26-87d87c6",
+    "question": "Nevn et etternavn som deles av en amerikansk president og en Oscar-vinnende regissør.",
+    "answer": "Jackson eller Ford",
+    "category": "Film",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Jackson",
+      "Ford"
+    ]
+  },
+  {
+    "id": "qh-family26-2dcc6012",
+    "question": "Hvem spilte mot Mel Gibson i Dødelig våpen-filmene?",
+    "answer": "Danny Glover",
+    "category": "Film",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Glover"
+    ]
+  },
+  {
+    "id": "qh-family26-3d1c4c30",
+    "question": "Fra hvilken film stammer sangen Over the Rainbow?",
+    "answer": "Trollmannen fra Oz",
+    "category": "Film",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "The Wizard of Oz"
+    ]
+  },
+  {
+    "id": "qh-family26-750368cc",
+    "question": "Hvem var den første kvinnen som vant Oscar for beste regi?",
+    "answer": "Kathryn Bigelow",
+    "category": "Film",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Bigelow"
+    ]
+  },
+  {
+    "id": "qh-family26-b2262814",
+    "question": "Hvilket land stilte med basketballaget Dream Team under OL i 1992?",
+    "answer": "USA",
+    "category": "Sport",
+    "difficulty": "medium",
+    "acceptedAnswers": []
+  },
+  {
+    "id": "qh-family26-92b5bf02",
+    "question": "Hvilken basketballspiller hadde kallenavnene His Airness og Air Jordan?",
+    "answer": "Michael Jordan",
+    "category": "Sport",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Jordan"
+    ]
+  },
+  {
+    "id": "qh-family26-3edba86f",
+    "question": "Hvilken Lakers-spiller forbindes med silhuetten i NBA-logoen?",
+    "answer": "Jerry West",
+    "category": "Sport",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "West"
+    ]
+  },
+  {
+    "id": "qh-family26-e6a7c27f",
+    "question": "Hvilket NBA-lag dominerte på 1960-tallet og vant sin 18. tittel i 2024?",
+    "answer": "Boston Celtics",
+    "category": "Sport",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Celtics"
+    ]
+  },
+  {
+    "id": "qh-family26-74d954c4",
+    "question": "Hvilken nordmann spilte i NBA for blant annet Los Angeles Clippers i 1989?",
+    "answer": "Torgeir Bryn",
+    "category": "Sport",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Bryn"
+    ]
+  },
+  {
+    "id": "qh-family26-d5f84aaa",
+    "question": "Hvilket NBA-lag har et navn avledet fra en type bukser forbundet med nederlandske nybyggere?",
+    "answer": "New York Knicks",
+    "category": "Sport",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Knicks"
+    ]
+  },
+  {
+    "id": "qh-family26-329973eb",
+    "question": "Hvilket NBA-lag fra San Francisco vant mesterskapet i 2015, 2017, 2018 og 2022?",
+    "answer": "Golden State Warriors",
+    "category": "Sport",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Warriors"
+    ]
+  },
+  {
+    "id": "qh-family26-1611a5c0",
+    "question": "Hvilket land vant herrenes basketballturnering under OL i 2004?",
+    "answer": "Argentina",
+    "category": "Sport",
+    "difficulty": "medium",
+    "acceptedAnswers": []
+  },
+  {
+    "id": "qh-family26-b2ad3e31",
+    "question": "Hvilket lag vant sin første NBA-tittel i 2023 etter å ha slått Miami Heat?",
+    "answer": "Denver Nuggets",
+    "category": "Sport",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Nuggets"
+    ]
+  },
+  {
+    "id": "qh-family26-5ed152b8",
+    "question": "Hvilken basketballspiller hadde kallenavnet The Mailman?",
+    "answer": "Karl Malone",
+    "category": "Sport",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Malone"
+    ]
+  },
+  {
+    "id": "qh-family26-c37821e",
+    "question": "Hvilket showbasketballag spiller vanligvis mot Washington Generals?",
+    "answer": "Harlem Globetrotters",
+    "category": "Sport",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Globetrotters"
+    ]
+  },
+  {
+    "id": "qh-family26-a406fab6",
+    "question": "Hvem passerte Kareem Abdul-Jabbar på NBAs poengliste i 2023?",
+    "answer": "LeBron James",
+    "category": "Sport",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "LeBron",
+      "James"
+    ]
+  },
+  {
+    "id": "qh-family26-344e184e",
+    "question": "Hvilken spiller med kallenavnet The Joker vant NBA MVP i 2021, 2022 og 2024?",
+    "answer": "Nikola Jokic",
+    "category": "Sport",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Jokic",
+      "Jokić"
+    ]
+  },
+  {
+    "id": "qh-family26-118eac84",
+    "question": "Hvilken amerikansk basketballspiller ble frigitt fra russisk fengsel i en fangeutveksling i 2022?",
+    "answer": "Brittney Griner",
+    "category": "Sport",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Griner"
+    ]
+  },
+  {
+    "id": "qh-family26-82746ca1",
+    "question": "Hvilken slovensk basketballstjerne ble byttet fra Dallas Mavericks til Los Angeles Lakers i februar 2025?",
+    "answer": "Luka Dončić",
+    "category": "Sport",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Luka Doncic",
+      "Doncic",
+      "Dončić"
+    ]
+  },
+  {
+    "id": "qh-family26-2e690a88",
+    "question": "Hvilket spill med fallende blokker ble designet av Aleksej Pajitnov i 1984?",
+    "answer": "Tetris",
+    "category": "TV-spill",
+    "difficulty": "medium",
+    "acceptedAnswers": []
+  },
+  {
+    "id": "qh-family26-eaaf4ca3",
+    "question": "I hvilken spillserie bygger og styrer man en by som borgermester?",
+    "answer": "SimCity",
+    "category": "TV-spill",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Sim City"
+    ]
+  },
+  {
+    "id": "qh-family26-c8b441e3",
+    "question": "I hvilket år ble Pac-Man først lansert?",
+    "answer": "1980",
+    "category": "TV-spill",
+    "difficulty": "medium",
+    "acceptedAnswers": []
+  },
+  {
+    "id": "qh-family26-35f0bab3",
+    "question": "Hvilken skotsk rallyfører ga navn til en populær bilspillserie?",
+    "answer": "Colin McRae",
+    "category": "TV-spill",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "McRae"
+    ]
+  },
+  {
+    "id": "qh-family26-835726d9",
+    "question": "Hvilket arkadespill fra 1978 går ut på å skyte mot rekker av romvesener?",
+    "answer": "Space Invaders",
+    "category": "TV-spill",
+    "difficulty": "medium",
+    "acceptedAnswers": []
+  },
+  {
+    "id": "qh-family26-c1bbfe0b",
+    "question": "Hvilken spillserie har titler som Reign of Chaos, Orcs & Humans og The Frozen Throne?",
+    "answer": "Warcraft",
+    "category": "TV-spill",
+    "difficulty": "medium",
+    "acceptedAnswers": []
+  },
+  {
+    "id": "qh-family26-c9306deb",
+    "question": "Hvilken skytespillserie har undertitler som Modern Warfare og Black Ops?",
+    "answer": "Call of Duty",
+    "category": "TV-spill",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "COD"
+    ]
+  },
+  {
+    "id": "qh-family26-4c968d37",
+    "question": "Hva heter det klassiske tennislignende arkadespillet Atari lanserte i 1972?",
+    "answer": "Pong",
+    "category": "TV-spill",
+    "difficulty": "medium",
+    "acceptedAnswers": []
+  },
+  {
+    "id": "qh-family26-9b546864",
+    "question": "Hva heter Monster Hunter-spillet som ble lansert i 2025?",
+    "answer": "Monster Hunter Wilds",
+    "category": "TV-spill",
+    "difficulty": "medium",
+    "acceptedAnswers": []
+  },
+  {
+    "id": "qh-family26-2da8273d",
+    "question": "Hva er det høyeste tallet som kan vises på brettet i Minesveiper?",
+    "answer": "8",
+    "category": "TV-spill",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Åtte"
+    ]
+  },
+  {
+    "id": "qh-family26-fde0d265",
+    "question": "I hvilken spillserie er Nathan Drake hovedperson?",
+    "answer": "Uncharted",
+    "category": "TV-spill",
+    "difficulty": "medium",
+    "acceptedAnswers": []
+  },
+  {
+    "id": "qh-family26-71625d06",
+    "question": "Hvilket selskap utviklet og utga Fortnite?",
+    "answer": "Epic Games",
+    "category": "TV-spill",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Epic"
+    ]
+  },
+  {
+    "id": "qh-family26-33ef55f8",
+    "question": "Hvilket mobilspill fjernet Dong Nguyen fra appbutikkene i 2014?",
+    "answer": "Flappy Bird",
+    "category": "TV-spill",
+    "difficulty": "medium",
+    "acceptedAnswers": []
+  },
+  {
+    "id": "qh-family26-475ebf3a",
+    "question": "Hvilken kjent barnebokfigur er hovedpersonen i Lies of P basert på?",
+    "answer": "Pinocchio",
+    "category": "TV-spill",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Pinokkio"
+    ]
+  },
+  {
+    "id": "qh-family26-1b2d92c1",
+    "question": "Hva heter den håndholdte spillkonsollen Valve lanserte i 2022?",
+    "answer": "Steam Deck",
+    "category": "TV-spill",
+    "difficulty": "medium",
+    "acceptedAnswers": []
   }
 ];
