@@ -15629,5 +15629,683 @@ export const bookQuestions = [
     "category": "TV-spill",
     "difficulty": "medium",
     "acceptedAnswers": []
+  },
+  {
+    "id": "qh-family26-9b665c3d",
+    "question": "Hvilket land grenser til Tyskland i tillegg til Belgia, Danmark, Luxembourg, Nederland, Polen, Sveits, Tsjekkia og Østerrike?",
+    "answer": "Frankrike",
+    "category": "Geografi",
+    "difficulty": "medium",
+    "acceptedAnswers": []
+  },
+  {
+    "id": "qh-family26-4ea7fdb7",
+    "question": "Hvilket land har verdens korteste totale landegrense, på rundt 3,2 km?",
+    "answer": "Vatikanstaten",
+    "category": "Geografi",
+    "difficulty": "medium",
+    "acceptedAnswers": []
+  },
+  {
+    "id": "qh-family26-4c99319e",
+    "question": "Hvilket land grenser bare til Sør-Afrika og Mosambik?",
+    "answer": "Eswatini",
+    "category": "Geografi",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Swaziland"
+    ]
+  },
+  {
+    "id": "qh-family26-c8690415",
+    "question": "Nevn et land som bare har landegrense mot ett annet land, og som er større i areal enn Danmark.",
+    "answer": "Canada eller Den dominikanske republikk eller Storbritannia",
+    "category": "Geografi",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Canada",
+      "Den dominikanske republikk",
+      "Storbritannia"
+    ]
+  },
+  {
+    "id": "qh-family26-9e729c90",
+    "question": "Hvilke fire amerikanske delstater grenser til Mexico?",
+    "answer": "California, Arizona, New Mexico og Texas",
+    "category": "Geografi",
+    "difficulty": "medium",
+    "acceptedAnswers": []
+  },
+  {
+    "id": "qh-family26-24c5b06b",
+    "question": "Hvilket land er Afrikas fjerde største i areal og grenser til Algerie?",
+    "answer": "Libya",
+    "category": "Geografi",
+    "difficulty": "medium",
+    "acceptedAnswers": []
+  },
+  {
+    "id": "qh-family26-8cbac851",
+    "question": "Hvilket av landene Romania, Bulgaria og Slovakia grenser ikke til Ukraina?",
+    "answer": "Bulgaria",
+    "category": "Geografi",
+    "difficulty": "medium",
+    "acceptedAnswers": []
+  },
+  {
+    "id": "qh-family26-ff30dcf6",
+    "question": "Hvilke to land grenser til både Nepal og Bhutan?",
+    "answer": "Kina og India",
+    "category": "Geografi",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "India og Kina"
+    ]
+  },
+  {
+    "id": "qh-family26-ca609b3e",
+    "question": "Hvilket land grenser til Tanzania, Mosambik og Zambia?",
+    "answer": "Malawi",
+    "category": "Geografi",
+    "difficulty": "medium",
+    "acceptedAnswers": []
+  },
+  {
+    "id": "qh-family26-b51d31ec",
+    "question": "Hvilket land grenser til Republikken Kongo, Kamerun og Ekvatorial-Guinea?",
+    "answer": "Gabon",
+    "category": "Geografi",
+    "difficulty": "medium",
+    "acceptedAnswers": []
+  },
+  {
+    "id": "qh-family26-df63478f",
+    "question": "Hvilke fire land grenser til Litauen?",
+    "answer": "Russland, Latvia, Polen og Belarus",
+    "category": "Geografi",
+    "difficulty": "medium",
+    "acceptedAnswers": []
+  },
+  {
+    "id": "qh-family26-670d2a99",
+    "question": "Nevn to naboland som til sammen er mindre enn Nordland fylke, og begge er FN-medlemmer.",
+    "answer": "Israel og Libanon eller Belgia og Luxembourg",
+    "category": "Geografi",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Israel og Libanon",
+      "Belgia og Luxembourg"
+    ]
+  },
+  {
+    "id": "qh-family26-748ae2fd",
+    "question": "Hvilket land har Burkina Faso lengst grense mot?",
+    "answer": "Mali",
+    "category": "Geografi",
+    "difficulty": "medium",
+    "acceptedAnswers": []
+  },
+  {
+    "id": "qh-family26-2283258b",
+    "question": "Torneälven danner deler av grensen mellom hvilke to land?",
+    "answer": "Sverige og Finland",
+    "category": "Geografi",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Finland og Sverige"
+    ]
+  },
+  {
+    "id": "qh-family26-b94114ef",
+    "question": "Javari-elven danner grensen mellom hvilke to søramerikanske land?",
+    "answer": "Brasil og Peru",
+    "category": "Geografi",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Peru og Brasil"
+    ]
+  },
+  {
+    "id": "qh-family26-43c4e762",
+    "question": "Hvem ga ut Shape of You og Thinking Out Loud?",
+    "answer": "Ed Sheeran",
+    "category": "Musikk",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Sheeran"
+    ]
+  },
+  {
+    "id": "qh-family26-87d3b77b",
+    "question": "Hvilken låt av The Weeknd fra 2019 ble en enorm strømmesuksess?",
+    "answer": "Blinding Lights",
+    "category": "Musikk",
+    "difficulty": "medium",
+    "acceptedAnswers": []
+  },
+  {
+    "id": "qh-family26-d39695ae",
+    "question": "Hvilken artist vant Grammy for Easy on Me i 2023?",
+    "answer": "Adele",
+    "category": "Musikk",
+    "difficulty": "medium",
+    "acceptedAnswers": []
+  },
+  {
+    "id": "qh-family26-dab6c3ca",
+    "question": "Under hvilket artistnavn er Peter Gene Hernandez kjent?",
+    "answer": "Bruno Mars",
+    "category": "Musikk",
+    "difficulty": "medium",
+    "acceptedAnswers": []
+  },
+  {
+    "id": "qh-family26-b1c38f4",
+    "question": "Hvem sang Waka Waka, den offisielle VM-sangen i 2010?",
+    "answer": "Shakira",
+    "category": "Musikk",
+    "difficulty": "medium",
+    "acceptedAnswers": []
+  },
+  {
+    "id": "qh-family26-bae03c6a",
+    "question": "Hva er artistnavnet til rapperen Marcus Kabelo Møll Mosele?",
+    "answer": "Kamelen",
+    "category": "Musikk",
+    "difficulty": "medium",
+    "acceptedAnswers": []
+  },
+  {
+    "id": "qh-family26-5a02a85c",
+    "question": "Hva heter Pharrell Williams' store hit fra filmen Despicable Me 2?",
+    "answer": "Happy",
+    "category": "Musikk",
+    "difficulty": "medium",
+    "acceptedAnswers": []
+  },
+  {
+    "id": "qh-family26-a3028164",
+    "question": "Hvilken artist ga ut albumene The Tortured Poets Department og 1989?",
+    "answer": "Taylor Swift",
+    "category": "Musikk",
+    "difficulty": "medium",
+    "acceptedAnswers": []
+  },
+  {
+    "id": "qh-family26-b1c8264b",
+    "question": "Hvilket land kommer BTS fra?",
+    "answer": "Sør-Korea",
+    "category": "Musikk",
+    "difficulty": "medium",
+    "acceptedAnswers": []
+  },
+  {
+    "id": "qh-family26-3707991f",
+    "question": "Hvilken folkegruppe tilhører Bebe Rexha, Rita Ora, Ava Max og Dua Lipa?",
+    "answer": "Albanere",
+    "category": "Musikk",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Kosovoalbanere"
+    ]
+  },
+  {
+    "id": "qh-family26-ec0c4559",
+    "question": "Hvilken låt av Alan Walker har en musikkvideo med en maskert mann i et øde landskap?",
+    "answer": "Faded",
+    "category": "Musikk",
+    "difficulty": "medium",
+    "acceptedAnswers": []
+  },
+  {
+    "id": "qh-family26-31efcf51",
+    "question": "Hvilken artist fra The Hype House fikk en stor hit med Ordinary i 2025?",
+    "answer": "Alex Warren",
+    "category": "Musikk",
+    "difficulty": "medium",
+    "acceptedAnswers": []
+  },
+  {
+    "id": "qh-family26-ce919ff1",
+    "question": "Hvilket artistnavn bruker Toni Watson, kjent for Dance Monkey?",
+    "answer": "Tones and I",
+    "category": "Musikk",
+    "difficulty": "medium",
+    "acceptedAnswers": []
+  },
+  {
+    "id": "qh-family26-dede8ce2",
+    "question": "Hva heter NRKs musikkonkurranse der blant andre Side Brok og Cezinando har vunnet?",
+    "answer": "Urørt",
+    "category": "Musikk",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "NRK Urørt",
+      "Årets Urørt"
+    ]
+  },
+  {
+    "id": "qh-family26-97eb0719",
+    "question": "Hva kalles den svenske musikksjangeren forbundet med EPA-traktorer og artister som Bolaget?",
+    "answer": "Epadunk",
+    "category": "Musikk",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Epamusikk"
+    ]
+  },
+  {
+    "id": "qh-family26-47abc286",
+    "question": "Hvem skrev og framførte Kjærlighetsvisa?",
+    "answer": "Halvdan Sivertsen",
+    "category": "Norge",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Sivertsen"
+    ]
+  },
+  {
+    "id": "qh-family26-f3c163a2",
+    "question": "Hvilken roman av Knut Hamsun deler navn med en australsk delstat?",
+    "answer": "Victoria",
+    "category": "Norge",
+    "difficulty": "medium",
+    "acceptedAnswers": []
+  },
+  {
+    "id": "qh-family26-7813d936",
+    "question": "Hvilket fotballag fra Narvik var først fra Nord-Norge i øverste divisjon for menn?",
+    "answer": "Mjølner",
+    "category": "Norge",
+    "difficulty": "medium",
+    "acceptedAnswers": []
+  },
+  {
+    "id": "qh-family26-f89577ee",
+    "question": "Hvem skrev Under høststjernen, En vandrer spiller med sordin og Den siste glede?",
+    "answer": "Knut Hamsun",
+    "category": "Norge",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Hamsun"
+    ]
+  },
+  {
+    "id": "qh-family26-7a827d9b",
+    "question": "Nevn en kommune i Nordland som ligger på polarsirkelen.",
+    "answer": "Træna, Lurøy, Rødøy eller Rana",
+    "category": "Norge",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Træna",
+      "Lurøy",
+      "Rødøy",
+      "Rana"
+    ]
+  },
+  {
+    "id": "qh-family26-50c29238",
+    "question": "Hvilken kombinertløper fra Mo i Rana vant VM-gull i 1982 og OL-gull i 1984?",
+    "answer": "Tom Sandberg",
+    "category": "Norge",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Sandberg"
+    ]
+  },
+  {
+    "id": "qh-family26-d134419",
+    "question": "Hvilket etternavn deler Lena og Heidi, som begge har vunnet NM-gull i boksing?",
+    "answer": "Ellingsen",
+    "category": "Norge",
+    "difficulty": "medium",
+    "acceptedAnswers": []
+  },
+  {
+    "id": "qh-family26-bfd977f",
+    "question": "Hvilke to Bodø/Glimt-spillere scoret i straffesparkkonkurransen mot Lazio i 2025?",
+    "answer": "Jens Petter Hauge og Patrick Berg",
+    "category": "Norge",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Patrick Berg og Jens Petter Hauge"
+    ]
+  },
+  {
+    "id": "qh-family26-cd5d9034",
+    "question": "Hva er aurora borealis bedre kjent som?",
+    "answer": "Nordlys",
+    "category": "Norge",
+    "difficulty": "medium",
+    "acceptedAnswers": []
+  },
+  {
+    "id": "qh-family26-61cf3b5e",
+    "question": "Hva heter den første boken i Herbjørg Wassmos Tora-trilogi?",
+    "answer": "Huset med den blinde glassveranda",
+    "category": "Norge",
+    "difficulty": "medium",
+    "acceptedAnswers": []
+  },
+  {
+    "id": "qh-family26-506a633d",
+    "question": "Hvilket fjell i Nordland er kjent for et stort naturlig hull tvers gjennom fjellet?",
+    "answer": "Torghatten",
+    "category": "Norge",
+    "difficulty": "medium",
+    "acceptedAnswers": []
+  },
+  {
+    "id": "qh-family26-4033d96e",
+    "question": "Hvilken kommune i Vesterålen ligger vest for Øksnes, Hadsel og Sortland?",
+    "answer": "Bø kommune",
+    "category": "Norge",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Bø"
+    ]
+  },
+  {
+    "id": "qh-family26-4d1beb6a",
+    "question": "Hvem skrev salmen Barndomsminne frå Nordland, med åpningslinjen Å eg veit meg eit land?",
+    "answer": "Elias Blix",
+    "category": "Norge",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Blix"
+    ]
+  },
+  {
+    "id": "qh-family26-69909fbd",
+    "question": "Hvilket hurtigruteskip sank i Raftsundet i 1954?",
+    "answer": "DS Nordstjernen",
+    "category": "Norge",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Nordstjernen"
+    ]
+  },
+  {
+    "id": "qh-family26-b69af667",
+    "question": "Hva heter fyllet av brunost, melk og mel som brukes i en tradisjonell lefse fra Salten?",
+    "answer": "Møsbrøm",
+    "category": "Norge",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Søvvel"
+    ]
+  },
+  {
+    "id": "qh-family26-e1665553",
+    "question": "Hva het den franske dronningen som var gift med Ludvig XVI?",
+    "answer": "Marie Antoinette",
+    "category": "Historie",
+    "difficulty": "medium",
+    "acceptedAnswers": []
+  },
+  {
+    "id": "qh-family26-d55e83e4",
+    "question": "I hvilket år fant både mytteriet på Bounty og stormingen av Bastillen sted?",
+    "answer": "1789",
+    "category": "Historie",
+    "difficulty": "medium",
+    "acceptedAnswers": []
+  },
+  {
+    "id": "qh-family26-af7fc50",
+    "question": "Hva het sjøhelten som ledet angrepet i Dynekilen i 1716?",
+    "answer": "Peter Wessel Tordenskjold",
+    "category": "Historie",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Tordenskjold"
+    ]
+  },
+  {
+    "id": "qh-family26-fd60f178",
+    "question": "På hvilke tre øyer ble Napoleon født, forvist første gang og forvist siste gang?",
+    "answer": "Korsika, Elba og St. Helena",
+    "category": "Historie",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Korsika, St. Helena og Elba"
+    ]
+  },
+  {
+    "id": "qh-family26-f7cbae26",
+    "question": "Hvilken baron er kjent for fantastiske skrøner, blant annet om å ri på en kanonkule?",
+    "answer": "Baron von Münchhausen",
+    "category": "Historie",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Münchhausen"
+    ]
+  },
+  {
+    "id": "qh-family26-222208a5",
+    "question": "I hvilket nåværende land ligger Poltava, der et kjent slag fant sted i 1709?",
+    "answer": "Ukraina",
+    "category": "Historie",
+    "difficulty": "medium",
+    "acceptedAnswers": []
+  },
+  {
+    "id": "qh-family26-19ae6fc9",
+    "question": "Hvilke to amerikanske presidenter har etternavn på ti bokstaver?",
+    "answer": "Washington og Eisenhower",
+    "category": "Historie",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Eisenhower og Washington"
+    ]
+  },
+  {
+    "id": "qh-family26-e397e6c",
+    "question": "Hvilken fransk grunnlegger av Detroit i 1701 ga navn til et bilmerke?",
+    "answer": "Antoine Laumet de La Mothe, sieur de Cadillac",
+    "category": "Historie",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Cadillac",
+      "Antoine de la Mothe Cadillac"
+    ]
+  },
+  {
+    "id": "qh-family26-896b016d",
+    "question": "Hvilken stilling regnes Robert Walpole som den første til å ha hatt i 1721?",
+    "answer": "Statsminister i Storbritannia",
+    "category": "Historie",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Britisk statsminister"
+    ]
+  },
+  {
+    "id": "qh-family26-a9907fee",
+    "question": "Hvilken britisk konge regjerte i nesten 60 år frem til 1820?",
+    "answer": "George III",
+    "category": "Historie",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Georg III"
+    ]
+  },
+  {
+    "id": "qh-family26-4e4fa58d",
+    "question": "Hvilken norsk dramatiker skrev diktet Terje Vigen?",
+    "answer": "Henrik Ibsen",
+    "category": "Historie",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Ibsen"
+    ]
+  },
+  {
+    "id": "qh-family26-cf15abbb",
+    "question": "Hvilken kjent person var Désirée Clary forlovet med i 1795?",
+    "answer": "Napoleon Bonaparte",
+    "category": "Historie",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Napoleon"
+    ]
+  },
+  {
+    "id": "qh-family26-e9490e15",
+    "question": "Hvilken elv ga navn til sjøslaget i 1798 der Horatio Nelson beseiret den franske flåten?",
+    "answer": "Nilen",
+    "category": "Historie",
+    "difficulty": "medium",
+    "acceptedAnswers": []
+  },
+  {
+    "id": "qh-family26-2b10b89d",
+    "question": "I hvilket år ble England og Skottland forent til kongeriket Storbritannia?",
+    "answer": "1707",
+    "category": "Historie",
+    "difficulty": "medium",
+    "acceptedAnswers": []
+  },
+  {
+    "id": "qh-family26-8e514deb",
+    "question": "Hva het Sveriges regjerende dronning fra 1718 til 1720?",
+    "answer": "Ulrika Eleonora",
+    "category": "Historie",
+    "difficulty": "medium",
+    "acceptedAnswers": []
+  },
+  {
+    "id": "qh-family26-a38a8658",
+    "question": "Hvilken historisk person forbød julefeiring i England i 1647?",
+    "answer": "Oliver Cromwell",
+    "category": "Historie",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Cromwell"
+    ]
+  },
+  {
+    "id": "qh-family26-c5e95b00",
+    "question": "Hvilken nasjon ble beseiret av England i Den engelske kanal i 1588?",
+    "answer": "Spania",
+    "category": "Historie",
+    "difficulty": "medium",
+    "acceptedAnswers": []
+  },
+  {
+    "id": "qh-family26-4673b011",
+    "question": "Hva het Powhatan-prinsessen som giftet seg med John Rolfe?",
+    "answer": "Pocahontas",
+    "category": "Historie",
+    "difficulty": "medium",
+    "acceptedAnswers": []
+  },
+  {
+    "id": "qh-family26-f170b01b",
+    "question": "Hvilken engelsk konge var gift seks ganger?",
+    "answer": "Henrik VIII",
+    "category": "Historie",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Henry VIII"
+    ]
+  },
+  {
+    "id": "qh-family26-f001b4a9",
+    "question": "Hvem forbindes med utsagnet Hier stehe ich. Ich kann nicht anders?",
+    "answer": "Martin Luther",
+    "category": "Historie",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Luther"
+    ]
+  },
+  {
+    "id": "qh-family26-962ffbdd",
+    "question": "Hvem ble sjef for Royal Mint og fikk ansvar for å lage mynter i England i 1699?",
+    "answer": "Isaac Newton",
+    "category": "Historie",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Newton"
+    ]
+  },
+  {
+    "id": "qh-family26-96dc1388",
+    "question": "Hvilken aztekisk hersker har gitt navn til et uttrykk for turistdiaré?",
+    "answer": "Moctezuma",
+    "category": "Historie",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Montezuma"
+    ]
+  },
+  {
+    "id": "qh-family26-3e64e5e5",
+    "question": "Hva ble de franske protestantene kalt på 1500-tallet?",
+    "answer": "Hugenotter",
+    "category": "Historie",
+    "difficulty": "medium",
+    "acceptedAnswers": []
+  },
+  {
+    "id": "qh-family26-e6e4299",
+    "question": "Hvilket familienavn hadde dynastiet som fikk tsarmakten i Russland i 1613?",
+    "answer": "Romanov",
+    "category": "Historie",
+    "difficulty": "medium",
+    "acceptedAnswers": []
+  },
+  {
+    "id": "qh-family26-b66e5807",
+    "question": "I hvilken by ble ediktet som ga franske protestanter religionsfrihet utstedt i 1598?",
+    "answer": "Nantes",
+    "category": "Historie",
+    "difficulty": "medium",
+    "acceptedAnswers": []
+  },
+  {
+    "id": "qh-family26-b76d0068",
+    "question": "Ved hvilken by falt Gustav II Adolf i et slag i 1632?",
+    "answer": "Lützen",
+    "category": "Historie",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Lutzen"
+    ]
+  },
+  {
+    "id": "qh-family26-5635fb7e",
+    "question": "Fra hvilket land kjøpte USA De amerikanske jomfruøyene?",
+    "answer": "Danmark",
+    "category": "Historie",
+    "difficulty": "medium",
+    "acceptedAnswers": []
+  },
+  {
+    "id": "qh-family26-419d978",
+    "question": "Hva var fornavnet til stattholderen Sehested?",
+    "answer": "Hannibal",
+    "category": "Historie",
+    "difficulty": "medium",
+    "acceptedAnswers": []
+  },
+  {
+    "id": "qh-family26-263ef040",
+    "question": "Hvem fikk en formell unnskyldning av pave Johannes Paul II i 1992?",
+    "answer": "Galileo Galilei",
+    "category": "Historie",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Galileo"
+    ]
+  },
+  {
+    "id": "qh-family26-2c802487",
+    "question": "Hvilken engelsk agronom fra 1674–1741 har gitt navn til et britisk rockeband?",
+    "answer": "Jethro Tull",
+    "category": "Historie",
+    "difficulty": "medium",
+    "acceptedAnswers": []
   }
 ];
