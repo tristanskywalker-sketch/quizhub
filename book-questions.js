@@ -16309,14 +16309,6 @@ export const bookQuestions = [
     "acceptedAnswers": []
   },
   {
-    "id": "qh-original-dec03-4",
-    "question": "Hvilken dvergplanet ligger i asteroidebeltet mellom Mars og Jupiter?",
-    "answer": "Ceres",
-    "category": "Naturvitenskap",
-    "difficulty": "medium",
-    "acceptedAnswers": []
-  },
-  {
     "id": "qh-original-dec03-6",
     "question": "Hvem var grunnleggeren av Røde Kors som fikk Nobels fredspris i 1901?",
     "answer": "Henry Dunant",
@@ -16784,6 +16776,677 @@ export const bookQuestions = [
     "acceptedAnswers": [
       "Geneve",
       "Geneva"
+    ]
+  },
+  {
+    "id": "qh-original-dec03-b-1",
+    "question": "Hva heter innsjøen som ligger mellom Notodden og Akkerhaugen?",
+    "answer": "Heddalsvatnet",
+    "category": "Norge",
+    "difficulty": "medium",
+    "acceptedAnswers": []
+  },
+  {
+    "id": "qh-original-dec03-b-3",
+    "question": "Hva heter fjorden som går inn til Åndalsnes?",
+    "answer": "Romsdalsfjorden",
+    "category": "Norge",
+    "difficulty": "medium",
+    "acceptedAnswers": []
+  },
+  {
+    "id": "qh-original-dec03-b-4",
+    "question": "Hvilket fjell ligger rett ved sentrum av Mosjøen?",
+    "answer": "Øyfjellet",
+    "category": "Norge",
+    "difficulty": "medium",
+    "acceptedAnswers": []
+  },
+  {
+    "id": "qh-original-dec03-b-6",
+    "question": "Hvilken norsk forfatter skapte barnebokfiguren Teskjekjerringa?",
+    "answer": "Alf Prøysen",
+    "category": "Norge",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Prøysen"
+    ]
+  },
+  {
+    "id": "qh-original-dec03-b-7",
+    "question": "Hva heter øya der Grip stavkirke ligger?",
+    "answer": "Grip",
+    "category": "Norge",
+    "difficulty": "medium",
+    "acceptedAnswers": []
+  },
+  {
+    "id": "qh-original-dec03-b-10",
+    "question": "Hvilken norsk forfatter skrev romanen Huset med den blinde glassveranda?",
+    "answer": "Herbjørg Wassmo",
+    "category": "Norge",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Wassmo"
+    ]
+  },
+  {
+    "id": "qh-original-dec03-b-11",
+    "question": "Hva heter hovedstaden på den franske øya Martinique?",
+    "answer": "Fort-de-France",
+    "category": "Geografi",
+    "difficulty": "medium",
+    "acceptedAnswers": []
+  },
+  {
+    "id": "qh-original-dec03-b-12",
+    "question": "Hvilken italiensk innsjø ligger byen Sirmione ved?",
+    "answer": "Gardasjøen",
+    "category": "Geografi",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Lago di Garda",
+      "Gardasjø"
+    ]
+  },
+  {
+    "id": "qh-original-dec03-b-15",
+    "question": "Hvilken elv renner gjennom Tbilisi?",
+    "answer": "Kura",
+    "category": "Geografi",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Mtkvari"
+    ]
+  },
+  {
+    "id": "qh-original-dec03-b-16",
+    "question": "Hvilken spansk øy ligger byen Ciutadella på?",
+    "answer": "Menorca",
+    "category": "Geografi",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Minorca"
+    ]
+  },
+  {
+    "id": "qh-original-dec03-b-17",
+    "question": "Hva heter den største øya i øygruppen Azorene?",
+    "answer": "São Miguel",
+    "category": "Geografi",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Sao Miguel"
+    ]
+  },
+  {
+    "id": "qh-original-dec03-b-20",
+    "question": "Hva heter hovedstaden i den kanadiske provinsen Nova Scotia?",
+    "answer": "Halifax",
+    "category": "Geografi",
+    "difficulty": "medium",
+    "acceptedAnswers": []
+  },
+  {
+    "id": "qh-original-dec03-b-21",
+    "question": "Hvilken romersk keiser etterfulgte Augustus?",
+    "answer": "Tiberius",
+    "category": "Historie",
+    "difficulty": "medium",
+    "acceptedAnswers": []
+  },
+  {
+    "id": "qh-original-dec03-b-23",
+    "question": "Hvilken britisk oppdagelsesreisende ledet ekspedisjonen med skipene Erebus og Terror i 1845?",
+    "answer": "John Franklin",
+    "category": "Historie",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Franklin"
+    ]
+  },
+  {
+    "id": "qh-original-dec03-b-24",
+    "question": "Hvilken middelalderby var hovedsete for Hansaforbundet?",
+    "answer": "Lübeck",
+    "category": "Historie",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Lubeck"
+    ]
+  },
+  {
+    "id": "qh-original-dec03-b-25",
+    "question": "Hvilken dronning av England var datter av Henrik VIII og Katarina av Aragón?",
+    "answer": "Maria I",
+    "category": "Historie",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Mary I",
+      "Maria Tudor"
+    ]
+  },
+  {
+    "id": "qh-original-dec03-b-26",
+    "question": "Hvilken fransk konge ble kalt Solkongen?",
+    "answer": "Ludvig XIV",
+    "category": "Historie",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Louis XIV",
+      "Ludvig 14"
+    ]
+  },
+  {
+    "id": "qh-original-dec03-b-27",
+    "question": "Hvilken norsk konge falt i slaget ved Stamford Bridge i 1066?",
+    "answer": "Harald Hardråde",
+    "category": "Historie",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Harald Sigurdsson"
+    ]
+  },
+  {
+    "id": "qh-original-dec03-b-31",
+    "question": "Hvilket grunnstoff har symbolet W?",
+    "answer": "Wolfram",
+    "category": "Naturvitenskap",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Tungsten"
+    ]
+  },
+  {
+    "id": "qh-original-dec03-b-33",
+    "question": "Hvilket mineral er hovedbestanddelen i marmor som er dannet av ren kalkstein?",
+    "answer": "Kalsitt",
+    "category": "Naturvitenskap",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Kalkspat"
+    ]
+  },
+  {
+    "id": "qh-original-dec03-b-35",
+    "question": "Hva heter prosessen der et fast stoff går direkte over til gass?",
+    "answer": "Sublimasjon",
+    "category": "Naturvitenskap",
+    "difficulty": "medium",
+    "acceptedAnswers": []
+  },
+  {
+    "id": "qh-original-dec03-b-36",
+    "question": "Hvilket grunnstoff har atomnummer 2?",
+    "answer": "Helium",
+    "category": "Naturvitenskap",
+    "difficulty": "medium",
+    "acceptedAnswers": []
+  },
+  {
+    "id": "qh-original-dec03-b-37",
+    "question": "Hva heter den fargede forbindelsen som gir gulrøtter mye av oransjefargen?",
+    "answer": "Betakaroten",
+    "category": "Naturvitenskap",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Beta-karoten"
+    ]
+  },
+  {
+    "id": "qh-original-dec03-b-38",
+    "question": "Hva heter kroppens største spyttkjertel?",
+    "answer": "Ørespyttkjertelen",
+    "category": "Naturvitenskap",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Parotis",
+      "Glandula parotis"
+    ]
+  },
+  {
+    "id": "qh-original-dec03-b-39",
+    "question": "Hvilken type stråling har kortere bølgelengde enn synlig fiolett lys og ligger nærmest det i spekteret?",
+    "answer": "Ultrafiolett stråling",
+    "category": "Naturvitenskap",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "UV",
+      "UV-stråling"
+    ]
+  },
+  {
+    "id": "qh-original-dec03-b-40",
+    "question": "Hva heter bergarten som dannes når lava med mye gass størkner til et lett, porøst materiale som kan flyte?",
+    "answer": "Pimpstein",
+    "category": "Naturvitenskap",
+    "difficulty": "medium",
+    "acceptedAnswers": []
+  },
+  {
+    "id": "qh-original-dec03-b-41",
+    "question": "Hvilket dyr har et stripete bakparti og er den nærmeste nålevende slektningen til sjiraffen?",
+    "answer": "Okapi",
+    "category": "Dyr og natur",
+    "difficulty": "medium",
+    "acceptedAnswers": []
+  },
+  {
+    "id": "qh-original-dec03-b-43",
+    "question": "Hva heter den store, vingeløse papegøyen fra New Zealand?",
+    "answer": "Kakapo",
+    "category": "Dyr og natur",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Kākāpō"
+    ]
+  },
+  {
+    "id": "qh-original-dec03-b-45",
+    "question": "Hva heter Norges eneste giftige slangeart?",
+    "answer": "Hoggorm",
+    "category": "Dyr og natur",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Huggorm"
+    ]
+  },
+  {
+    "id": "qh-original-dec03-b-46",
+    "question": "Hvilken plante brukes til å fremstille linfiber?",
+    "answer": "Lin",
+    "category": "Dyr og natur",
+    "difficulty": "medium",
+    "acceptedAnswers": []
+  },
+  {
+    "id": "qh-original-dec03-b-49",
+    "question": "Hvilken fugl har det vitenskapelige navnet Pica pica?",
+    "answer": "Skjære",
+    "category": "Dyr og natur",
+    "difficulty": "medium",
+    "acceptedAnswers": []
+  },
+  {
+    "id": "qh-original-dec03-b-50",
+    "question": "Hvilken insektgruppe tilhører marihøner?",
+    "answer": "Biller",
+    "category": "Dyr og natur",
+    "difficulty": "medium",
+    "acceptedAnswers": []
+  },
+  {
+    "id": "qh-original-dec03-b-51",
+    "question": "Hva heter den italienske osten som tradisjonelt lages av myse?",
+    "answer": "Ricotta",
+    "category": "Mat og drikke",
+    "difficulty": "medium",
+    "acceptedAnswers": []
+  },
+  {
+    "id": "qh-original-dec03-b-55",
+    "question": "Hvilken ost brukes tradisjonelt i sveitsisk raclette?",
+    "answer": "Racletteost",
+    "category": "Mat og drikke",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Raclette"
+    ]
+  },
+  {
+    "id": "qh-original-dec03-b-56",
+    "question": "Hva heter den italienske desserten med kokt fløte som stivner med gelatin?",
+    "answer": "Panna cotta",
+    "category": "Mat og drikke",
+    "difficulty": "medium",
+    "acceptedAnswers": []
+  },
+  {
+    "id": "qh-original-dec03-b-60",
+    "question": "Hva heter det tynne, sprø italienske brødet som ofte serveres som lange stenger?",
+    "answer": "Grissini",
+    "category": "Mat og drikke",
+    "difficulty": "medium",
+    "acceptedAnswers": []
+  },
+  {
+    "id": "qh-original-dec03-b-61",
+    "question": "Hvilken artist ga ut albumet Blue i 1971?",
+    "answer": "Joni Mitchell",
+    "category": "Musikk",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Mitchell"
+    ]
+  },
+  {
+    "id": "qh-original-dec03-b-64",
+    "question": "Hvilken komponist skrev orkesterverket Boléro?",
+    "answer": "Maurice Ravel",
+    "category": "Musikk",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Ravel"
+    ]
+  },
+  {
+    "id": "qh-original-dec03-b-65",
+    "question": "Hvilken amerikansk sanger ble kjent med albumet Tapestry fra 1971?",
+    "answer": "Carole King",
+    "category": "Musikk",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "King"
+    ]
+  },
+  {
+    "id": "qh-original-dec03-b-67",
+    "question": "Hva heter instrumentet som spilles ved å bevege hendene nær to antenner uten å berøre dem?",
+    "answer": "Theremin",
+    "category": "Musikk",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Teremin"
+    ]
+  },
+  {
+    "id": "qh-original-dec03-b-68",
+    "question": "Hvilket britisk band hadde en hit med «Don't You Want Me» i 1981?",
+    "answer": "The Human League",
+    "category": "Musikk",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Human League"
+    ]
+  },
+  {
+    "id": "qh-original-dec03-b-71",
+    "question": "Hvilken regissør laget filmen Amélie fra 2001?",
+    "answer": "Jean-Pierre Jeunet",
+    "category": "Film",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Jeunet"
+    ]
+  },
+  {
+    "id": "qh-original-dec03-b-72",
+    "question": "Hvilken skuespiller spilte hovedrollen i Erin Brockovich?",
+    "answer": "Julia Roberts",
+    "category": "Film",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Roberts"
+    ]
+  },
+  {
+    "id": "qh-original-dec03-b-74",
+    "question": "Hvem spilte den kvinnelige hovedrollen i Breakfast at Tiffany's?",
+    "answer": "Audrey Hepburn",
+    "category": "Film",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Hepburn"
+    ]
+  },
+  {
+    "id": "qh-original-dec03-b-75",
+    "question": "Hvilken regissør laget filmen Parasitt fra 2019?",
+    "answer": "Bong Joon-ho",
+    "category": "Film",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Bong Joon Ho"
+    ]
+  },
+  {
+    "id": "qh-original-dec03-b-78",
+    "question": "Hvilken skuespiller spiller Aragorn i Peter Jacksons Ringenes herre-trilogi?",
+    "answer": "Viggo Mortensen",
+    "category": "Film",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Mortensen"
+    ]
+  },
+  {
+    "id": "qh-original-dec03-b-80",
+    "question": "Hva heter den fiktive byen der filmen The Nightmare Before Christmas starter?",
+    "answer": "Halloween Town",
+    "category": "Film",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Halloweentown"
+    ]
+  },
+  {
+    "id": "qh-original-dec03-b-81",
+    "question": "Hvem skrev romanen Rebecca fra 1938?",
+    "answer": "Daphne du Maurier",
+    "category": "Litteratur",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "du Maurier"
+    ]
+  },
+  {
+    "id": "qh-original-dec03-b-82",
+    "question": "Hvilken forfatter skrev romanen Prosessen?",
+    "answer": "Franz Kafka",
+    "category": "Litteratur",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Kafka"
+    ]
+  },
+  {
+    "id": "qh-original-dec03-b-84",
+    "question": "Hvilken forfatter skapte figuren Detektiv Varg Veum?",
+    "answer": "Gunnar Staalesen",
+    "category": "Litteratur",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Staalesen"
+    ]
+  },
+  {
+    "id": "qh-original-dec03-b-85",
+    "question": "Hvilken forfatter skrev romanen En verdensomseiling under havet?",
+    "answer": "Jules Verne",
+    "category": "Litteratur",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Verne"
+    ]
+  },
+  {
+    "id": "qh-original-dec03-b-86",
+    "question": "Hvem skrev romanen The Handmaid's Tale?",
+    "answer": "Margaret Atwood",
+    "category": "Litteratur",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Atwood"
+    ]
+  },
+  {
+    "id": "qh-original-dec03-b-89",
+    "question": "Hva heter den fiktive landsbyen der Miss Marple bor?",
+    "answer": "St. Mary Mead",
+    "category": "Litteratur",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "St Mary Mead"
+    ]
+  },
+  {
+    "id": "qh-original-dec03-b-93",
+    "question": "Hva heter den gule ledertrøya i Tour de France på fransk?",
+    "answer": "Maillot jaune",
+    "category": "Sport",
+    "difficulty": "medium",
+    "acceptedAnswers": []
+  },
+  {
+    "id": "qh-original-dec03-b-94",
+    "question": "Hvilken norsk idrettsutøver vant OL-gull i spydkast i 2004 og 2008?",
+    "answer": "Andreas Thorkildsen",
+    "category": "Sport",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Thorkildsen"
+    ]
+  },
+  {
+    "id": "qh-original-dec03-b-101",
+    "question": "Hvilken kunstner malte «Amerikansk gotikk»?",
+    "answer": "Grant Wood",
+    "category": "Kunst og kultur",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Wood"
+    ]
+  },
+  {
+    "id": "qh-original-dec03-b-103",
+    "question": "Hvem malte «Piken med perleøredobb»?",
+    "answer": "Johannes Vermeer",
+    "category": "Kunst og kultur",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Vermeer"
+    ]
+  },
+  {
+    "id": "qh-original-dec03-b-104",
+    "question": "Hvilken kunstner skapte de berømte mobilskulpturene som henger i balanse?",
+    "answer": "Alexander Calder",
+    "category": "Kunst og kultur",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Calder"
+    ]
+  },
+  {
+    "id": "qh-original-dec03-b-108",
+    "question": "Hva står bokstaven H for i HDMI?",
+    "answer": "High",
+    "category": "Teknologi",
+    "difficulty": "medium",
+    "acceptedAnswers": []
+  },
+  {
+    "id": "qh-original-dec03-b-109",
+    "question": "Hvilket selskap utviklet den første kommersielle nettleseren Navigator?",
+    "answer": "Netscape",
+    "category": "Teknologi",
+    "difficulty": "medium",
+    "acceptedAnswers": []
+  },
+  {
+    "id": "qh-original-dec03-b-110",
+    "question": "Hvilken oppfinner forbindes med den mekaniske vevstolen styrt av hullkort?",
+    "answer": "Joseph Marie Jacquard",
+    "category": "Teknologi",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Jacquard"
+    ]
+  },
+  {
+    "id": "qh-original-dec03-b-112",
+    "question": "Hva heter det internasjonale hjelpespråket som ble utviklet av L. L. Zamenhof?",
+    "answer": "Esperanto",
+    "category": "Språk og ord",
+    "difficulty": "medium",
+    "acceptedAnswers": []
+  },
+  {
+    "id": "qh-original-dec03-b-114",
+    "question": "Hva kalles et uttrykk som setter to tilsynelatende motstridende ord sammen, som «øredøvende stillhet»?",
+    "answer": "Oksymoron",
+    "category": "Språk og ord",
+    "difficulty": "medium",
+    "acceptedAnswers": []
+  },
+  {
+    "id": "qh-original-dec03-b-115",
+    "question": "Hva heter det koreanske skriftsystemet?",
+    "answer": "Hangul",
+    "category": "Språk og ord",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Hangeul"
+    ]
+  },
+  {
+    "id": "qh-original-dec03-b-116",
+    "question": "Hva heter den egyptiske guden som ofte avbildes med sjakalhode?",
+    "answer": "Anubis",
+    "category": "Mytologi og religion",
+    "difficulty": "medium",
+    "acceptedAnswers": []
+  },
+  {
+    "id": "qh-original-dec03-b-118",
+    "question": "Hva heter den hellige byen der Sikhenes gylne tempel ligger?",
+    "answer": "Amritsar",
+    "category": "Mytologi og religion",
+    "difficulty": "medium",
+    "acceptedAnswers": []
+  },
+  {
+    "id": "qh-original-dec03-b-119",
+    "question": "Hva heter den greske gudinnen som forbindes med jordbruk og korn?",
+    "answer": "Demeter",
+    "category": "Mytologi og religion",
+    "difficulty": "medium",
+    "acceptedAnswers": []
+  },
+  {
+    "id": "qh-original-dec03-b-120",
+    "question": "Hva heter regnbuebroen mellom Åsgard og Midgard i norrøn mytologi?",
+    "answer": "Bifrost",
+    "category": "Mytologi og religion",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Bivrost"
+    ]
+  },
+  {
+    "id": "qh-original-dec03-b-121",
+    "question": "Hva heter byen der serien Gilmore Girls hovedsakelig foregår?",
+    "answer": "Stars Hollow",
+    "category": "TV-serier",
+    "difficulty": "medium",
+    "acceptedAnswers": []
+  },
+  {
+    "id": "qh-original-dec03-b-122",
+    "question": "Hvilken skuespiller spiller hovedrollen som Dr. House?",
+    "answer": "Hugh Laurie",
+    "category": "TV-serier",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Laurie"
+    ]
+  },
+  {
+    "id": "qh-original-dec03-b-123",
+    "question": "Hva heter den fiktive papirbedriften i den amerikanske serien The Office?",
+    "answer": "Dunder Mifflin",
+    "category": "TV-serier",
+    "difficulty": "medium",
+    "acceptedAnswers": []
+  },
+  {
+    "id": "qh-original-dec03-b-125",
+    "question": "Hvilken skuespiller spiller Saga Norén i Broen?",
+    "answer": "Sofia Helin",
+    "category": "TV-serier",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Helin"
     ]
   }
 ];
