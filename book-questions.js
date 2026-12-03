@@ -19715,5 +19715,1280 @@ export const bookQuestions = [
     "acceptedAnswers": [
       "Det internasjonale atomenergibyrået"
     ]
+  },
+  {
+    "id": "qh-original-dec03-e-2",
+    "question": "Hva heter hovedstaden i den canadiske provinsen Saskatchewan?",
+    "answer": "Regina",
+    "category": "Geografi",
+    "difficulty": "medium",
+    "acceptedAnswers": []
+  },
+  {
+    "id": "qh-original-dec03-e-31",
+    "question": "Hva heter innsjøen ved tettstedet Noresund i Krødsherad?",
+    "answer": "Krøderen",
+    "category": "Norge",
+    "difficulty": "medium",
+    "acceptedAnswers": []
+  },
+  {
+    "id": "qh-original-dec03-e-51",
+    "question": "Hvem var den første britiske statsministeren som var kvinne?",
+    "answer": "Margaret Thatcher",
+    "category": "Historie",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Thatcher"
+    ]
+  },
+  {
+    "id": "qh-original-dec03-e-77",
+    "question": "Hva heter den funksjonelle enheten i nyrene som filtrerer blodet?",
+    "answer": "Nefron",
+    "category": "Naturvitenskap",
+    "difficulty": "medium",
+    "acceptedAnswers": []
+  },
+  {
+    "id": "qh-original-dec03-e-109",
+    "question": "Hvilken fugl er kjent for å lagre nøtter i bakken og har blå fjær på vingene?",
+    "answer": "Nøtteskrike",
+    "category": "Dyr og natur",
+    "difficulty": "medium",
+    "acceptedAnswers": []
+  },
+  {
+    "id": "qh-original-dec03-e-131",
+    "question": "Hva heter den franske retten med tynne pannekaker og en appelsinsaus som gjerne flamberes?",
+    "answer": "Crêpes Suzette",
+    "category": "Mat og drikke",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Crepes Suzette"
+    ]
+  },
+  {
+    "id": "qh-original-dec03-e-164",
+    "question": "Hvilken komponist skrev musikken til operaen La traviata?",
+    "answer": "Giuseppe Verdi",
+    "category": "Musikk",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Verdi"
+    ]
+  },
+  {
+    "id": "qh-original-dec03-e-182",
+    "question": "Hvilken skuespiller spiller Marge Gunderson i filmen Fargo fra 1996?",
+    "answer": "Frances McDormand",
+    "category": "Film",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "McDormand"
+    ]
+  },
+  {
+    "id": "qh-original-dec03-e-206",
+    "question": "Hvem skrev romanen Den fremmede?",
+    "answer": "Albert Camus",
+    "category": "Litteratur",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Camus"
+    ]
+  },
+  {
+    "id": "qh-original-dec03-e-231",
+    "question": "Hvilken fotballklubb spiller hjemmekampene på Mestalla?",
+    "answer": "Valencia CF",
+    "category": "Sport",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Valencia"
+    ]
+  },
+  {
+    "id": "qh-original-dec03-e-256",
+    "question": "Hvem malte bildet «Ettermiddag på La Grande Jatte»?",
+    "answer": "Georges Seurat",
+    "category": "Kunst og kultur",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Seurat"
+    ]
+  },
+  {
+    "id": "qh-original-dec03-e-272",
+    "question": "Hva heter bildeformatet der bokstaven G står for Graphics og som støtter enkle animasjoner?",
+    "answer": "GIF",
+    "category": "Teknologi",
+    "difficulty": "medium",
+    "acceptedAnswers": []
+  },
+  {
+    "id": "qh-original-dec03-e-286",
+    "question": "Hva kalles et ord som er lånt inn fra et annet språk?",
+    "answer": "Lånord",
+    "category": "Språk og ord",
+    "difficulty": "medium",
+    "acceptedAnswers": []
+  },
+  {
+    "id": "qh-original-dec03-e-298",
+    "question": "Hva heter den greske guden for vin og ekstase?",
+    "answer": "Dionysos",
+    "category": "Mytologi og religion",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Dionysus"
+    ]
+  },
+  {
+    "id": "qh-original-dec03-e-310",
+    "question": "Hvilken skuespiller spilte Rachel Green i Friends?",
+    "answer": "Jennifer Aniston",
+    "category": "TV-serier",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Aniston"
+    ]
+  },
+  {
+    "id": "qh-original-dec03-e-323",
+    "question": "Hvilket brettspill har som mål å få fire brikker på rad i et vertikalt rutenett?",
+    "answer": "Fire på rad",
+    "category": "Brettspill",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Connect Four"
+    ]
+  },
+  {
+    "id": "qh-original-dec03-e-326",
+    "question": "Hva heter figuren som er den vanligste hovedskurken i Super Mario-serien?",
+    "answer": "Bowser",
+    "category": "TV-spill",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "King Koopa"
+    ]
+  },
+  {
+    "id": "qh-original-dec03-e-332",
+    "question": "Hva heter parlamentet på Island?",
+    "answer": "Alltinget",
+    "category": "Samfunn og politikk",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Alþingi",
+      "Althing"
+    ]
+  },
+  {
+    "id": "qh-original-dec03-e-3",
+    "question": "Hvilken elv renner gjennom den tyske byen Bremen?",
+    "answer": "Weser",
+    "category": "Geografi",
+    "difficulty": "medium",
+    "acceptedAnswers": []
+  },
+  {
+    "id": "qh-original-dec03-e-32",
+    "question": "Hva heter fjorden som går inn til tettstedet Eidsdal og bygda Norddal?",
+    "answer": "Norddalsfjorden",
+    "category": "Norge",
+    "difficulty": "medium",
+    "acceptedAnswers": []
+  },
+  {
+    "id": "qh-original-dec03-e-55",
+    "question": "Hvilken svensk konge falt i slaget ved Lützen i 1632?",
+    "answer": "Gustav II Adolf",
+    "category": "Historie",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Gustav Adolf",
+      "Gustav 2 Adolf"
+    ]
+  },
+  {
+    "id": "qh-original-dec03-e-78",
+    "question": "Hva heter enheten for magnetisk flukstetthet?",
+    "answer": "Tesla",
+    "category": "Naturvitenskap",
+    "difficulty": "medium",
+    "acceptedAnswers": []
+  },
+  {
+    "id": "qh-original-dec03-e-111",
+    "question": "Hva heter det nordamerikanske dyret med svart ansiktsmaske og stripete hale?",
+    "answer": "Vaskebjørn",
+    "category": "Dyr og natur",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Raccoon"
+    ]
+  },
+  {
+    "id": "qh-original-dec03-e-132",
+    "question": "Hva heter den italienske pastatypen som består av små, hule rør med skrå ender?",
+    "answer": "Penne",
+    "category": "Mat og drikke",
+    "difficulty": "medium",
+    "acceptedAnswers": []
+  },
+  {
+    "id": "qh-original-dec03-e-165",
+    "question": "Hvilket band ga ut albumet Ten i 1991?",
+    "answer": "Pearl Jam",
+    "category": "Musikk",
+    "difficulty": "medium",
+    "acceptedAnswers": []
+  },
+  {
+    "id": "qh-original-dec03-e-185",
+    "question": "Hvilken animasjonsfilm fra 2001 handler om to monstre som jobber på en skremmefabrikk?",
+    "answer": "Monsters, Inc.",
+    "category": "Film",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Monsters Inc",
+      "Monsterbedriften"
+    ]
+  },
+  {
+    "id": "qh-original-dec03-e-209",
+    "question": "Hvem skrev romanen Frankenstein?",
+    "answer": "Mary Shelley",
+    "category": "Litteratur",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Shelley"
+    ]
+  },
+  {
+    "id": "qh-original-dec03-e-234",
+    "question": "Hvilken idrett forbindes med verdensmesterskapet på Crucible Theatre i Sheffield?",
+    "answer": "Snooker",
+    "category": "Sport",
+    "difficulty": "medium",
+    "acceptedAnswers": []
+  },
+  {
+    "id": "qh-original-dec03-e-257",
+    "question": "Hvilken kunstner malte «Las Meninas»?",
+    "answer": "Diego Velázquez",
+    "category": "Kunst og kultur",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Diego Velazquez",
+      "Velazquez"
+    ]
+  },
+  {
+    "id": "qh-original-dec03-e-275",
+    "question": "Hva heter den trådløse teknologien som er oppkalt etter den danske kongen Harald Blåtann?",
+    "answer": "Bluetooth",
+    "category": "Teknologi",
+    "difficulty": "medium",
+    "acceptedAnswers": []
+  },
+  {
+    "id": "qh-original-dec03-e-287",
+    "question": "Hva heter det eldgamle egyptiske skriftsystemet med billedtegn?",
+    "answer": "Hieroglyfer",
+    "category": "Språk og ord",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Hieroglyf"
+    ]
+  },
+  {
+    "id": "qh-original-dec03-e-299",
+    "question": "Hva heter den egyptiske solguden som ofte avbildes med en solskive over hodet?",
+    "answer": "Ra",
+    "category": "Mytologi og religion",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Re"
+    ]
+  },
+  {
+    "id": "qh-original-dec03-e-311",
+    "question": "Hva heter den fiktive byen der den amerikanske serien Desperate Housewives foregår?",
+    "answer": "Fairview",
+    "category": "TV-serier",
+    "difficulty": "medium",
+    "acceptedAnswers": []
+  },
+  {
+    "id": "qh-original-dec03-e-325",
+    "question": "Hvilket spill bruker et brett med 24 trekantede felter og 15 brikker for hver spiller?",
+    "answer": "Backgammon",
+    "category": "Brettspill",
+    "difficulty": "medium",
+    "acceptedAnswers": []
+  },
+  {
+    "id": "qh-original-dec03-e-327",
+    "question": "Hva heter hovedfiguren i den klassiske spillserien Metroid?",
+    "answer": "Samus Aran",
+    "category": "TV-spill",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Samus"
+    ]
+  },
+  {
+    "id": "qh-original-dec03-e-334",
+    "question": "Hva heter den internasjonale organisasjonen som har hovedkontor i Genève og regulerer internasjonal handel?",
+    "answer": "WTO",
+    "category": "Samfunn og politikk",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Verdens handelsorganisasjon"
+    ]
+  },
+  {
+    "id": "qh-original-dec03-e-4",
+    "question": "Hvilken italiensk by er hovedstad i regionen Liguria?",
+    "answer": "Genova",
+    "category": "Geografi",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Genoa"
+    ]
+  },
+  {
+    "id": "qh-original-dec03-e-33",
+    "question": "Hvilken norsk forfatter skrev romanen Fugletribunalet?",
+    "answer": "Agnes Ravatn",
+    "category": "Norge",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Ravatn"
+    ]
+  },
+  {
+    "id": "qh-original-dec03-e-56",
+    "question": "Hvem var den første presidenten i Tsjekkoslovakia?",
+    "answer": "Tomáš Garrigue Masaryk",
+    "category": "Historie",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Tomas Masaryk",
+      "Masaryk"
+    ]
+  },
+  {
+    "id": "qh-original-dec03-e-79",
+    "question": "Hvilket grunnstoff har symbolet Ni?",
+    "answer": "Nikkel",
+    "category": "Naturvitenskap",
+    "difficulty": "medium",
+    "acceptedAnswers": []
+  },
+  {
+    "id": "qh-original-dec03-e-114",
+    "question": "Hva heter det lille rovdyret med hvit vinterpels og svart halespiss?",
+    "answer": "Røyskatt",
+    "category": "Dyr og natur",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Hermelin"
+    ]
+  },
+  {
+    "id": "qh-original-dec03-e-134",
+    "question": "Hva heter den søramerikanske retten der rå fisk marineres i sitrusjuice?",
+    "answer": "Ceviche",
+    "category": "Mat og drikke",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Seviche"
+    ]
+  },
+  {
+    "id": "qh-original-dec03-e-167",
+    "question": "Hvilken amerikansk gruppe ga ut albumet Hotel California?",
+    "answer": "Eagles",
+    "category": "Musikk",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "The Eagles"
+    ]
+  },
+  {
+    "id": "qh-original-dec03-e-187",
+    "question": "Hvilken skuespiller spiller hovedrollen i filmen The Big Lebowski?",
+    "answer": "Jeff Bridges",
+    "category": "Film",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Bridges"
+    ]
+  },
+  {
+    "id": "qh-original-dec03-e-210",
+    "question": "Hvilken forfatter skrev romanen Dracula?",
+    "answer": "Bram Stoker",
+    "category": "Litteratur",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Stoker"
+    ]
+  },
+  {
+    "id": "qh-original-dec03-e-237",
+    "question": "Hvilken rumensk turner fikk den første perfekte tieren i olympisk turn i 1976?",
+    "answer": "Nadia Comăneci",
+    "category": "Sport",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Nadia Comaneci",
+      "Comaneci"
+    ]
+  },
+  {
+    "id": "qh-original-dec03-e-258",
+    "question": "Hvilken nederlandsk kunstner er kjent for abstrakte bilder med svarte linjer og rektangler i primærfarger?",
+    "answer": "Piet Mondrian",
+    "category": "Kunst og kultur",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Mondrian"
+    ]
+  },
+  {
+    "id": "qh-original-dec03-e-277",
+    "question": "Hvilket selskap produserer bilmodellen MX-5?",
+    "answer": "Mazda",
+    "category": "Teknologi",
+    "difficulty": "medium",
+    "acceptedAnswers": []
+  },
+  {
+    "id": "qh-original-dec03-e-288",
+    "question": "Hvilket språk har ordet «danke» for takk?",
+    "answer": "Tysk",
+    "category": "Språk og ord",
+    "difficulty": "medium",
+    "acceptedAnswers": []
+  },
+  {
+    "id": "qh-original-dec03-e-305",
+    "question": "Hva heter det store verdens­treet i norrøn mytologi?",
+    "answer": "Yggdrasil",
+    "category": "Mytologi og religion",
+    "difficulty": "medium",
+    "acceptedAnswers": []
+  },
+  {
+    "id": "qh-original-dec03-e-312",
+    "question": "Hvilken skuespiller spiller Saul Goodman i Better Call Saul?",
+    "answer": "Bob Odenkirk",
+    "category": "TV-serier",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Odenkirk"
+    ]
+  },
+  {
+    "id": "qh-original-dec03-e-331",
+    "question": "Hva heter den lilla dragen i en spillserie som opprinnelig kom til PlayStation i 1998?",
+    "answer": "Spyro",
+    "category": "TV-spill",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Spyro the Dragon"
+    ]
+  },
+  {
+    "id": "qh-original-dec03-e-335",
+    "question": "Hva heter det føderale underhuset i Tyskland?",
+    "answer": "Forbundsdagen",
+    "category": "Samfunn og politikk",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Bundestag"
+    ]
+  },
+  {
+    "id": "qh-original-dec03-e-14",
+    "question": "Hvilken by i Sveits ligger ved innsjøen Vierwaldstättersjøen og er kjent for Kapellbrücke?",
+    "answer": "Luzern",
+    "category": "Geografi",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Lucerne"
+    ]
+  },
+  {
+    "id": "qh-original-dec03-e-37",
+    "question": "Hva heter innsjøen som byen Gjøvik ligger ved?",
+    "answer": "Mjøsa",
+    "category": "Norge",
+    "difficulty": "medium",
+    "acceptedAnswers": []
+  },
+  {
+    "id": "qh-original-dec03-e-58",
+    "question": "Hvilken by var sentrum for den antikke minoiske kulturen på Kreta, kjent for sitt palass?",
+    "answer": "Knossos",
+    "category": "Historie",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Knosos"
+    ]
+  },
+  {
+    "id": "qh-original-dec03-e-80",
+    "question": "Hva heter den delen av hjertet som pumper oksygenrikt blod ut i aorta?",
+    "answer": "Venstre hjertekammer",
+    "category": "Naturvitenskap",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Venstre ventrikkel"
+    ]
+  },
+  {
+    "id": "qh-original-dec03-e-115",
+    "question": "Hvilken fugl har den vitenskapelige betegnelsen Cygnus olor?",
+    "answer": "Knoppsvane",
+    "category": "Dyr og natur",
+    "difficulty": "medium",
+    "acceptedAnswers": []
+  },
+  {
+    "id": "qh-original-dec03-e-136",
+    "question": "Hva heter den franske retten med snegler, ofte servert med hvitløkssmør?",
+    "answer": "Escargots",
+    "category": "Mat og drikke",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Escargot"
+    ]
+  },
+  {
+    "id": "qh-original-dec03-e-170",
+    "question": "Hvilket svensk rockeband hadde en internasjonal hit med «The Final Countdown»?",
+    "answer": "Europe",
+    "category": "Musikk",
+    "difficulty": "medium",
+    "acceptedAnswers": []
+  },
+  {
+    "id": "qh-original-dec03-e-188",
+    "question": "Hva heter filmen fra 1990 om en mann som er et spøkelse og forsøker å kontakte kjæresten sin?",
+    "answer": "Ghost",
+    "category": "Film",
+    "difficulty": "medium",
+    "acceptedAnswers": []
+  },
+  {
+    "id": "qh-original-dec03-e-212",
+    "question": "Hvilken forfatter skrev romanen Stormfulle høyder?",
+    "answer": "Emily Brontë",
+    "category": "Litteratur",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Emily Bronte"
+    ]
+  },
+  {
+    "id": "qh-original-dec03-e-238",
+    "question": "Hvilken britisk løper vant OL-gull på både 5000 og 10 000 meter i 2012 og 2016?",
+    "answer": "Mo Farah",
+    "category": "Sport",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Mohamed Farah",
+      "Farah"
+    ]
+  },
+  {
+    "id": "qh-original-dec03-e-259",
+    "question": "Hvem tegnet det berømte glasspyramideanlegget foran Louvre?",
+    "answer": "I. M. Pei",
+    "category": "Kunst og kultur",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "IM Pei",
+      "Pei"
+    ]
+  },
+  {
+    "id": "qh-original-dec03-e-278",
+    "question": "Hva står bokstaven R for i forkortelsen RAM?",
+    "answer": "Random",
+    "category": "Teknologi",
+    "difficulty": "medium",
+    "acceptedAnswers": []
+  },
+  {
+    "id": "qh-original-dec03-e-289",
+    "question": "Hva kalles rim der slutten av to eller flere verselinjer har samme lyd?",
+    "answer": "Enderim",
+    "category": "Språk og ord",
+    "difficulty": "medium",
+    "acceptedAnswers": []
+  },
+  {
+    "id": "qh-original-dec03-e-306",
+    "question": "Hvilken hinduistisk gud avbildes ofte med elefanthode?",
+    "answer": "Ganesha",
+    "category": "Mytologi og religion",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Ganesh"
+    ]
+  },
+  {
+    "id": "qh-original-dec03-e-313",
+    "question": "Hva heter den fiktive byen der den britiske serien Midsomer Murders hovedsakelig har sitt politihovedkvarter?",
+    "answer": "Causton",
+    "category": "TV-serier",
+    "difficulty": "medium",
+    "acceptedAnswers": []
+  },
+  {
+    "id": "qh-original-dec03-e-336",
+    "question": "Hva heter valutaen i Tsjekkia?",
+    "answer": "Tsjekkisk koruna",
+    "category": "Samfunn og politikk",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Koruna",
+      "Tsjekkisk krone"
+    ]
+  },
+  {
+    "id": "qh-original-dec03-e-15",
+    "question": "Hvilken elv renner gjennom den irske hovedstaden Dublin?",
+    "answer": "Liffey",
+    "category": "Geografi",
+    "difficulty": "medium",
+    "acceptedAnswers": []
+  },
+  {
+    "id": "qh-original-dec03-e-38",
+    "question": "Hvilken norsk maler er kjent for bildet «Vinternatt i Rondane»?",
+    "answer": "Harald Sohlberg",
+    "category": "Norge",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Sohlberg"
+    ]
+  },
+  {
+    "id": "qh-original-dec03-e-59",
+    "question": "Hva het den franske oppdageren som ga navn til en øygruppe i Sør-Stillehavet, og ledet en jordomseiling på 1760-tallet?",
+    "answer": "Louis Antoine de Bougainville",
+    "category": "Historie",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Bougainville"
+    ]
+  },
+  {
+    "id": "qh-original-dec03-e-81",
+    "question": "Hvilket metall er flytende ved vanlig romtemperatur?",
+    "answer": "Kvikksølv",
+    "category": "Naturvitenskap",
+    "difficulty": "medium",
+    "acceptedAnswers": []
+  },
+  {
+    "id": "qh-original-dec03-e-116",
+    "question": "Hva heter den afrikanske antilopen som er kjent for sine lange, spiralformede horn hos hannene og har navnet «greater kudu» på engelsk?",
+    "answer": "Stor kudu",
+    "category": "Dyr og natur",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Kudu"
+    ]
+  },
+  {
+    "id": "qh-original-dec03-e-138",
+    "question": "Hva heter den franske osten fra Normandie med hvitmugg og rund form, oppkalt etter en landsby?",
+    "answer": "Camembert",
+    "category": "Mat og drikke",
+    "difficulty": "medium",
+    "acceptedAnswers": []
+  },
+  {
+    "id": "qh-original-dec03-e-172",
+    "question": "Hvilket band hadde en hit med sangen «Iris» i 1998?",
+    "answer": "Goo Goo Dolls",
+    "category": "Musikk",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "The Goo Goo Dolls"
+    ]
+  },
+  {
+    "id": "qh-original-dec03-e-191",
+    "question": "Hvilken film fra 1998 handler om et virtuelt TV-program der hovedpersonen ikke vet at livet hans er filmet?",
+    "answer": "The Truman Show",
+    "category": "Film",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Truman Show"
+    ]
+  },
+  {
+    "id": "qh-original-dec03-e-214",
+    "question": "Hvem skrev romanen Den uendelige historien?",
+    "answer": "Michael Ende",
+    "category": "Litteratur",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Ende"
+    ]
+  },
+  {
+    "id": "qh-original-dec03-e-239",
+    "question": "Hvilken fotballklubb spiller sine hjemmekamper på Johan Cruijff Arena?",
+    "answer": "Ajax",
+    "category": "Sport",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Ajax Amsterdam"
+    ]
+  },
+  {
+    "id": "qh-original-dec03-e-260",
+    "question": "Hvilken norsk maler er kjent for bildet «Kampen for tilværelsen»?",
+    "answer": "Christian Krohg",
+    "category": "Kunst og kultur",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Krohg"
+    ]
+  },
+  {
+    "id": "qh-original-dec03-e-280",
+    "question": "Hvilket selskap produserer kameraene i EOS-serien?",
+    "answer": "Canon",
+    "category": "Teknologi",
+    "difficulty": "medium",
+    "acceptedAnswers": []
+  },
+  {
+    "id": "qh-original-dec03-e-291",
+    "question": "Hvilket språk har ordet «grazie» for takk?",
+    "answer": "Italiensk",
+    "category": "Språk og ord",
+    "difficulty": "medium",
+    "acceptedAnswers": []
+  },
+  {
+    "id": "qh-original-dec03-e-308",
+    "question": "Hva heter den greske figuren som ifølge myten stjal ilden fra gudene?",
+    "answer": "Prometevs",
+    "category": "Mytologi og religion",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Prometheus"
+    ]
+  },
+  {
+    "id": "qh-original-dec03-e-315",
+    "question": "Hva heter legen som Zach Braff spiller i TV-serien Scrubs?",
+    "answer": "J. D. Dorian",
+    "category": "TV-serier",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "JD",
+      "John Dorian",
+      "Dorian"
+    ]
+  },
+  {
+    "id": "qh-original-dec03-e-339",
+    "question": "Hva heter valutaen i Vietnam?",
+    "answer": "Dong",
+    "category": "Samfunn og politikk",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Đồng"
+    ]
+  },
+  {
+    "id": "qh-original-dec03-e-17",
+    "question": "Hva heter hovedstaden i den canadiske provinsen Newfoundland og Labrador?",
+    "answer": "St. John's",
+    "category": "Geografi",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "St Johns"
+    ]
+  },
+  {
+    "id": "qh-original-dec03-e-41",
+    "question": "Hva heter det tradisjonelle båtslaget med høye stevner fra Nord-Norge?",
+    "answer": "Nordlandsbåt",
+    "category": "Norge",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Nordlandsbåten"
+    ]
+  },
+  {
+    "id": "qh-original-dec03-e-60",
+    "question": "Hvem var president i USA da Berlinmuren falt?",
+    "answer": "George H. W. Bush",
+    "category": "Historie",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "George Bush senior",
+      "Bush senior",
+      "George Herbert Walker Bush"
+    ]
+  },
+  {
+    "id": "qh-original-dec03-e-82",
+    "question": "Hva heter det ytterste laget av jordas atmosfære?",
+    "answer": "Eksosfæren",
+    "category": "Naturvitenskap",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Eksosfære"
+    ]
+  },
+  {
+    "id": "qh-original-dec03-e-124",
+    "question": "Hvilket treslag har det vitenskapelige navnet Betula pendula?",
+    "answer": "Hengebjørk",
+    "category": "Dyr og natur",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Vortebjørk"
+    ]
+  },
+  {
+    "id": "qh-original-dec03-e-141",
+    "question": "Hva heter den italienske sausen som lages av eggeplommer, sukker og søt vin?",
+    "answer": "Zabaglione",
+    "category": "Mat og drikke",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Zabaione"
+    ]
+  },
+  {
+    "id": "qh-original-dec03-e-176",
+    "question": "Hvilken islandsk sanger ga ut albumet Debut i 1993?",
+    "answer": "Björk",
+    "category": "Musikk",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Bjork"
+    ]
+  },
+  {
+    "id": "qh-original-dec03-e-192",
+    "question": "Hvilken skuespiller spiller hovedrollen som Rocky Balboa?",
+    "answer": "Sylvester Stallone",
+    "category": "Film",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Stallone"
+    ]
+  },
+  {
+    "id": "qh-original-dec03-e-215",
+    "question": "Hvilken norsk forfatter skapte detektivfiguren Konrad Sejer?",
+    "answer": "Karin Fossum",
+    "category": "Litteratur",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Fossum"
+    ]
+  },
+  {
+    "id": "qh-original-dec03-e-241",
+    "question": "Hvilken amerikansk bokser var kjent som «The Brown Bomber»?",
+    "answer": "Joe Louis",
+    "category": "Sport",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Louis"
+    ]
+  },
+  {
+    "id": "qh-original-dec03-e-262",
+    "question": "Hvem malte bildet «The Hay Wain» fra 1821?",
+    "answer": "John Constable",
+    "category": "Kunst og kultur",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Constable"
+    ]
+  },
+  {
+    "id": "qh-original-dec03-e-281",
+    "question": "Hva heter programmeringsspråket utviklet av Dennis Ritchie på 1970-tallet?",
+    "answer": "C",
+    "category": "Teknologi",
+    "difficulty": "medium",
+    "acceptedAnswers": []
+  },
+  {
+    "id": "qh-original-dec03-e-293",
+    "question": "Hva kalles den språklige betegnelsen på navn på steder?",
+    "answer": "Toponym",
+    "category": "Språk og ord",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Stedsnavn"
+    ]
+  },
+  {
+    "id": "qh-original-dec03-e-309",
+    "question": "Hva heter den greske guden for underverdenen?",
+    "answer": "Hades",
+    "category": "Mytologi og religion",
+    "difficulty": "medium",
+    "acceptedAnswers": []
+  },
+  {
+    "id": "qh-original-dec03-e-316",
+    "question": "Hvilken skuespiller spiller hovedrollen som Raymond Reddington i The Blacklist?",
+    "answer": "James Spader",
+    "category": "TV-serier",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Spader"
+    ]
+  },
+  {
+    "id": "qh-original-dec03-e-340",
+    "question": "Hva heter den internasjonale organisasjonen med hovedkontor i Lyon som fremmer politisamarbeid mellom land?",
+    "answer": "Interpol",
+    "category": "Samfunn og politikk",
+    "difficulty": "medium",
+    "acceptedAnswers": []
+  },
+  {
+    "id": "qh-original-dec03-e-19",
+    "question": "Hvilken britisk by ligger ved elva Tyne?",
+    "answer": "Newcastle upon Tyne",
+    "category": "Geografi",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Newcastle"
+    ]
+  },
+  {
+    "id": "qh-original-dec03-e-44",
+    "question": "Hvilken norsk by ligger ved utløpet av Namsen?",
+    "answer": "Namsos",
+    "category": "Norge",
+    "difficulty": "medium",
+    "acceptedAnswers": []
+  },
+  {
+    "id": "qh-original-dec03-e-62",
+    "question": "Hva het den romerske generalen som beseiret Hannibal ved Zama?",
+    "answer": "Scipio Africanus",
+    "category": "Historie",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Scipio"
+    ]
+  },
+  {
+    "id": "qh-original-dec03-e-83",
+    "question": "Hva heter måleenheten for radioaktiv aktivitet?",
+    "answer": "Becquerel",
+    "category": "Naturvitenskap",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Bq"
+    ]
+  },
+  {
+    "id": "qh-original-dec03-e-126",
+    "question": "Hva heter den store, vingeløse fuglen fra Sør-Amerika som ligner en struts?",
+    "answer": "Nandu",
+    "category": "Dyr og natur",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Nanduer"
+    ]
+  },
+  {
+    "id": "qh-original-dec03-e-143",
+    "question": "Hva heter den franske salaten fra Nice som ofte inneholder tunfisk, egg og oliven?",
+    "answer": "Salade niçoise",
+    "category": "Mat og drikke",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Nicoisesalat",
+      "Salat Niçoise"
+    ]
+  },
+  {
+    "id": "qh-original-dec03-e-177",
+    "question": "Hvilken komponist skrev orkestersuiten Planetene?",
+    "answer": "Gustav Holst",
+    "category": "Musikk",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Holst"
+    ]
+  },
+  {
+    "id": "qh-original-dec03-e-195",
+    "question": "Hvilken skuespiller spiller hovedrollen som Oskar Schindler i Schindlers liste?",
+    "answer": "Liam Neeson",
+    "category": "Film",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Neeson"
+    ]
+  },
+  {
+    "id": "qh-original-dec03-e-217",
+    "question": "Hvem skrev romanen Et lite liv?",
+    "answer": "Hanya Yanagihara",
+    "category": "Litteratur",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Yanagihara"
+    ]
+  },
+  {
+    "id": "qh-original-dec03-e-244",
+    "question": "Hvilken australsk tennisspiller vant alle fire Grand Slam-turneringene i samme kalenderår både i 1962 og 1969?",
+    "answer": "Rod Laver",
+    "category": "Sport",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Laver"
+    ]
+  },
+  {
+    "id": "qh-original-dec03-e-263",
+    "question": "Hvilken fransk kunstner er kjent for maleriet «Olympia» fra 1863?",
+    "answer": "Édouard Manet",
+    "category": "Kunst og kultur",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Edouard Manet",
+      "Manet"
+    ]
+  },
+  {
+    "id": "qh-original-dec03-e-282",
+    "question": "Hvilket bilmerke har en modell som heter Civic?",
+    "answer": "Honda",
+    "category": "Teknologi",
+    "difficulty": "medium",
+    "acceptedAnswers": []
+  },
+  {
+    "id": "qh-original-dec03-e-295",
+    "question": "Hva kalles et ord som erstatter et substantiv, som «han» eller «den»?",
+    "answer": "Pronomen",
+    "category": "Språk og ord",
+    "difficulty": "medium",
+    "acceptedAnswers": []
+  },
+  {
+    "id": "qh-original-dec03-e-318",
+    "question": "Hva heter karakteren som Steve Carell spiller i den amerikanske serien The Office?",
+    "answer": "Michael Scott",
+    "category": "TV-serier",
+    "difficulty": "medium",
+    "acceptedAnswers": []
+  },
+  {
+    "id": "qh-original-dec03-e-341",
+    "question": "Hva heter valutaen i Sør-Afrika?",
+    "answer": "Rand",
+    "category": "Samfunn og politikk",
+    "difficulty": "medium",
+    "acceptedAnswers": []
+  },
+  {
+    "id": "qh-original-dec03-e-21",
+    "question": "Hva heter hovedstaden i den autonome regionen Baskerland i Spania?",
+    "answer": "Vitoria-Gasteiz",
+    "category": "Geografi",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Vitoria",
+      "Gasteiz"
+    ]
+  },
+  {
+    "id": "qh-original-dec03-e-48",
+    "question": "Hva heter fjorden som danner den innerste delen av Sognefjorden mot Skjolden?",
+    "answer": "Lustrafjorden",
+    "category": "Norge",
+    "difficulty": "medium",
+    "acceptedAnswers": []
+  },
+  {
+    "id": "qh-original-dec03-e-70",
+    "question": "Hva het den sørafrikanske politikeren som delte Nobels fredspris med Nelson Mandela i 1993?",
+    "answer": "F. W. de Klerk",
+    "category": "Historie",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Frederik de Klerk",
+      "De Klerk"
+    ]
+  },
+  {
+    "id": "qh-original-dec03-e-85",
+    "question": "Hvilket grunnstoff har det kjemiske symbolet Al?",
+    "answer": "Aluminium",
+    "category": "Naturvitenskap",
+    "difficulty": "medium",
+    "acceptedAnswers": []
+  },
+  {
+    "id": "qh-original-dec03-e-128",
+    "question": "Hva heter den lille fuglen som er Europas minste, med en gul eller oransje stripe på issen?",
+    "answer": "Fuglekonge",
+    "category": "Dyr og natur",
+    "difficulty": "medium",
+    "acceptedAnswers": []
+  },
+  {
+    "id": "qh-original-dec03-e-144",
+    "question": "Hva heter den italienske, flate brødtypen som gjerne toppes med olivenolje og rosmarin?",
+    "answer": "Focaccia",
+    "category": "Mat og drikke",
+    "difficulty": "medium",
+    "acceptedAnswers": []
+  },
+  {
+    "id": "qh-original-dec03-e-178",
+    "question": "Hvilken amerikansk sanger hadde en hit med «I Will Survive» i 1978?",
+    "answer": "Gloria Gaynor",
+    "category": "Musikk",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Gaynor"
+    ]
+  },
+  {
+    "id": "qh-original-dec03-e-197",
+    "question": "Hvem regisserte den sørkoreanske filmen Oldboy fra 2003?",
+    "answer": "Park Chan-wook",
+    "category": "Film",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Park Chan Wook"
+    ]
+  },
+  {
+    "id": "qh-original-dec03-e-219",
+    "question": "Hvem skrev romanen The Remains of the Day?",
+    "answer": "Kazuo Ishiguro",
+    "category": "Litteratur",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Ishiguro"
+    ]
+  },
+  {
+    "id": "qh-original-dec03-e-247",
+    "question": "Hvilken fotballklubb spiller hjemmekampene på Villa Park?",
+    "answer": "Aston Villa",
+    "category": "Sport",
+    "difficulty": "medium",
+    "acceptedAnswers": []
+  },
+  {
+    "id": "qh-original-dec03-e-264",
+    "question": "Hvilken svensk kunstner og illustratør malte bilder av hjemmet sitt i Sundborn?",
+    "answer": "Carl Larsson",
+    "category": "Kunst og kultur",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Larsson"
+    ]
+  },
+  {
+    "id": "qh-original-dec03-e-283",
+    "question": "Hvilket selskap står bak lydformatet og varemerket Dolby Atmos?",
+    "answer": "Dolby Laboratories",
+    "category": "Teknologi",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Dolby"
+    ]
+  },
+  {
+    "id": "qh-original-dec03-e-296",
+    "question": "Hva kalles en talemåte som er særegen for et geografisk område?",
+    "answer": "Dialekt",
+    "category": "Språk og ord",
+    "difficulty": "medium",
+    "acceptedAnswers": []
+  },
+  {
+    "id": "qh-original-dec03-e-319",
+    "question": "Hvilken skuespiller spiller hovedrollen som Tommy Shelby i Peaky Blinders?",
+    "answer": "Cillian Murphy",
+    "category": "TV-serier",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Murphy"
+    ]
+  },
+  {
+    "id": "qh-original-dec03-e-23",
+    "question": "Hva heter den største innsjøen i Skottland målt i areal?",
+    "answer": "Loch Lomond",
+    "category": "Geografi",
+    "difficulty": "medium",
+    "acceptedAnswers": []
+  },
+  {
+    "id": "qh-original-dec03-e-50",
+    "question": "Hva heter øya der tettstedet Kopervik ligger?",
+    "answer": "Karmøy",
+    "category": "Norge",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Karmøya"
+    ]
+  },
+  {
+    "id": "qh-original-dec03-e-71",
+    "question": "Hvilken fransk konge var kjent som Filip den smukke?",
+    "answer": "Filip IV",
+    "category": "Historie",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Philip IV"
+    ]
+  },
+  {
+    "id": "qh-original-dec03-e-86",
+    "question": "Hva heter den muskelen som skiller brysthulen fra bukhulen og er viktig ved innånding?",
+    "answer": "Mellomgulvet",
+    "category": "Naturvitenskap",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Diafragma"
+    ]
+  },
+  {
+    "id": "qh-original-dec03-e-129",
+    "question": "Hva heter den store nordamerikanske hjortearten som på engelsk kalles elk?",
+    "answer": "Wapiti",
+    "category": "Dyr og natur",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Wapitihjort"
+    ]
   }
 ];
