@@ -16307,5 +16307,483 @@ export const bookQuestions = [
     "category": "Historie",
     "difficulty": "medium",
     "acceptedAnswers": []
+  },
+  {
+    "id": "qh-original-dec03-4",
+    "question": "Hvilken dvergplanet ligger i asteroidebeltet mellom Mars og Jupiter?",
+    "answer": "Ceres",
+    "category": "Naturvitenskap",
+    "difficulty": "medium",
+    "acceptedAnswers": []
+  },
+  {
+    "id": "qh-original-dec03-6",
+    "question": "Hvem var grunnleggeren av Røde Kors som fikk Nobels fredspris i 1901?",
+    "answer": "Henry Dunant",
+    "category": "Historie",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Dunant"
+    ]
+  },
+  {
+    "id": "qh-original-dec03-7",
+    "question": "Hvilken østerriksk fredsaktivist ble første kvinne til å motta Nobels fredspris?",
+    "answer": "Bertha von Suttner",
+    "category": "Historie",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "von Suttner",
+      "Suttner"
+    ]
+  },
+  {
+    "id": "qh-original-dec03-8",
+    "question": "Hvilken svensk forfatter ble i 1909 første kvinne til å motta Nobelprisen i litteratur?",
+    "answer": "Selma Lagerlöf",
+    "category": "Litteratur",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Lagerlöf",
+      "Selma Lagerlof"
+    ]
+  },
+  {
+    "id": "qh-original-dec03-9",
+    "question": "Hvilken portugisisk øy er byen Funchal hovedstad på?",
+    "answer": "Madeira",
+    "category": "Geografi",
+    "difficulty": "medium",
+    "acceptedAnswers": []
+  },
+  {
+    "id": "qh-original-dec03-10",
+    "question": "Hvilken italiensk by ligger ved foten av vulkanen Etna?",
+    "answer": "Catania",
+    "category": "Geografi",
+    "difficulty": "medium",
+    "acceptedAnswers": []
+  },
+  {
+    "id": "qh-original-dec03-11",
+    "question": "Hvilken elv renner gjennom den franske byen Lyon og videre til Middelhavet?",
+    "answer": "Rhône",
+    "category": "Geografi",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Rhone"
+    ]
+  },
+  {
+    "id": "qh-original-dec03-12",
+    "question": "Hva heter den største øya i innsjøen Mjøsa?",
+    "answer": "Helgøya",
+    "category": "Geografi",
+    "difficulty": "medium",
+    "acceptedAnswers": []
+  },
+  {
+    "id": "qh-original-dec03-13",
+    "question": "I hvilket land ligger kystbyen Essaouira?",
+    "answer": "Marokko",
+    "category": "Geografi",
+    "difficulty": "medium",
+    "acceptedAnswers": []
+  },
+  {
+    "id": "qh-original-dec03-14",
+    "question": "Hvilken europeisk hovedstad har bydelen Užupis?",
+    "answer": "Vilnius",
+    "category": "Geografi",
+    "difficulty": "medium",
+    "acceptedAnswers": []
+  },
+  {
+    "id": "qh-original-dec03-15",
+    "question": "Hva heter sundet mellom Danmark og Sverige ved Helsingør?",
+    "answer": "Øresund",
+    "category": "Geografi",
+    "difficulty": "medium",
+    "acceptedAnswers": []
+  },
+  {
+    "id": "qh-original-dec03-16",
+    "question": "Hvilken nøtt er hovedingrediensen i den italienske desserten torrone i sin klassiske mandelvariant?",
+    "answer": "Mandel",
+    "category": "Mat og drikke",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Mandler"
+    ]
+  },
+  {
+    "id": "qh-original-dec03-17",
+    "question": "Hva heter den japanske pastaen av fermenterte soyabønner som ofte brukes i suppe?",
+    "answer": "Miso",
+    "category": "Mat og drikke",
+    "difficulty": "medium",
+    "acceptedAnswers": []
+  },
+  {
+    "id": "qh-original-dec03-18",
+    "question": "Hvilken frukt brukes til å lage den franske drikken calvados i sin vanligste variant?",
+    "answer": "Eple",
+    "category": "Mat og drikke",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Epler"
+    ]
+  },
+  {
+    "id": "qh-original-dec03-19",
+    "question": "Hva heter den spanske kalde suppen som vanligvis lages med tomater?",
+    "answer": "Gazpacho",
+    "category": "Mat og drikke",
+    "difficulty": "medium",
+    "acceptedAnswers": []
+  },
+  {
+    "id": "qh-original-dec03-20",
+    "question": "Hvilken belgfrukt er hovedingrediensen i tradisjonell hummus?",
+    "answer": "Kikerter",
+    "category": "Mat og drikke",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Kikert"
+    ]
+  },
+  {
+    "id": "qh-original-dec03-21",
+    "question": "Hva slags ost brukes tradisjonelt i gresk salat?",
+    "answer": "Feta",
+    "category": "Mat og drikke",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Fetaost"
+    ]
+  },
+  {
+    "id": "qh-original-dec03-22",
+    "question": "Hvilket band ga ut albumet Rumours i 1977?",
+    "answer": "Fleetwood Mac",
+    "category": "Musikk",
+    "difficulty": "medium",
+    "acceptedAnswers": []
+  },
+  {
+    "id": "qh-original-dec03-23",
+    "question": "Hvilken artist ga ut albumet Graceland i 1986?",
+    "answer": "Paul Simon",
+    "category": "Musikk",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Simon"
+    ]
+  },
+  {
+    "id": "qh-original-dec03-24",
+    "question": "Hvilket norsk band ga ut sangen «Splitter pine»?",
+    "answer": "DumDum Boys",
+    "category": "Musikk",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Dum Dum Boys"
+    ]
+  },
+  {
+    "id": "qh-original-dec03-25",
+    "question": "Hvilken britisk artist ga ut albumet Hounds of Love i 1985?",
+    "answer": "Kate Bush",
+    "category": "Musikk",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Bush"
+    ]
+  },
+  {
+    "id": "qh-original-dec03-26",
+    "question": "Hvilket instrument er den spanske musikeren Paco de Lucía kjent for å spille?",
+    "answer": "Gitar",
+    "category": "Musikk",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Flamencogitar"
+    ]
+  },
+  {
+    "id": "qh-original-dec03-27",
+    "question": "Hvem regisserte filmen The Grand Budapest Hotel?",
+    "answer": "Wes Anderson",
+    "category": "Film",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Anderson"
+    ]
+  },
+  {
+    "id": "qh-original-dec03-28",
+    "question": "Hvilken skuespiller spiller hovedrollen som Truman i The Truman Show?",
+    "answer": "Jim Carrey",
+    "category": "Film",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Carrey"
+    ]
+  },
+  {
+    "id": "qh-original-dec03-29",
+    "question": "Hvilken film fra 1993 handler om en værmelder som opplever samme dag om igjen?",
+    "answer": "Groundhog Day",
+    "category": "Film",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "En ny dag truer"
+    ]
+  },
+  {
+    "id": "qh-original-dec03-30",
+    "question": "Hvilken skuespiller spiller hovedrollen i filmen Cast Away fra 2000?",
+    "answer": "Tom Hanks",
+    "category": "Film",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Hanks"
+    ]
+  },
+  {
+    "id": "qh-original-dec03-31",
+    "question": "Hvilken italiensk regissør laget filmen Cinema Paradiso?",
+    "answer": "Giuseppe Tornatore",
+    "category": "Film",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Tornatore"
+    ]
+  },
+  {
+    "id": "qh-original-dec03-33",
+    "question": "Hvilken norsk kommune ligger Røros bergstad i?",
+    "answer": "Røros",
+    "category": "Norge",
+    "difficulty": "medium",
+    "acceptedAnswers": []
+  },
+  {
+    "id": "qh-original-dec03-35",
+    "question": "Hvilken norsk forfatter skrev romanen Fuglane?",
+    "answer": "Tarjei Vesaas",
+    "category": "Norge",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Vesaas"
+    ]
+  },
+  {
+    "id": "qh-original-dec03-36",
+    "question": "Hva heter fjellovergangen på E134 mellom Vinje og Røldal?",
+    "answer": "Haukelifjell",
+    "category": "Norge",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Haukeli"
+    ]
+  },
+  {
+    "id": "qh-original-dec03-37",
+    "question": "I hvilken idrett konkurreres det om Thomas Cup og Uber Cup?",
+    "answer": "Badminton",
+    "category": "Sport",
+    "difficulty": "medium",
+    "acceptedAnswers": []
+  },
+  {
+    "id": "qh-original-dec03-39",
+    "question": "I hvilken idrett brukes begrepet «ippon» om en avgjørende scoring?",
+    "answer": "Judo",
+    "category": "Sport",
+    "difficulty": "medium",
+    "acceptedAnswers": []
+  },
+  {
+    "id": "qh-original-dec03-41",
+    "question": "Hva heter den australske fuglen som er kjent for å etterligne mange forskjellige lyder og har en lyreformet hale?",
+    "answer": "Lyrehale",
+    "category": "Dyr og natur",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Lyrefugl"
+    ]
+  },
+  {
+    "id": "qh-original-dec03-42",
+    "question": "Hvilken dyregruppe tilhører salamandere?",
+    "answer": "Amfibier",
+    "category": "Dyr og natur",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Amfibium"
+    ]
+  },
+  {
+    "id": "qh-original-dec03-43",
+    "question": "Hva heter det største nålevende medlemmet av hjortefamilien?",
+    "answer": "Elg",
+    "category": "Dyr og natur",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Elgen"
+    ]
+  },
+  {
+    "id": "qh-original-dec03-44",
+    "question": "Hvilket treslag gir korken som tradisjonelt brukes i vinflasker?",
+    "answer": "Korkeik",
+    "category": "Dyr og natur",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Korkeiken"
+    ]
+  },
+  {
+    "id": "qh-original-dec03-45",
+    "question": "Hva står bokstaven G for i GPS på engelsk?",
+    "answer": "Global",
+    "category": "Teknologi",
+    "difficulty": "medium",
+    "acceptedAnswers": []
+  },
+  {
+    "id": "qh-original-dec03-46",
+    "question": "Hvilket selskap utviklet spillkonsollen Dreamcast?",
+    "answer": "Sega",
+    "category": "Teknologi",
+    "difficulty": "medium",
+    "acceptedAnswers": []
+  },
+  {
+    "id": "qh-original-dec03-47",
+    "question": "Hvilken kunstner malte bildet Nattverden i klosteret Santa Maria delle Grazie i Milano?",
+    "answer": "Leonardo da Vinci",
+    "category": "Kunst og kultur",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Da Vinci",
+      "Leonardo"
+    ]
+  },
+  {
+    "id": "qh-original-dec03-48",
+    "question": "Hvilken fransk billedhugger skapte skulpturen Tenkeren?",
+    "answer": "Auguste Rodin",
+    "category": "Kunst og kultur",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Rodin"
+    ]
+  },
+  {
+    "id": "qh-original-dec03-49",
+    "question": "Hvem skrev romanen Mesteren og Margarita?",
+    "answer": "Mikhail Bulgakov",
+    "category": "Litteratur",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Bulgakov"
+    ]
+  },
+  {
+    "id": "qh-original-dec03-50",
+    "question": "Hvilken britisk forfatter skapte detektiven Lord Peter Wimsey?",
+    "answer": "Dorothy L. Sayers",
+    "category": "Litteratur",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Dorothy Sayers",
+      "Sayers"
+    ]
+  },
+  {
+    "id": "qh-original-dec03-51",
+    "question": "Hvilken by var hovedstad i Vest-Tyskland fra 1949 til gjenforeningen i 1990?",
+    "answer": "Bonn",
+    "category": "Historie",
+    "difficulty": "medium",
+    "acceptedAnswers": []
+  },
+  {
+    "id": "qh-original-dec03-52",
+    "question": "Hvilken ekspedisjonsleder nådde Sydpolen sammen med blant andre Olav Bjaaland i 1911?",
+    "answer": "Roald Amundsen",
+    "category": "Historie",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Amundsen"
+    ]
+  },
+  {
+    "id": "qh-original-dec03-53",
+    "question": "Hva kalles et ord som har motsatt betydning av et annet ord?",
+    "answer": "Antonym",
+    "category": "Språk og ord",
+    "difficulty": "medium",
+    "acceptedAnswers": []
+  },
+  {
+    "id": "qh-original-dec03-54",
+    "question": "Hva betyr det latinske uttrykket «in vino veritas» på norsk?",
+    "answer": "I vinen er sannheten",
+    "category": "Språk og ord",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Sannheten ligger i vinen",
+      "I vin er det sannhet"
+    ]
+  },
+  {
+    "id": "qh-original-dec03-55",
+    "question": "Hva heter kafeen der vennegjengen i Friends ofte møtes?",
+    "answer": "Central Perk",
+    "category": "TV-serier",
+    "difficulty": "medium",
+    "acceptedAnswers": []
+  },
+  {
+    "id": "qh-original-dec03-56",
+    "question": "Hvilken britisk komiserie har hotellverten Basil som hovedperson?",
+    "answer": "Fawlty Towers",
+    "category": "TV-serier",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Hotell i særklasse"
+    ]
+  },
+  {
+    "id": "qh-original-dec03-57",
+    "question": "I hvilket brettspill forsøker man å finne ut hvem som begikk et mord, hvor og med hvilket våpen?",
+    "answer": "Cluedo",
+    "category": "Brettspill",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Clue"
+    ]
+  },
+  {
+    "id": "qh-original-dec03-58",
+    "question": "Hva heter den greske gudinnen for jakt som tilsvarer romernes Diana?",
+    "answer": "Artemis",
+    "category": "Mytologi og religion",
+    "difficulty": "medium",
+    "acceptedAnswers": []
+  },
+  {
+    "id": "qh-original-dec03-60",
+    "question": "Hvilken sveitsisk by er hovedsete for Verdens helseorganisasjon?",
+    "answer": "Genève",
+    "category": "Samfunn og politikk",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Geneve",
+      "Geneva"
+    ]
   }
 ];
