@@ -17448,5 +17448,874 @@ export const bookQuestions = [
     "acceptedAnswers": [
       "Helin"
     ]
+  },
+  {
+    "id": "qh-original-dec03-c-1",
+    "question": "Hva heter hovedstaden på den italienske øya Sardinia?",
+    "answer": "Cagliari",
+    "category": "Geografi",
+    "difficulty": "medium",
+    "acceptedAnswers": []
+  },
+  {
+    "id": "qh-original-dec03-c-2",
+    "question": "Hvilken sveitsisk innsjø ligger byen Locarno ved?",
+    "answer": "Lago Maggiore",
+    "category": "Geografi",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Maggiore"
+    ]
+  },
+  {
+    "id": "qh-original-dec03-c-4",
+    "question": "Hva heter hovedstaden i den australske delstaten Tasmania?",
+    "answer": "Hobart",
+    "category": "Geografi",
+    "difficulty": "medium",
+    "acceptedAnswers": []
+  },
+  {
+    "id": "qh-original-dec03-c-5",
+    "question": "Hvilken italiensk by er kjent for sin historiske hesteveddeløpsfestival Palio?",
+    "answer": "Siena",
+    "category": "Geografi",
+    "difficulty": "medium",
+    "acceptedAnswers": []
+  },
+  {
+    "id": "qh-original-dec03-c-6",
+    "question": "Hvilken britisk øy har hovedstaden Douglas?",
+    "answer": "Isle of Man",
+    "category": "Geografi",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Man"
+    ]
+  },
+  {
+    "id": "qh-original-dec03-c-7",
+    "question": "Hva heter fjellkjeden som strekker seg gjennom det nordlige Marokko langs Middelhavet?",
+    "answer": "Rif",
+    "category": "Geografi",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Rif-fjellene"
+    ]
+  },
+  {
+    "id": "qh-original-dec03-c-8",
+    "question": "Hvilken elv renner gjennom byen Porto?",
+    "answer": "Douro",
+    "category": "Geografi",
+    "difficulty": "medium",
+    "acceptedAnswers": []
+  },
+  {
+    "id": "qh-original-dec03-c-9",
+    "question": "Hva heter hovedstaden i den kanadiske provinsen Manitoba?",
+    "answer": "Winnipeg",
+    "category": "Geografi",
+    "difficulty": "medium",
+    "acceptedAnswers": []
+  },
+  {
+    "id": "qh-original-dec03-c-10",
+    "question": "Hvilken belgisk by er kjent for middelalderklokketårnet Belfort på torget Markt?",
+    "answer": "Brugge",
+    "category": "Geografi",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Bruges"
+    ]
+  },
+  {
+    "id": "qh-original-dec03-c-11",
+    "question": "På hvilken gresk øy ligger byen Lindos?",
+    "answer": "Rhodos",
+    "category": "Geografi",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Rodos"
+    ]
+  },
+  {
+    "id": "qh-original-dec03-c-13",
+    "question": "Hva heter den største øya i den danske øygruppen Færøyene?",
+    "answer": "Streymoy",
+    "category": "Geografi",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Strømø"
+    ]
+  },
+  {
+    "id": "qh-original-dec03-c-19",
+    "question": "Hva heter den historiske festningen på en øy utenfor Trondheim?",
+    "answer": "Munkholmen",
+    "category": "Norge",
+    "difficulty": "medium",
+    "acceptedAnswers": []
+  },
+  {
+    "id": "qh-original-dec03-c-21",
+    "question": "Hvilken norsk forfatter skrev romanen Før jeg brenner ned?",
+    "answer": "Gaute Heivoll",
+    "category": "Norge",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Heivoll"
+    ]
+  },
+  {
+    "id": "qh-original-dec03-c-24",
+    "question": "Hva heter den gamle gruvelandsbyen ved Røros der Olavsgruva ligger?",
+    "answer": "Storwartz",
+    "category": "Norge",
+    "difficulty": "medium",
+    "acceptedAnswers": []
+  },
+  {
+    "id": "qh-original-dec03-c-25",
+    "question": "Hvilken norsk forfatter skrev romanen Berlinerpoplene?",
+    "answer": "Anne B. Ragde",
+    "category": "Norge",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Anne Ragde",
+      "Ragde"
+    ]
+  },
+  {
+    "id": "qh-original-dec03-c-27",
+    "question": "Hvilken norsk by har det historiske trehusområdet Øvrebyen?",
+    "answer": "Kongsvinger",
+    "category": "Norge",
+    "difficulty": "medium",
+    "acceptedAnswers": []
+  },
+  {
+    "id": "qh-original-dec03-c-28",
+    "question": "Hva heter dalføret som følger elva Numedalslågen fra Hardangervidda mot Kongsberg?",
+    "answer": "Numedal",
+    "category": "Norge",
+    "difficulty": "medium",
+    "acceptedAnswers": []
+  },
+  {
+    "id": "qh-original-dec03-c-29",
+    "question": "Hvilken engelsk konge ble beseiret i slaget ved Hastings i 1066?",
+    "answer": "Harold Godwinson",
+    "category": "Historie",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Harold II"
+    ]
+  },
+  {
+    "id": "qh-original-dec03-c-30",
+    "question": "Hva het den franske revolusjonære som ble drept av Charlotte Corday?",
+    "answer": "Jean-Paul Marat",
+    "category": "Historie",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Marat"
+    ]
+  },
+  {
+    "id": "qh-original-dec03-c-31",
+    "question": "Hvilken romersk keiser lot bygge en mur tvers over det nordlige England?",
+    "answer": "Hadrian",
+    "category": "Historie",
+    "difficulty": "medium",
+    "acceptedAnswers": []
+  },
+  {
+    "id": "qh-original-dec03-c-32",
+    "question": "Hva het den siste tsaren av Russland?",
+    "answer": "Nikolaj II",
+    "category": "Historie",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Nikolai II",
+      "Nicholas II"
+    ]
+  },
+  {
+    "id": "qh-original-dec03-c-34",
+    "question": "Hvem var den første keiseren av det forente Kina?",
+    "answer": "Qin Shi Huang",
+    "category": "Historie",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Qin Shihuang"
+    ]
+  },
+  {
+    "id": "qh-original-dec03-c-35",
+    "question": "Hvilken norsk polfarer ledet Fram-ekspedisjonen fra 1893 til 1896?",
+    "answer": "Fridtjof Nansen",
+    "category": "Historie",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Nansen"
+    ]
+  },
+  {
+    "id": "qh-original-dec03-c-37",
+    "question": "Hvilken fransk kvinne ble henrettet i Rouen i 1431?",
+    "answer": "Jeanne d'Arc",
+    "category": "Historie",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Johanna av Orléans",
+      "Joan of Arc"
+    ]
+  },
+  {
+    "id": "qh-original-dec03-c-40",
+    "question": "Hvilken amerikansk president gikk av som følge av Watergate-skandalen?",
+    "answer": "Richard Nixon",
+    "category": "Historie",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Nixon"
+    ]
+  },
+  {
+    "id": "qh-original-dec03-c-41",
+    "question": "Hva heter enheten for elektrisk kapasitans?",
+    "answer": "Farad",
+    "category": "Naturvitenskap",
+    "difficulty": "medium",
+    "acceptedAnswers": []
+  },
+  {
+    "id": "qh-original-dec03-c-42",
+    "question": "Hvilket grunnstoff har symbolet Sn?",
+    "answer": "Tinn",
+    "category": "Naturvitenskap",
+    "difficulty": "medium",
+    "acceptedAnswers": []
+  },
+  {
+    "id": "qh-original-dec03-c-43",
+    "question": "Hva kalles læren om sopp?",
+    "answer": "Mykologi",
+    "category": "Naturvitenskap",
+    "difficulty": "medium",
+    "acceptedAnswers": []
+  },
+  {
+    "id": "qh-original-dec03-c-44",
+    "question": "Hvilket vitamin produseres i huden når den utsettes for UVB-stråling?",
+    "answer": "Vitamin D",
+    "category": "Naturvitenskap",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "D-vitamin"
+    ]
+  },
+  {
+    "id": "qh-original-dec03-c-45",
+    "question": "Hva heter det hardeste vevet i menneskekroppen?",
+    "answer": "Tannemalje",
+    "category": "Naturvitenskap",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Emalje"
+    ]
+  },
+  {
+    "id": "qh-original-dec03-c-46",
+    "question": "Hvilket grunnstoff har atomnummer 6?",
+    "answer": "Karbon",
+    "category": "Naturvitenskap",
+    "difficulty": "medium",
+    "acceptedAnswers": []
+  },
+  {
+    "id": "qh-original-dec03-c-47",
+    "question": "Hva kalles overgangen fra gass til væske?",
+    "answer": "Kondensasjon",
+    "category": "Naturvitenskap",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Kondensering"
+    ]
+  },
+  {
+    "id": "qh-original-dec03-c-49",
+    "question": "Hva heter den delen av hjernen som særlig koordinerer balanse og bevegelser?",
+    "answer": "Lillehjernen",
+    "category": "Naturvitenskap",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Cerebellum"
+    ]
+  },
+  {
+    "id": "qh-original-dec03-c-50",
+    "question": "Hva heter den vanligste typen sukker i melk?",
+    "answer": "Laktose",
+    "category": "Naturvitenskap",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Melkesukker"
+    ]
+  },
+  {
+    "id": "qh-original-dec03-c-51",
+    "question": "Hva kalles en organisme som lever på eller i en annen organisme og drar nytte av den på dens bekostning?",
+    "answer": "Parasitt",
+    "category": "Naturvitenskap",
+    "difficulty": "medium",
+    "acceptedAnswers": []
+  },
+  {
+    "id": "qh-original-dec03-c-52",
+    "question": "Hvilket grunnstoff har symbolet Zn?",
+    "answer": "Sink",
+    "category": "Naturvitenskap",
+    "difficulty": "medium",
+    "acceptedAnswers": []
+  },
+  {
+    "id": "qh-original-dec03-c-53",
+    "question": "Hva heter den store afrikanske fuglen med karakteristiske lange bein og fjærkam som jakter på slanger?",
+    "answer": "Sekretærfugl",
+    "category": "Dyr og natur",
+    "difficulty": "medium",
+    "acceptedAnswers": []
+  },
+  {
+    "id": "qh-original-dec03-c-56",
+    "question": "Hva heter den nordamerikanske sommerfuglen som trekker i store mengder til Mexico?",
+    "answer": "Monarksommerfugl",
+    "category": "Dyr og natur",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Monark"
+    ]
+  },
+  {
+    "id": "qh-original-dec03-c-57",
+    "question": "Hvilket dyr har det vitenskapelige navnet Gulo gulo?",
+    "answer": "Jerv",
+    "category": "Dyr og natur",
+    "difficulty": "medium",
+    "acceptedAnswers": []
+  },
+  {
+    "id": "qh-original-dec03-c-60",
+    "question": "Hva heter den store, hvite uglen som lever i arktiske strøk?",
+    "answer": "Snøugle",
+    "category": "Dyr og natur",
+    "difficulty": "medium",
+    "acceptedAnswers": []
+  },
+  {
+    "id": "qh-original-dec03-c-63",
+    "question": "Hva heter den italienske riskornformede pastatypen?",
+    "answer": "Orzo",
+    "category": "Mat og drikke",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Risoni"
+    ]
+  },
+  {
+    "id": "qh-original-dec03-c-64",
+    "question": "Hva heter det tynne indiske brødet som ofte lages av fullkornshvete på en stekeplate?",
+    "answer": "Chapati",
+    "category": "Mat og drikke",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Roti"
+    ]
+  },
+  {
+    "id": "qh-original-dec03-c-65",
+    "question": "Hva heter den franske retten med langsomt kokte hvite bønner og kjøtt fra Sørvest-Frankrike?",
+    "answer": "Cassoulet",
+    "category": "Mat og drikke",
+    "difficulty": "medium",
+    "acceptedAnswers": []
+  },
+  {
+    "id": "qh-original-dec03-c-69",
+    "question": "Hva heter krydderblandingen med blant annet timian og sumak som er vanlig i Midtøsten?",
+    "answer": "Za'atar",
+    "category": "Mat og drikke",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Zaatar"
+    ]
+  },
+  {
+    "id": "qh-original-dec03-c-71",
+    "question": "Hva heter den italienske forretten med rått kjøtt i tynne skiver?",
+    "answer": "Carpaccio",
+    "category": "Mat og drikke",
+    "difficulty": "medium",
+    "acceptedAnswers": []
+  },
+  {
+    "id": "qh-original-dec03-c-73",
+    "question": "Hvilket band ga ut albumet Brothers in Arms?",
+    "answer": "Dire Straits",
+    "category": "Musikk",
+    "difficulty": "medium",
+    "acceptedAnswers": []
+  },
+  {
+    "id": "qh-original-dec03-c-76",
+    "question": "Hvilket band hadde en hit med sangen «Bitter Sweet Symphony»?",
+    "answer": "The Verve",
+    "category": "Musikk",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Verve"
+    ]
+  },
+  {
+    "id": "qh-original-dec03-c-77",
+    "question": "Hvilket band ga ut albumet Disintegration i 1989?",
+    "answer": "The Cure",
+    "category": "Musikk",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Cure"
+    ]
+  },
+  {
+    "id": "qh-original-dec03-c-78",
+    "question": "Hvem komponerte balletten Ildfuglen?",
+    "answer": "Igor Stravinskij",
+    "category": "Musikk",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Stravinsky",
+      "Stravinskij"
+    ]
+  },
+  {
+    "id": "qh-original-dec03-c-79",
+    "question": "Hvilket band ga ut albumet A Rush of Blood to the Head?",
+    "answer": "Coldplay",
+    "category": "Musikk",
+    "difficulty": "medium",
+    "acceptedAnswers": []
+  },
+  {
+    "id": "qh-original-dec03-c-81",
+    "question": "Hvilken norsk artist ga ut albumet Nesten ikke til stede i 2001?",
+    "answer": "Jan Eggum",
+    "category": "Musikk",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Eggum"
+    ]
+  },
+  {
+    "id": "qh-original-dec03-c-82",
+    "question": "Hvilken britisk sanger var kjent som frontfigur i The Smiths?",
+    "answer": "Morrissey",
+    "category": "Musikk",
+    "difficulty": "medium",
+    "acceptedAnswers": []
+  },
+  {
+    "id": "qh-original-dec03-c-83",
+    "question": "Hvilket band ga ut albumet Appetite for Destruction?",
+    "answer": "Guns N' Roses",
+    "category": "Musikk",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Guns and Roses"
+    ]
+  },
+  {
+    "id": "qh-original-dec03-c-84",
+    "question": "Hvilken amerikansk jazzmusiker spilte inn albumet Kind of Blue?",
+    "answer": "Miles Davis",
+    "category": "Musikk",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Davis"
+    ]
+  },
+  {
+    "id": "qh-original-dec03-c-85",
+    "question": "Hvem regisserte filmen Lost in Translation fra 2003?",
+    "answer": "Sofia Coppola",
+    "category": "Film",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Coppola"
+    ]
+  },
+  {
+    "id": "qh-original-dec03-c-86",
+    "question": "Hvilken skuespiller spiller hovedrollen i filmen Amadeus som Mozart?",
+    "answer": "Tom Hulce",
+    "category": "Film",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Hulce"
+    ]
+  },
+  {
+    "id": "qh-original-dec03-c-87",
+    "question": "Hvilken film fra 1988 handler om brødrene Charlie og Raymond Babbitt?",
+    "answer": "Rain Man",
+    "category": "Film",
+    "difficulty": "medium",
+    "acceptedAnswers": []
+  },
+  {
+    "id": "qh-original-dec03-c-88",
+    "question": "Hvilken skuespiller spiller hovedrollen som pianisten i filmen Pianisten fra 2002?",
+    "answer": "Adrien Brody",
+    "category": "Film",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Brody"
+    ]
+  },
+  {
+    "id": "qh-original-dec03-c-89",
+    "question": "Hvem regisserte filmen The Sixth Sense?",
+    "answer": "M. Night Shyamalan",
+    "category": "Film",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Shyamalan"
+    ]
+  },
+  {
+    "id": "qh-original-dec03-c-91",
+    "question": "Hvilken animasjonsfilm fra 2008 handler om en robot som rydder søppel på jorda?",
+    "answer": "WALL-E",
+    "category": "Film",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Walle"
+    ]
+  },
+  {
+    "id": "qh-original-dec03-c-92",
+    "question": "Hvilken regissør laget filmen Slumdog Millionaire?",
+    "answer": "Danny Boyle",
+    "category": "Film",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Boyle"
+    ]
+  },
+  {
+    "id": "qh-original-dec03-c-94",
+    "question": "Hva heter den fiktive øya i filmen Jurassic Park?",
+    "answer": "Isla Nublar",
+    "category": "Film",
+    "difficulty": "medium",
+    "acceptedAnswers": []
+  },
+  {
+    "id": "qh-original-dec03-c-96",
+    "question": "Hvilken forfatter skrev romanen Parfymen?",
+    "answer": "Patrick Süskind",
+    "category": "Litteratur",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Suskind",
+      "Süskind"
+    ]
+  },
+  {
+    "id": "qh-original-dec03-c-98",
+    "question": "Hvilken norsk forfatter skrev barneboka Tonje Glimmerdal?",
+    "answer": "Maria Parr",
+    "category": "Litteratur",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Parr"
+    ]
+  },
+  {
+    "id": "qh-original-dec03-c-99",
+    "question": "Hvem skrev romanen A Clockwork Orange?",
+    "answer": "Anthony Burgess",
+    "category": "Litteratur",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Burgess"
+    ]
+  },
+  {
+    "id": "qh-original-dec03-c-100",
+    "question": "Hvilken forfatter skapte detektiven Philip Marlowe?",
+    "answer": "Raymond Chandler",
+    "category": "Litteratur",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Chandler"
+    ]
+  },
+  {
+    "id": "qh-original-dec03-c-101",
+    "question": "Hvem skrev romanen Den store Gatsby?",
+    "answer": "F. Scott Fitzgerald",
+    "category": "Litteratur",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Scott Fitzgerald",
+      "Fitzgerald"
+    ]
+  },
+  {
+    "id": "qh-original-dec03-c-102",
+    "question": "Hvem skrev romanen Livet med Pi?",
+    "answer": "Yann Martel",
+    "category": "Litteratur",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Martel"
+    ]
+  },
+  {
+    "id": "qh-original-dec03-c-106",
+    "question": "Hvilken idrettsutøver ble kalt «The Flying Finn» og vant ni olympiske gull i friidrett?",
+    "answer": "Paavo Nurmi",
+    "category": "Sport",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Nurmi"
+    ]
+  },
+  {
+    "id": "qh-original-dec03-c-107",
+    "question": "Hvilken fotballklubb har hjemmebane på Celtic Park?",
+    "answer": "Celtic",
+    "category": "Sport",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Celtic FC"
+    ]
+  },
+  {
+    "id": "qh-original-dec03-c-108",
+    "question": "Hvilken britisk Formel 1-fører vant verdensmesterskapet i 1996?",
+    "answer": "Damon Hill",
+    "category": "Sport",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Hill"
+    ]
+  },
+  {
+    "id": "qh-original-dec03-c-110",
+    "question": "Hva heter den italienske sykkelrittets rosa ledertrøye på italiensk?",
+    "answer": "Maglia rosa",
+    "category": "Sport",
+    "difficulty": "medium",
+    "acceptedAnswers": []
+  },
+  {
+    "id": "qh-original-dec03-c-113",
+    "question": "Hvilken fotballklubb spiller hjemmekampene på De Kuip?",
+    "answer": "Feyenoord",
+    "category": "Sport",
+    "difficulty": "medium",
+    "acceptedAnswers": []
+  },
+  {
+    "id": "qh-original-dec03-c-115",
+    "question": "Hvilken kunstner malte maleriet «Nattevakten»?",
+    "answer": "Rembrandt",
+    "category": "Kunst og kultur",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Rembrandt van Rijn"
+    ]
+  },
+  {
+    "id": "qh-original-dec03-c-116",
+    "question": "Hvem malte «Friheten leder folket»?",
+    "answer": "Eugène Delacroix",
+    "category": "Kunst og kultur",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Delacroix"
+    ]
+  },
+  {
+    "id": "qh-original-dec03-c-117",
+    "question": "Hvilken kunstner malte «Minnets utholdenhet» med de smeltende klokkene?",
+    "answer": "Salvador Dalí",
+    "category": "Kunst og kultur",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Dali",
+      "Dalí"
+    ]
+  },
+  {
+    "id": "qh-original-dec03-c-119",
+    "question": "Hvilken norsk billedhugger står bak skulpturene i Vigelandsparken?",
+    "answer": "Gustav Vigeland",
+    "category": "Kunst og kultur",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Vigeland"
+    ]
+  },
+  {
+    "id": "qh-original-dec03-c-122",
+    "question": "Hva står bokstaven U for i USB?",
+    "answer": "Universal",
+    "category": "Teknologi",
+    "difficulty": "medium",
+    "acceptedAnswers": []
+  },
+  {
+    "id": "qh-original-dec03-c-125",
+    "question": "Hva heter et ord som uttales likt som et annet ord, men har en annen betydning?",
+    "answer": "Homofon",
+    "category": "Språk og ord",
+    "difficulty": "medium",
+    "acceptedAnswers": []
+  },
+  {
+    "id": "qh-original-dec03-c-127",
+    "question": "Hva kalles et uttrykk der en mildere formulering erstatter et ubehagelig ord?",
+    "answer": "Eufemisme",
+    "category": "Språk og ord",
+    "difficulty": "medium",
+    "acceptedAnswers": []
+  },
+  {
+    "id": "qh-original-dec03-c-128",
+    "question": "Hva heter det språket som ble brukt i antikkens Roma?",
+    "answer": "Latin",
+    "category": "Språk og ord",
+    "difficulty": "medium",
+    "acceptedAnswers": []
+  },
+  {
+    "id": "qh-original-dec03-c-129",
+    "question": "Hva kalles et ord som etterligner en lyd?",
+    "answer": "Onomatopoetikon",
+    "category": "Språk og ord",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Lydord",
+      "Onomatopoetisk ord"
+    ]
+  },
+  {
+    "id": "qh-original-dec03-c-131",
+    "question": "Hvilken gresk gud er smedenes og ildens gud?",
+    "answer": "Hefaistos",
+    "category": "Mytologi og religion",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Hephaistos",
+      "Hephaestus"
+    ]
+  },
+  {
+    "id": "qh-original-dec03-c-133",
+    "question": "Hva heter den norrøne guden som vokter Bifrost?",
+    "answer": "Heimdall",
+    "category": "Mytologi og religion",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Heimdal"
+    ]
+  },
+  {
+    "id": "qh-original-dec03-c-134",
+    "question": "Hva heter den greske helten som drepte Minotauros?",
+    "answer": "Thesevs",
+    "category": "Mytologi og religion",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Theseus",
+      "Tesevs"
+    ]
+  },
+  {
+    "id": "qh-original-dec03-c-135",
+    "question": "Hva heter familien i den britiske serien Downton Abbey?",
+    "answer": "Crawley",
+    "category": "TV-serier",
+    "difficulty": "medium",
+    "acceptedAnswers": []
+  },
+  {
+    "id": "qh-original-dec03-c-138",
+    "question": "Hvilken skuespiller spilte Hyacinth Bucket i Keeping Up Appearances?",
+    "answer": "Patricia Routledge",
+    "category": "TV-serier",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Routledge"
+    ]
+  },
+  {
+    "id": "qh-original-dec03-c-139",
+    "question": "Hva heter karakteren som Jason Bateman spiller i Ozark?",
+    "answer": "Marty Byrde",
+    "category": "TV-serier",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Martin Byrde"
+    ]
+  },
+  {
+    "id": "qh-original-dec03-c-144",
+    "question": "Hva heter den rosa Nintendo-figuren som kan suge inn fiender?",
+    "answer": "Kirby",
+    "category": "TV-spill",
+    "difficulty": "medium",
+    "acceptedAnswers": []
+  },
+  {
+    "id": "qh-original-dec03-c-145",
+    "question": "Hva heter domstolen som holder til i Fredspalasset i Haag og avgjør tvister mellom stater?",
+    "answer": "Den internasjonale domstolen",
+    "category": "Samfunn og politikk",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "ICJ",
+      "International Court of Justice"
+    ]
+  },
+  {
+    "id": "qh-original-dec03-c-146",
+    "question": "Hva heter det svenske parlamentet?",
+    "answer": "Riksdagen",
+    "category": "Samfunn og politikk",
+    "difficulty": "medium",
+    "acceptedAnswers": []
+  },
+  {
+    "id": "qh-original-dec03-c-147",
+    "question": "Hva heter valutaen i Polen?",
+    "answer": "Zloty",
+    "category": "Samfunn og politikk",
+    "difficulty": "medium",
+    "acceptedAnswers": [
+      "Złoty"
+    ]
+  },
+  {
+    "id": "qh-original-dec03-c-148",
+    "question": "Hva heter valutaen i Ungarn?",
+    "answer": "Forint",
+    "category": "Samfunn og politikk",
+    "difficulty": "medium",
+    "acceptedAnswers": []
   }
 ];
