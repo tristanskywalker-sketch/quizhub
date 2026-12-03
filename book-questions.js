@@ -608,13 +608,6 @@ export const bookQuestions = [
     "difficulty": "medium"
   },
   {
-    "question": "Hvilken hobbit får du om du tar bort a-en i det spanske bynavnet Bilbao og beholder de øvrige bokstavene i rekkefølge?",
-    "answer": "Bilbo",
-    "category": "Litteratur",
-    "id": "qh-d19676039989",
-    "difficulty": "easy"
-  },
-  {
     "question": "Hvilken konge i Ringenes herre får navn som regionen Aragón hvis du fjerner den andre r-en i navnet hans?",
     "answer": "Aragorn",
     "category": "Litteratur",
@@ -19715,14 +19708,6 @@ export const bookQuestions = [
     "acceptedAnswers": [
       "Det internasjonale atomenergibyrået"
     ]
-  },
-  {
-    "id": "qh-original-dec03-e-2",
-    "question": "Hva heter hovedstaden i den canadiske provinsen Saskatchewan?",
-    "answer": "Regina",
-    "category": "Geografi",
-    "difficulty": "medium",
-    "acceptedAnswers": []
   },
   {
     "id": "qh-original-dec03-e-31",
