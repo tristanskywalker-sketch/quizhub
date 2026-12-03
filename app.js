@@ -1,5 +1,5 @@
 import {questionTitle, previousYearTitle, yearTitle} from './question-title.js';
-import {quizzes,questions,getDifficulty} from './data.js?v=60';
+import {quizzes,questions,getDifficulty} from './data.js?v=61';
 import {filmQuestions} from './film-data.js?v=31';
 const KEY='quizhub-save-v1'; // Behold gamle spillere og lagrede poeng ved oppdatering
 // Separat historikk: beholdes også når spillere og poengtavle nullstilles.
