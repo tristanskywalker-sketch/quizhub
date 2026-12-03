@@ -1,5 +1,5 @@
 import {travelQuestions} from './travel-questions.js';
-import {bookQuestions} from './book-questions.js?v=58';
+import {bookQuestions} from './book-questions.js?v=59';
 // QuizHub v24: EN lagret faktabank. Visningsmodusene bruker filtre, ikke kopierte spørsmål.
 export const quizzes = [
   {
