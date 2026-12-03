@@ -2007,13 +2007,6 @@ export const bookQuestions = [
     "difficulty": "medium"
   },
   {
-    "question": "Hvilken av London-flyplassene Heathrow, Gatwick og Stansted har koden STN?",
-    "answer": "Stansted",
-    "category": "Geografi",
-    "id": "qh-0c8b3a4c5df7",
-    "difficulty": "medium"
-  },
-  {
     "question": "Hvilken norsk by betjenes av Sola lufthavn?",
     "answer": "Stavanger",
     "category": "Geografi",
@@ -2417,13 +2410,6 @@ export const bookQuestions = [
       "Først og sist"
     ],
     "id": "qh-71dff797e372",
-    "difficulty": "medium"
-  },
-  {
-    "question": "Hva var den fulle tittelen på Ellen DeGeneres’ talkshow på dagtid?",
-    "answer": "The Ellen DeGeneres Show",
-    "category": "TV-serier",
-    "id": "qh-c22ba2c340dd",
     "difficulty": "medium"
   },
   {
@@ -4875,17 +4861,6 @@ export const bookQuestions = [
     "id": "qh-7da13c034185"
   },
   {
-    "question": "Hvem hadde samlet lengst tid som norsk statsminister av Jens Stoltenberg og Gro Harlem Brundtland?",
-    "answer": "Gro Harlem Brundtland",
-    "acceptedAnswers": [
-      "Gro",
-      "Brundtland"
-    ],
-    "category": "Samfunn og politikk",
-    "difficulty": "medium",
-    "id": "qh-72cfbfe0dfeb"
-  },
-  {
     "question": "Hvilken Spice Girl var kjent som Posh Spice?",
     "answer": "Victoria Beckham",
     "acceptedAnswers": [
@@ -5604,18 +5579,18 @@ export const bookQuestions = [
     "id": "qh-4e692ec49788"
   },
   {
-    "question": "Hvilken Star Wars-film fra 1977 vant seks ordinære Oscar-priser?",
-    "answer": "Star Wars",
-    "acceptedAnswers": [
-      "A New Hope",
-      "Episode IV",
-      "Star Wars Episode IV A New Hope",
-      "Stjernekrigen"
-    ],
-    "category": "Film",
-    "difficulty": "medium",
-    "id": "qh-469d7b605f7a"
-  },
+  "question": "Hvilken science fiction-film regissert av George Lucas fra 1977 vant seks ordinære Oscar-priser?",
+  "answer": "Star Wars",
+  "acceptedAnswers": [
+    "Star Wars",
+    "A New Hope",
+    "Et nytt håp",
+    "Star Wars: A New Hope"
+  ],
+  "category": "Film",
+  "difficulty": "medium",
+  "id": "qh-469d7b605f7a"
+},
   {
     "question": "Hvilken film om Jan Baalsrud ble Norges første Oscar-nominerte spillefilm?",
     "answer": "Ni liv",
@@ -12018,16 +11993,6 @@ export const bookQuestions = [
     "acceptedAnswers": []
   },
   {
-    "id": "qh-cf6aad889433",
-    "question": "Hvilket tall er grønt på et europeisk ruletthjul med én null?",
-    "answer": "0",
-    "category": "Brettspill",
-    "difficulty": "medium",
-    "acceptedAnswers": [
-      "Null"
-    ]
-  },
-  {
     "id": "qh-627d3e9f6744",
     "question": "Hva kalles en gyldig tennisserve som motstanderen ikke berører med racketen?",
     "answer": "Ess",
@@ -12960,16 +12925,16 @@ export const bookQuestions = [
     "acceptedAnswers": []
   },
   {
-    "id": "qh-0df997676060",
-    "question": "Hva slags dyr er Alvin og vennene hans i Alvin and the Chipmunks?",
-    "answer": "Jordekorn",
-    "category": "Film",
-    "difficulty": "medium",
-    "acceptedAnswers": [
-      "Stripeekorn",
-      "Chipmunks"
-    ]
-  },
+  "id": "qh-0df997676060",
+  "question": "Hva slags dyr er de syngende figurene Alvin, Simon og Theodore?",
+  "answer": "Jordekorn",
+  "category": "Film",
+  "difficulty": "medium",
+  "acceptedAnswers": [
+    "Stripeekorn",
+    "Chipmunks"
+  ]
+},
   {
     "id": "qh-eb983206b888",
     "question": "Hvilken krig skildrer Picasso i maleriet Guernica?",
@@ -13947,15 +13912,15 @@ export const bookQuestions = [
     ]
   },
   {
-    "id": "qh-5a447358704a",
-    "question": "Hvilken syrlig skogplante har tre hjerteformede småblad og kalles også gaukesyre?",
-    "answer": "Gjøksyre",
-    "category": "Dyr og natur",
-    "difficulty": "medium",
-    "acceptedAnswers": [
-      "Gaukesyre"
-    ]
-  },
+  "id": "qh-5a447358704a",
+  "question": "Hva heter den syrlige skogplanten som har tre hjerteformede småblad og hvite blomster?",
+  "answer": "Gjøksyre",
+  "category": "Dyr og natur",
+  "difficulty": "medium",
+  "acceptedAnswers": [
+    "Gaukesyre"
+  ]
+},
   {
     "id": "qh-2a2f16281811",
     "question": "Hva heter konstanten som er forholdet mellom omkretsen og diameteren i en sirkel?",
@@ -15350,15 +15315,15 @@ export const bookQuestions = [
     "acceptedAnswers": []
   },
   {
-    "id": "qh-family26-92b5bf02",
-    "question": "Hvilken basketballspiller hadde kallenavnene His Airness og Air Jordan?",
-    "answer": "Michael Jordan",
-    "category": "Sport",
-    "difficulty": "medium",
-    "acceptedAnswers": [
-      "Jordan"
-    ]
-  },
+  "id": "qh-family26-92b5bf02",
+  "question": "Hvilken basketballspiller fikk kallenavnet His Airness og vant seks NBA-titler med Chicago Bulls?",
+  "answer": "Michael Jordan",
+  "category": "Sport",
+  "difficulty": "medium",
+  "acceptedAnswers": [
+    "Jordan"
+  ]
+},
   {
     "id": "qh-family26-3edba86f",
     "question": "Hvilken Lakers-spiller forbindes med silhuetten i NBA-logoen?",
@@ -15562,14 +15527,6 @@ export const bookQuestions = [
     "acceptedAnswers": []
   },
   {
-    "id": "qh-family26-9b546864",
-    "question": "Hva heter Monster Hunter-spillet som ble lansert i 2025?",
-    "answer": "Monster Hunter Wilds",
-    "category": "TV-spill",
-    "difficulty": "medium",
-    "acceptedAnswers": []
-  },
-  {
     "id": "qh-family26-2da8273d",
     "question": "Hva er det høyeste tallet som kan vises på brettet i Minesveiper?",
     "answer": "8",
@@ -15673,14 +15630,6 @@ export const bookQuestions = [
     "id": "qh-family26-24c5b06b",
     "question": "Hvilket land er Afrikas fjerde største i areal og grenser til Algerie?",
     "answer": "Libya",
-    "category": "Geografi",
-    "difficulty": "medium",
-    "acceptedAnswers": []
-  },
-  {
-    "id": "qh-family26-8cbac851",
-    "question": "Hvilket av landene Romania, Bulgaria og Slovakia grenser ikke til Ukraina?",
-    "answer": "Bulgaria",
     "category": "Geografi",
     "difficulty": "medium",
     "acceptedAnswers": []
@@ -16546,14 +16495,6 @@ export const bookQuestions = [
     ]
   },
   {
-    "id": "qh-original-dec03-33",
-    "question": "Hvilken norsk kommune ligger Røros bergstad i?",
-    "answer": "Røros",
-    "category": "Norge",
-    "difficulty": "medium",
-    "acceptedAnswers": []
-  },
-  {
     "id": "qh-original-dec03-35",
     "question": "Hvilken norsk forfatter skrev romanen Fuglane?",
     "answer": "Tarjei Vesaas",
@@ -16806,13 +16747,13 @@ export const bookQuestions = [
     ]
   },
   {
-    "id": "qh-original-dec03-b-7",
-    "question": "Hva heter øya der Grip stavkirke ligger?",
-    "answer": "Grip",
-    "category": "Norge",
-    "difficulty": "medium",
-    "acceptedAnswers": []
-  },
+  "id": "qh-original-dec03-b-7",
+  "question": "Hva heter den tidligere fiskeværsøya utenfor Kristiansund som har en liten stavkirke fra middelalderen?",
+  "answer": "Grip",
+  "category": "Norge",
+  "difficulty": "medium",
+  "acceptedAnswers": []
+},
   {
     "id": "qh-original-dec03-b-10",
     "question": "Hvilken norsk forfatter skrev romanen Huset med den blinde glassveranda?",
@@ -17075,16 +17016,6 @@ export const bookQuestions = [
     "category": "Mat og drikke",
     "difficulty": "medium",
     "acceptedAnswers": []
-  },
-  {
-    "id": "qh-original-dec03-b-55",
-    "question": "Hvilken ost brukes tradisjonelt i sveitsisk raclette?",
-    "answer": "Racletteost",
-    "category": "Mat og drikke",
-    "difficulty": "medium",
-    "acceptedAnswers": [
-      "Raclette"
-    ]
   },
   {
     "id": "qh-original-dec03-b-56",
@@ -18087,15 +18018,15 @@ export const bookQuestions = [
     ]
   },
   {
-    "id": "qh-original-dec03-c-107",
-    "question": "Hvilken fotballklubb har hjemmebane på Celtic Park?",
-    "answer": "Celtic",
-    "category": "Sport",
-    "difficulty": "medium",
-    "acceptedAnswers": [
-      "Celtic FC"
-    ]
-  },
+  "id": "qh-original-dec03-c-107",
+  "question": "Hvilken fotballklubb fra Glasgow er kjent for sine grønne og hvite horisontale striper på hjemmedrakten?",
+  "answer": "Celtic",
+  "category": "Sport",
+  "difficulty": "medium",
+  "acceptedAnswers": [
+    "Celtic FC"
+  ]
+},
   {
     "id": "qh-original-dec03-c-108",
     "question": "Hvilken britisk Formel 1-fører vant verdensmesterskapet i 1996?",
@@ -18341,14 +18272,6 @@ export const bookQuestions = [
     "id": "qh-original-dec03-d-4",
     "question": "Hvilken elv renner gjennom Firenze?",
     "answer": "Arno",
-    "category": "Geografi",
-    "difficulty": "medium",
-    "acceptedAnswers": []
-  },
-  {
-    "id": "qh-original-dec03-d-5",
-    "question": "Hva heter den største øya i den japanske øygruppen Okinawa?",
-    "answer": "Okinawa",
     "category": "Geografi",
     "difficulty": "medium",
     "acceptedAnswers": []
@@ -19166,16 +19089,6 @@ export const bookQuestions = [
     ]
   },
   {
-    "id": "qh-original-dec03-d-169",
-    "question": "Hvilken film fra 1995 har en hovedfigur som heter Babe og handler om en gris?",
-    "answer": "Heldiggrisen Babe",
-    "category": "Film",
-    "difficulty": "medium",
-    "acceptedAnswers": [
-      "Babe"
-    ]
-  },
-  {
     "id": "qh-original-dec03-d-171",
     "question": "Hvilken forfatter skrev romanen Vindens skygge?",
     "answer": "Carlos Ruiz Zafón",
@@ -19597,16 +19510,6 @@ export const bookQuestions = [
     "difficulty": "medium",
     "acceptedAnswers": [
       "Gandolfini"
-    ]
-  },
-  {
-    "id": "qh-original-dec03-d-247",
-    "question": "Hva heter den fiktive familien med tre barn i den animerte serien The Simpsons?",
-    "answer": "Simpson",
-    "category": "TV-serier",
-    "difficulty": "medium",
-    "acceptedAnswers": [
-      "Simpsons"
     ]
   },
   {
@@ -20385,15 +20288,16 @@ export const bookQuestions = [
     "acceptedAnswers": []
   },
   {
-    "id": "qh-original-dec03-e-116",
-    "question": "Hva heter den afrikanske antilopen som er kjent for sine lange, spiralformede horn hos hannene og har navnet «greater kudu» på engelsk?",
-    "answer": "Stor kudu",
-    "category": "Dyr og natur",
-    "difficulty": "medium",
-    "acceptedAnswers": [
-      "Kudu"
-    ]
-  },
+  "id": "qh-original-dec03-e-116",
+  "question": "Hva heter den afrikanske antilopen der hannene har lange spiralformede horn og arten heter Tragelaphus strepsiceros?",
+  "answer": "Stor kudu",
+  "category": "Dyr og natur",
+  "difficulty": "medium",
+  "acceptedAnswers": [
+    "Stor kudu",
+    "Kudu"
+  ]
+},
   {
     "id": "qh-original-dec03-e-138",
     "question": "Hva heter den franske osten fra Normandie med hvitmugg og rund form, oppkalt etter en landsby?",
@@ -20883,13 +20787,13 @@ export const bookQuestions = [
     ]
   },
   {
-    "id": "qh-original-dec03-e-247",
-    "question": "Hvilken fotballklubb spiller hjemmekampene på Villa Park?",
-    "answer": "Aston Villa",
-    "category": "Sport",
-    "difficulty": "medium",
-    "acceptedAnswers": []
-  },
+  "id": "qh-original-dec03-e-247",
+  "question": "Hvilken fotballklubb fra Birmingham vant Europacupen for serievinnere i 1982?",
+  "answer": "Aston Villa",
+  "category": "Sport",
+  "difficulty": "medium",
+  "acceptedAnswers": []
+},
   {
     "id": "qh-original-dec03-e-264",
     "question": "Hvilken svensk kunstner og illustratør malte bilder av hjemmet sitt i Sundborn?",
@@ -20901,15 +20805,16 @@ export const bookQuestions = [
     ]
   },
   {
-    "id": "qh-original-dec03-e-283",
-    "question": "Hvilket selskap står bak lydformatet og varemerket Dolby Atmos?",
-    "answer": "Dolby Laboratories",
-    "category": "Teknologi",
-    "difficulty": "medium",
-    "acceptedAnswers": [
-      "Dolby"
-    ]
-  },
+  "id": "qh-original-dec03-e-283",
+  "question": "Hvilket selskap utviklet kinolydsystemet Atmos?",
+  "answer": "Dolby Laboratories",
+  "category": "Teknologi",
+  "difficulty": "medium",
+  "acceptedAnswers": [
+    "Dolby",
+    "Dolby Laboratories"
+  ]
+},
   {
     "id": "qh-original-dec03-e-296",
     "question": "Hva kalles en talemåte som er særegen for et geografisk område?",
