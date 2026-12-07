@@ -1,3 +1,4 @@
+import { archiveQuestions } from './archive-questions.js';
 import {travelQuestions} from './travel-questions.js?v=61';
 import {bookQuestions} from './book-questions.js?v=61';
 // QuizHub v24: EN lagret faktabank. Visningsmodusene bruker filtre, ikke kopierte spørsmål.
@@ -17318,7 +17319,7 @@ export const specialBanks = {
     }
   ]
 };
-factBank.push(...bookQuestions, ...travelQuestions);
+factBank.push(...bookQuestions, ...travelQuestions, ...archiveQuestions);
 
 // Dynamiske, lesbare filtre: ingen spørsmål oppbevares i flere fagbanker.
 export const questions = {
