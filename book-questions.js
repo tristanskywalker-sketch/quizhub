@@ -49,13 +49,6 @@ export const bookQuestions = [
     "difficulty": "medium"
   },
   {
-    "question": "Hvilken vestlandsby passerte 250 000 innbyggere i kommunen i 2008?",
-    "answer": "Bergen",
-    "category": "Norge",
-    "id": "qh-c58ae582d1ec",
-    "difficulty": "easy"
-  },
-  {
     "question": "I hvilket land lå episenteret for rekordskjelvet ved Valdivia i 1960?",
     "answer": "Chile",
     "category": "Historie",
@@ -1344,15 +1337,15 @@ export const bookQuestions = [
     "difficulty": "medium"
   },
   {
-    "question": "Hva kalles primatene på Madagaskar som blant annet omfatter kattalemuren?",
-    "answer": "Lemurer",
-    "category": "Dyr og natur",
-    "acceptedAnswers": [
-      "Lemur"
-    ],
-    "id": "qh-746dc59774ef",
-    "difficulty": "medium"
-  },
+  "question": "Hva kalles primatgruppen som er særlig kjent fra Madagaskar, med arter som indri og sifaka?",
+  "answer": "Lemurer",
+  "category": "Dyr og natur",
+  "acceptedAnswers": [
+    "Lemur"
+  ],
+  "id": "qh-746dc59774ef",
+  "difficulty": "medium"
+},
   {
     "question": "Hva heter dyret jerv på engelsk?",
     "answer": "Wolverine",
@@ -1706,12 +1699,14 @@ export const bookQuestions = [
     "difficulty": "medium"
   },
   {
-    "question": "Hva er den engelske undertittelen på den fjerde Pirates of the Caribbean-filmen?",
-    "answer": "On Stranger Tides",
-    "category": "Film",
-    "id": "qh-9ac097ad64f6",
-    "difficulty": "hard"
-  },
+  "question": "Hvilken filmserie har filmene Dead Man's Chest, At World's End og On Stranger Tides?",
+  "answer": "Pirates of the Caribbean",
+  "category": "Film",
+  "id": "qh-9ac097ad64f6",
+  "difficulty": "hard",
+  "acceptedAnswers": [],
+  "fact": ""
+},
   {
     "question": "Hvilket etternavn hadde de franske filmpionerene Auguste og Louis?",
     "answer": "Lumière",
@@ -4924,12 +4919,12 @@ export const bookQuestions = [
     "id": "qh-b103940b1f42"
   },
   {
-    "question": "Hva heter Mariah Careys julesingel fra 1994 om å ønske seg én person til jul?",
-    "answer": "All I Want for Christmas Is You",
-    "category": "Musikk",
-    "difficulty": "easy",
-    "id": "qh-e0c6cea03f8f"
-  },
+  "question": "Hvilken populær julesang ga Mariah Carey ut i 1994?",
+  "answer": "All I Want for Christmas Is You",
+  "category": "Musikk",
+  "difficulty": "easy",
+  "id": "qh-e0c6cea03f8f"
+},
   {
     "question": "Hvilken artist hadde den svenske hiten «Vi drar till fjällen»?",
     "answer": "Markoolio",
@@ -5344,16 +5339,6 @@ export const bookQuestions = [
     "category": "Film",
     "difficulty": "medium",
     "id": "qh-3d1517080c49"
-  },
-  {
-    "question": "Hva heter mannen som uvitende er hovedperson i et døgnkontinuerlig TV-show i en Jim Carrey-film?",
-    "answer": "Truman Burbank",
-    "acceptedAnswers": [
-      "Truman"
-    ],
-    "category": "Film",
-    "difficulty": "easy",
-    "id": "qh-442a36cae346"
   },
   {
     "question": "Hva er etternavnet til Truman, som uten å vite det er stjerne i sitt eget TV-program i en film fra 1998?",
@@ -5891,15 +5876,15 @@ export const bookQuestions = [
     "id": "qh-891dc75b3b85"
   },
   {
-    "question": "Hva het tennisspillet William Higinbotham viste fram på et oscilloskop i 1958?",
-    "answer": "Tennis for Two",
-    "acceptedAnswers": [
-      "Tennis for 2"
-    ],
-    "category": "TV-spill",
-    "difficulty": "hard",
-    "id": "qh-c688b917aa4e"
-  },
+  "question": "Hva het spillet William Higinbotham viste på et oscilloskop i 1958, ofte omtalt som et av verdens første elektroniske videospill?",
+  "answer": "Tennis for Two",
+  "acceptedAnswers": [
+    "Tennis for 2"
+  ],
+  "category": "TV-spill",
+  "difficulty": "hard",
+  "id": "qh-c688b917aa4e"
+},
   {
     "question": "Hva slags overnaturlig vesen er greven i Bram Stokers Dracula?",
     "answer": "Vampyr",
@@ -6245,12 +6230,14 @@ export const bookQuestions = [
     "id": "qh-595619356729"
   },
   {
-    "question": "Hva kalles varianten av Creutzfeldt-Jakobs sykdom som er knyttet til kugalskap, med fire bokstaver?",
-    "answer": "vCJD",
-    "category": "Naturvitenskap",
-    "difficulty": "hard",
-    "id": "qh-39d659a52eec"
-  },
+  "question": "Hva er det vanlige norske navnet på sykdommen BSE hos storfe?",
+  "answer": "Kugalskap",
+  "category": "Naturvitenskap",
+  "difficulty": "hard",
+  "id": "qh-39d659a52eec",
+  "acceptedAnswers": [],
+  "fact": ""
+},
   {
     "question": "Hvilken nevrologisk søvnsykdom forbindes med søvnanfall på dagtid og noen ganger katapleksi?",
     "answer": "Narkolepsi",
@@ -6393,15 +6380,17 @@ export const bookQuestions = [
     "id": "qh-4ea21506d0e1"
   },
   {
-    "question": "Hvor mange forskjellige klubber hadde vunnet Premier League da Chelsea vant våren 2015?",
-    "answer": "5",
-    "acceptedAnswers": [
-      "Fem"
-    ],
-    "category": "Sport",
-    "difficulty": "medium",
-    "id": "qh-b186ac0606db"
-  },
+  "question": "Hvor mange forskjellige klubber vant Premier League fra starten i 1992/93 til og med sesongen 2025/26?",
+  "answer": "7",
+  "acceptedAnswers": [
+    "Sju",
+    "Syv"
+  ],
+  "category": "Sport",
+  "difficulty": "medium",
+  "id": "qh-b186ac0606db",
+  "fact": ""
+},
   {
     "question": "Hva heter USAs føderale hovedstad?",
     "answer": "Washington D.C.",
@@ -6453,17 +6442,6 @@ export const bookQuestions = [
     "category": "Geografi",
     "difficulty": "medium",
     "id": "qh-53d0738e8695"
-  },
-  {
-    "question": "Omtrent hvor mange prosent av USAs befolkning oppga bare kategorien «Black or African American» i folketellingen i 2020, avrundet til nærmeste hele prosent?",
-    "answer": "12",
-    "acceptedAnswers": [
-      "12 prosent",
-      "12 %"
-    ],
-    "category": "Samfunn og politikk",
-    "difficulty": "hard",
-    "id": "qh-b20aefa37c0f"
   },
   {
     "question": "Hvilket land var verdens tredje mest folkerike ved inngangen til 2020, etter Kina og India?",
@@ -6547,13 +6525,6 @@ export const bookQuestions = [
     "category": "Musikk",
     "difficulty": "medium",
     "id": "qh-144eb8d37fd6"
-  },
-  {
-    "question": "Hvilket norsk avløserord for «hat trick» spiller på det å få tre barn samtidig?",
-    "answer": "Trillingmål",
-    "category": "Språk og ord",
-    "difficulty": "hard",
-    "id": "qh-b5e9ad71d907"
   },
   {
     "question": "Hvilken nordmann vant femmila i Innsbruck-OL i 1976?",
@@ -7462,13 +7433,6 @@ export const bookQuestions = [
     "category": "Sport",
     "difficulty": "easy",
     "id": "qh-a713afc08509"
-  },
-  {
-    "question": "Hvilken Rosenborg-spiller fikk straffe mot Viking i 2008 i en omdiskutert situasjon der krampe ble forklaringen?",
-    "answer": "John Pelu",
-    "category": "Sport",
-    "difficulty": "hard",
-    "id": "qh-a930ca805e71"
   },
   {
     "question": "I hvilket år ble Pluto omklassifisert til dvergplanet av Den internasjonale astronomiske union?",
@@ -10138,16 +10102,6 @@ export const bookQuestions = [
     "acceptedAnswers": []
   },
   {
-    "id": "qh-3c82b4c606cb",
-    "question": "Hvilken dyregruppe tilhører glattkarett og havlærskilpadde?",
-    "answer": "Havskilpadder",
-    "category": "Dyr og natur",
-    "difficulty": "hard",
-    "acceptedAnswers": [
-      "Skilpadder"
-    ]
-  },
-  {
     "id": "qh-d30709f08910",
     "question": "I hvilket land oppsto dansene mambo og cha-cha-cha?",
     "answer": "Cuba",
@@ -10347,14 +10301,6 @@ export const bookQuestions = [
     ]
   },
   {
-    "id": "qh-cd0f9faf5f0d",
-    "question": "Hva kalles en innbygger i Sydney på engelsk?",
-    "answer": "Sydneysider",
-    "category": "Språk og ord",
-    "difficulty": "medium",
-    "acceptedAnswers": []
-  },
-  {
     "id": "qh-7160d37542dd",
     "question": "Hva kalles pestpandemien som rammet Europa på 1300-tallet?",
     "answer": "Svartedauden",
@@ -10411,17 +10357,6 @@ export const bookQuestions = [
     "category": "Dyr og natur",
     "difficulty": "medium",
     "acceptedAnswers": []
-  },
-  {
-    "id": "qh-cb7391ab70c9",
-    "question": "Hvordan får kloakkdyr som nebbdyret unger?",
-    "answer": "De legger egg",
-    "category": "Dyr og natur",
-    "difficulty": "medium",
-    "acceptedAnswers": [
-      "Legger egg",
-      "Egglegging"
-    ]
   },
   {
     "id": "qh-9632970aeabc",
@@ -10930,17 +10865,6 @@ export const bookQuestions = [
     "difficulty": "hard",
     "acceptedAnswers": [
       "HMS Bounty"
-    ]
-  },
-  {
-    "id": "qh-067a334ef715",
-    "question": "Hva kalles de roterende utøverne av Mevlevi-ordenens seremoni ofte på norsk?",
-    "answer": "Dansende dervisjer",
-    "category": "Mytologi og religion",
-    "difficulty": "hard",
-    "acceptedAnswers": [
-      "Virvlende dervisjer",
-      "Dervisjer"
     ]
   },
   {
@@ -12143,13 +12067,13 @@ export const bookQuestions = [
     "acceptedAnswers": []
   },
   {
-    "id": "qh-f0356e086802",
-    "question": "Hvilket brusmerke brukte Haddon Sundbloms julenisse i reklamer fra 1931?",
-    "answer": "Coca-Cola",
-    "category": "Historie",
-    "difficulty": "medium",
-    "acceptedAnswers": []
-  },
+  "id": "qh-f0356e086802",
+  "question": "Hvilket brusmerke forbindes med julenisseillustrasjonene Haddon Sundblom begynte å lage i 1931?",
+  "answer": "Coca-Cola",
+  "category": "Historie",
+  "difficulty": "medium",
+  "acceptedAnswers": []
+},
   {
     "id": "qh-b68967303054",
     "question": "Hvilken britisk TV-dommer skapte The X Factor?",
@@ -12159,14 +12083,6 @@ export const bookQuestions = [
     "acceptedAnswers": [
       "Cowell"
     ]
-  },
-  {
-    "id": "qh-404a6df8650f",
-    "question": "Hvem tar seg av Nysgjerrige Nils og kjennes igjen på hodeplagget sitt?",
-    "answer": "Mannen med den gule hatten",
-    "category": "Litteratur",
-    "difficulty": "medium",
-    "acceptedAnswers": []
   },
   {
     "id": "qh-e3be8634644b",
@@ -13214,16 +13130,19 @@ export const bookQuestions = [
     ]
   },
   {
-    "id": "qh-570d5ae432f0",
-    "question": "Hva kalles den spanske omeletten med poteter?",
-    "answer": "Tortilla española",
-    "category": "Mat og drikke",
-    "difficulty": "medium",
-    "acceptedAnswers": [
-      "Tortilla",
-      "Tortilla de patatas"
-    ]
-  },
+  "id": "qh-570d5ae432f0",
+  "question": "Hva kalles den spanske omeletten med poteter?",
+  "answer": "Tortilla",
+  "category": "Mat og drikke",
+  "difficulty": "medium",
+  "acceptedAnswers": [
+    "Tortilla española",
+    "Tortilla espanola",
+    "Tortilla de patatas",
+    "Spansk tortilla"
+  ],
+  "fact": ""
+},
   {
     "id": "qh-2ed1a24b5b4d",
     "question": "Hva heter den norske produsentduoen bak flere hits med Rihanna, Beyoncé og Ne-Yo?",
@@ -13241,13 +13160,13 @@ export const bookQuestions = [
     "acceptedAnswers": []
   },
   {
-    "id": "qh-c025a55e05d0",
-    "question": "Hvilket SI-prefiks betyr én milliard?",
-    "answer": "Giga",
-    "category": "Naturvitenskap",
-    "difficulty": "medium",
-    "acceptedAnswers": []
-  },
+  "id": "qh-c025a55e05d0",
+  "question": "Hvilket prefiks i det internasjonale målesystemet betyr én milliard, for eksempel foran ordet byte?",
+  "answer": "Giga",
+  "category": "Naturvitenskap",
+  "difficulty": "medium",
+  "acceptedAnswers": []
+},
   {
     "id": "qh-7c6ef4e3e8e6",
     "question": "Hvilket symbol brukes på nordiske matvarer for å markere sunnere valg innen en matvaregruppe?",
@@ -13960,13 +13879,13 @@ export const bookQuestions = [
     "acceptedAnswers": []
   },
   {
-    "id": "qh-8cefabbac663",
-    "question": "I hvilket land følger Knecht Ruprecht tradisjonelt Sankt Nikolaus?",
-    "answer": "Tyskland",
-    "category": "Kunst og kultur",
-    "difficulty": "medium",
-    "acceptedAnswers": []
-  },
+  "id": "qh-8cefabbac663",
+  "question": "I hvilket land er Knecht Ruprecht tradisjonelt kjent som en hjelper som følger Sankt Nikolaus når han besøker barn før jul?",
+  "answer": "Tyskland",
+  "category": "Kunst og kultur",
+  "difficulty": "medium",
+  "acceptedAnswers": []
+},
   {
     "id": "qh-935e63650c70",
     "question": "I hvilket norsk TV-program medvirket Lilli Bendriss og programleder Tom Strømnæss?",
@@ -15938,16 +15857,6 @@ export const bookQuestions = [
     "acceptedAnswers": []
   },
   {
-    "id": "qh-family26-4033d96e",
-    "question": "Hvilken kommune i Vesterålen ligger vest for Øksnes, Hadsel og Sortland?",
-    "answer": "Bø kommune",
-    "category": "Norge",
-    "difficulty": "medium",
-    "acceptedAnswers": [
-      "Bø"
-    ]
-  },
-  {
     "id": "qh-family26-4d1beb6a",
     "question": "Hvem skrev salmen Barndomsminne frå Nordland, med åpningslinjen Å eg veit meg eit land?",
     "answer": "Elias Blix",
@@ -16004,15 +15913,14 @@ export const bookQuestions = [
     ]
   },
   {
-    "id": "qh-family26-fd60f178",
-    "question": "På hvilke tre øyer ble Napoleon født, forvist første gang og forvist siste gang?",
-    "answer": "Korsika, Elba og St. Helena",
-    "category": "Historie",
-    "difficulty": "medium",
-    "acceptedAnswers": [
-      "Korsika, St. Helena og Elba"
-    ]
-  },
+  "id": "qh-family26-fd60f178",
+  "question": "På hvilken middelhavsøy ble Napoleon forvist i 1814?",
+  "answer": "Elba",
+  "category": "Historie",
+  "difficulty": "medium",
+  "acceptedAnswers": [],
+  "fact": ""
+},
   {
     "id": "qh-family26-f7cbae26",
     "question": "Hvilken baron er kjent for fantastiske skrøner, blant annet om å ri på en kanonkule?",
@@ -16101,13 +16009,17 @@ export const bookQuestions = [
     "acceptedAnswers": []
   },
   {
-    "id": "qh-family26-2b10b89d",
-    "question": "I hvilket år ble England og Skottland forent til kongeriket Storbritannia?",
-    "answer": "1707",
-    "category": "Historie",
-    "difficulty": "medium",
-    "acceptedAnswers": []
-  },
+  "id": "qh-family26-2b10b89d",
+  "question": "I hvilket århundre ble England og Skottland forent til kongeriket Storbritannia?",
+  "answer": "1700-tallet",
+  "category": "Historie",
+  "difficulty": "medium",
+  "acceptedAnswers": [
+    "18. århundre",
+    "Det 18. århundre"
+  ],
+  "fact": ""
+},
   {
     "id": "qh-family26-8e514deb",
     "question": "Hva het Sveriges regjerende dronning fra 1718 til 1720?",
@@ -16713,14 +16625,6 @@ export const bookQuestions = [
     ]
   },
   {
-    "id": "qh-original-dec03-b-1",
-    "question": "Hva heter innsjøen som ligger mellom Notodden og Akkerhaugen?",
-    "answer": "Heddalsvatnet",
-    "category": "Norge",
-    "difficulty": "medium",
-    "acceptedAnswers": []
-  },
-  {
     "id": "qh-original-dec03-b-3",
     "question": "Hva heter fjorden som går inn til Åndalsnes?",
     "answer": "Romsdalsfjorden",
@@ -17010,13 +16914,14 @@ export const bookQuestions = [
     "acceptedAnswers": []
   },
   {
-    "id": "qh-original-dec03-b-51",
-    "question": "Hva heter den italienske osten som tradisjonelt lages av myse?",
-    "answer": "Ricotta",
-    "category": "Mat og drikke",
-    "difficulty": "medium",
-    "acceptedAnswers": []
-  },
+  "id": "qh-original-dec03-b-51",
+  "question": "Hva heter den myke italienske myseosten som ofte brukes som fyll i cannoli?",
+  "answer": "Ricotta",
+  "category": "Mat og drikke",
+  "difficulty": "medium",
+  "acceptedAnswers": [],
+  "fact": ""
+},
   {
     "id": "qh-original-dec03-b-56",
     "question": "Hva heter den italienske desserten med kokt fløte som stivner med gelatin?",
@@ -17239,16 +17144,6 @@ export const bookQuestions = [
     "difficulty": "medium",
     "acceptedAnswers": [
       "Vermeer"
-    ]
-  },
-  {
-    "id": "qh-original-dec03-b-104",
-    "question": "Hvilken kunstner skapte de berømte mobilskulpturene som henger i balanse?",
-    "answer": "Alexander Calder",
-    "category": "Kunst og kultur",
-    "difficulty": "medium",
-    "acceptedAnswers": [
-      "Calder"
     ]
   },
   {
@@ -18639,13 +18534,13 @@ export const bookQuestions = [
     "acceptedAnswers": []
   },
   {
-    "id": "qh-original-dec03-d-72",
-    "question": "Hvilket organ lagrer galle?",
-    "answer": "Galleblæren",
-    "category": "Naturvitenskap",
-    "difficulty": "medium",
-    "acceptedAnswers": []
-  },
+  "id": "qh-original-dec03-d-72",
+  "question": "Hvilket lite organ under leveren lagrer fordøyelsesvæske som bidrar til å bryte ned fett?",
+  "answer": "Galleblæren",
+  "category": "Naturvitenskap",
+  "difficulty": "medium",
+  "acceptedAnswers": []
+},
   {
     "id": "qh-original-dec03-d-73",
     "question": "Hva heter pigmentet som gir menneskehud mye av fargen?",
@@ -19782,14 +19677,6 @@ export const bookQuestions = [
     "acceptedAnswers": []
   },
   {
-    "id": "qh-original-dec03-e-32",
-    "question": "Hva heter fjorden som går inn til tettstedet Eidsdal og bygda Norddal?",
-    "answer": "Norddalsfjorden",
-    "category": "Norge",
-    "difficulty": "medium",
-    "acceptedAnswers": []
-  },
-  {
     "id": "qh-original-dec03-e-55",
     "question": "Hvilken svensk konge falt i slaget ved Lützen i 1632?",
     "answer": "Gustav II Adolf",
@@ -20287,17 +20174,6 @@ export const bookQuestions = [
     "difficulty": "medium",
     "acceptedAnswers": []
   },
-  {
-  "id": "qh-original-dec03-e-116",
-  "question": "Hva heter den afrikanske antilopen der hannene har lange spiralformede horn og arten heter Tragelaphus strepsiceros?",
-  "answer": "Stor kudu",
-  "category": "Dyr og natur",
-  "difficulty": "medium",
-  "acceptedAnswers": [
-    "Stor kudu",
-    "Kudu"
-  ]
-},
   {
     "id": "qh-original-dec03-e-138",
     "question": "Hva heter den franske osten fra Normandie med hvitmugg og rund form, oppkalt etter en landsby?",
@@ -20880,5 +20756,6 @@ export const bookQuestions = [
     "acceptedAnswers": [
       "Wapitihjort"
     ]
-  }
+  },
+{"id":"qh-napoleon-helena-v62","question":"På hvilken øy tilbrakte Napoleon sine siste år i eksil etter nederlaget ved Waterloo?","answer":"St. Helena","acceptedAnswers":["Saint Helena","Sankt Helena"],"category":"Historie","difficulty":"medium"}
 ];
