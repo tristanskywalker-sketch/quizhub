@@ -89,6 +89,81 @@ function usernameView(value=''){
 const olIcons={"swords":"M3 3l7 2 11 11-5 5L5 10z M21 3l-7 2-11 11 5 5 11-11 M3 21l4-4 M21 21l-4-4","hash":"M5 9h14 M4 15h14 M11 3L7 21 M17 3l-4 18","users":"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2 M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8 M17 4a4 4 0 0 1 0 8 M22 21v-2a4 4 0 0 0-3-4","share":"M12 16V3 M7 8l5-5 5 5 M5 13v8h14v-8","refresh":"M20 7v5h-5 M4 17v-5h5 M5 7a8 8 0 0 1 14-1l1 6 M4 12l1 6a8 8 0 0 0 14-1","bell":"M18 8a6 6 0 0 0-12 0c0 7-3 8-3 9h18c0-1-3-2-3-9 M10 21h4"};
 const olIcon=name=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${olIcons[name]}"/></svg>`;
 const homeAction=(title,action,icon,primary=false)=>`<button type="button" class="ol-home-action ${primary?'ol-home-primary':''}" data-ol="${action}">${olIcon(icon)}<span>${title}</span></button>`;
+
+const generatorAllowed=()=>Boolean(auth?.currentUser&&profile?.username==='kristian');
+let generatorDraft=null, generatorConfig=null;
+const generatorLevels=['easy','medium','hard'];
+const generatorNames={easy:'Enkel',medium:'Middels',hard:'Vanskelig'};
+let generatorPool=null;
+async function generatorInit(){
+ if(!generatorAllowed())throw new Error('Ingen tilgang.');
+ const m=await import('./data.js?v=62');
+ generatorPool=m.questions.general.filter(q=>q.id&&q.question&&q.answer&&q.category);
+ const cats=[...new Set(generatorPool.map(q=>q.category))].sort((a,b)=>a.localeCompare(b,'nb'));
+ const initial=Object.fromEntries(cats.map(c=>[c,1]));
+ for(const c of ['Geografi','Sport'])if(c in initial)initial[c]=2;
+ const n=Object.values(initial).reduce((a,b)=>a+b,0);
+ if(!generatorConfig){let saved;try{saved=JSON.parse(localStorage.getItem('qh-generator-template-'+session.user.id));}catch{}
+ generatorConfig={counts:Object.fromEntries(cats.map(c=>[c,Math.max(0,Math.min(20,Number(saved?.counts?.[c]??initial[c])||0))])),levels:saved?.levels||{easy:Math.round(n*.6),medium:n-Math.round(n*.6)-1,hard:1},fresh:saved?.fresh!==false,mix:saved?.mix!==false};}
+ generatorView();
+}
+const genHistoryKey=()=> 'qh-generator-history-'+session.user.id;
+function genHistory(){try{return JSON.parse(localStorage.getItem(genHistoryKey())||'{}')||{}}catch{return {}}}
+function genDifficulty(q){return generatorLevels.includes(q.difficulty)?q.difficulty:'medium'}
+function generatorView(){
+ if(!generatorAllowed())throw new Error('Ingen tilgang.');
+ screen='generator';const cfg=generatorConfig;
+ const total=Object.values(cfg.counts).reduce((a,b)=>a+b,0);
+ const levelTotal=generatorLevels.reduce((a,k)=>a+Number(cfg.levels[k]||0),0);
+ shell(`${button('← Tilbake','home')}<div class="eyebrow">Privat verktøy</div><h1 class="heading">Quizgenerator</h1><p class="sub">Sett sammen din egen allmennquiz.</p><form id="ol-generator" class="panel ol-form"><h2>Kategorier</h2><div class="gen-grid">${Object.entries(cfg.counts).map(([c,n],i)=>`<label class="gen-count"><span>${esc(c)}</span><input type="number" min="0" max="20" step="1" name="cat-${i}" value="${n}" required></label>`).join('')}</div><h2>Vanskelighetsgrad</h2><div class="gen-levels">${generatorLevels.map(k=>`<label>${generatorNames[k]}<input type="number" min="0" max="100" step="1" name="${k}" value="${Number(cfg.levels[k])||0}" required></label>`).join('')}</div><p id="gen-total" aria-live="polite">Kategorier: ${total} · Nivåer: ${levelTotal}</p><button type="button" class="btn secondary" data-ol="genbalance">Fordel nivåer 60 / 35 / 5 %</button><label class="check"><input type="checkbox" name="fresh" ${cfg.fresh?'checked':''}> Unngå tidligere brukte spørsmål</label><label class="check"><input type="checkbox" name="mix" ${cfg.mix?'checked':''}> Bland rekkefølgen</label><div class="actions"><button class="btn" type="submit">Generer quiz</button><button type="button" class="btn secondary" data-ol="gensave">Lagre mal</button></div></form>${generatorDraft?generatorPreview():''}`);
+}
+function genRead(){
+ const f=document.querySelector('#ol-generator');if(!f)return;
+ const fd=new FormData(f);const counts=Object.fromEntries(Object.keys(generatorConfig.counts).map((c,i)=>[c,Number(fd.get('cat-'+i))]));
+ const levels=Object.fromEntries(generatorLevels.map(k=>[k,Number(fd.get(k))]));
+ if(Object.values(counts).some(n=>!Number.isInteger(n)||n<0||n>20)||Object.values(levels).some(n=>!Number.isInteger(n)||n<0||n>100))throw new Error('Bruk hele, gyldige antall.');
+ generatorConfig={counts,levels,fresh:fd.has('fresh'),mix:fd.has('mix')};
+}
+function genOrder(items,hist,fresh){return items.map(q=>({q,r:Math.random()})).sort((a,b)=>(fresh?(Number(hist[a.q.id]||0)-Number(hist[b.q.id]||0)):0)||a.r-b.r).map(x=>x.q)}
+// Integral max flow guarantees exact category AND difficulty counts, or reports impossibility.
+function genBuild(){
+ genRead();const cfg=generatorConfig,cats=Object.keys(cfg.counts),n=Object.values(cfg.counts).reduce((a,b)=>a+b,0);
+ if(n<1||n>100||n!==Object.values(cfg.levels).reduce((a,b)=>a+b,0))throw new Error('Velg 1–100 spørsmål og samme total for kategorier og vanskelighetsgrader.');
+ const hist=genHistory(),unique=[...new Map(generatorPool.map(q=>[q.id,q])).values()];
+ const pools=cats.map(c=>generatorLevels.map(k=>genOrder(unique.filter(q=>q.category===c&&genDifficulty(q)===k),hist,cfg.fresh)));
+ function flow(onlyFresh){
+  const sink=cats.length+4,N=sink+1,edges=Array.from({length:N},()=>[]);
+  const edge=(u,v,cap)=>{const a={v,cap,rev:edges[v].length,original:cap};edges[u].push(a);edges[v].push({v:u,cap:0,rev:edges[u].length-1,original:0});return a;};
+  const links=cats.map((c,i)=>{edge(0,i+1,cfg.counts[c]);return generatorLevels.map((k,j)=>edge(i+1,cats.length+1+j,onlyFresh?pools[i][j].filter(q=>!hist[q.id]).length:pools[i][j].length));});
+  generatorLevels.forEach((k,j)=>edge(cats.length+1+j,sink,cfg.levels[k]));
+  let f=0;while(true){const parent=Array(N).fill(null),queue=[0];parent[0]=[-1,-1];for(let i=0;i<queue.length&&!parent[sink];i++){const u=queue[i];edges[u].forEach((e,j)=>{if(e.cap>0&&!parent[e.v]){parent[e.v]=[u,j];queue.push(e.v);}});}if(!parent[sink])break;let inc=Infinity;for(let v=sink;v!==0;){const [u,j]=parent[v];inc=Math.min(inc,edges[u][j].cap);v=u;}for(let v=sink;v!==0;){const [u,j]=parent[v],e=edges[u][j];e.cap-=inc;edges[v][e.rev].cap+=inc;v=u;}f+=inc;}
+  if(f!==n)return null;
+  return links.flatMap((row,i)=>row.flatMap((e,j)=>(onlyFresh?pools[i][j].filter(q=>!hist[q.id]):pools[i][j]).slice(0,e.original-e.cap)));
+ }
+ let selected=cfg.fresh?flow(true):null;
+ if(!selected)selected=flow(false);
+ if(!selected)throw new Error('Ikke nok spørsmål i banken til å oppfylle nøyaktig denne fordelingen. Endre kategorier eller nivåer.');
+ generatorDraft=cfg.mix?genOrder(selected,{},false):selected;
+ generatorView();
+}
+function generatorPreview(){
+ const hist=genHistory();
+ return `<section class="panel"><h2>Forhåndsvisning · ${generatorDraft.length} spørsmål</h2><p class="tiny">Tidligere brukte: ${generatorDraft.filter(q=>hist[q.id]).length}. Bytt spørsmål uten å endre kategori eller nivå.</p>${generatorDraft.map((q,i)=>`<div class="gen-preview"><small>${esc(q.category)} · ${generatorNames[genDifficulty(q)]}</small><strong>${i+1}. ${esc(questionTitle(q))}</strong>${q.yearClues?.length?`<ol>${q.yearClues.map(c=>`<li>${esc(c)}</li>`).join('')}</ol>`:''}<div class="ol-key">${esc(q.answer)}</div>${button('Bytt spørsmål','genreplace',`data-index="${i}"`)}</div>`).join('')}<div class="actions">${button('Start quiz','genstart')}${button('Kopier spørsmål og fasit','gencopy')}${button('Marker som brukt','genused')}</div></section>`;
+}
+function genMark(){const h=genHistory();for(const q of generatorDraft)h[q.id]=Date.now();localStorage.setItem(genHistoryKey(),JSON.stringify(h))}
+function genReplace(i){genRead();const q=generatorDraft?.[i];if(!q)return;const used=new Set(generatorDraft.map(x=>x.id));const options=genOrder(generatorPool.filter(x=>x.category===q.category&&genDifficulty(x)===genDifficulty(q)&&!used.has(x.id)),genHistory(),generatorConfig.fresh);if(!options.length)throw new Error('Ingen andre spørsmål i denne kategorien og vanskelighetsgraden.');generatorDraft[i]=options[0];generatorView();}
+async function genAction(a,el){
+ if(!generatorAllowed())throw new Error('Ingen tilgang.');
+ if(a==='generator'){await generatorInit();return;}
+ if(a==='genbalance'){genRead();const n=Object.values(generatorConfig.counts).reduce((a,b)=>a+b,0);const easy=Math.round(n*.6),hard=Math.round(n*.05);generatorConfig.levels={easy,medium:n-easy-hard,hard};generatorView();return;}
+ if(a==='gensave'){genRead();localStorage.setItem('qh-generator-template-'+session.user.id,JSON.stringify(generatorConfig));note('Mal lagret på denne enheten.');generatorView();return;}
+ if(a==='genreplace'){genReplace(Number(el.dataset.index));return;}
+ if(!generatorDraft?.length)return;
+ if(a==='genused'){genMark();note('Spørsmålene er registrert som brukt.');generatorView();return;}
+ if(a==='gencopy'){const t=generatorDraft.map((q,i)=>[i+1+'. '+questionTitle(q),...(q.yearClues||[]),'Fasit: '+q.answer].join('\n')).join('\n\n');if(navigator.clipboard?.writeText)await navigator.clipboard.writeText(t);else window.prompt('Kopier quizen:',t);note('Quiz klar til kopiering.');generatorView();return;}
+ if(a==='genstart'){if(!confirm('Start denne quizen som enkeltquiz? En eventuell pågående lokal quiz erstattes.'))return;const ids=generatorDraft.map(q=>q.id);genMark();window.dispatchEvent(new CustomEvent('qh-generator-start',{detail:{ids}}));return;}
+}
+
 async function showHome(){screen='home';active=null;questionIndex=0;if(!session){authView();return;}if(!profile){usernameView();return;}if(pushRefreshedUid!==session.user.id){pushRefreshedUid=session.user.id;refreshPush(firebaseApp,session.user.id,rpc).catch(()=>{});}const [listing,fd]=await Promise.all([rpc('qh_list'),rpc('qh_friends_list')]);friendsData=fd||{friends:[],incoming:[],outgoing:[]};const current=Array.isArray(listing)?listing:[];
  const finished=await Promise.all(current.filter(c=>c.closed).slice(0,35).map(async c=>{try{return {id:c.id,detail:await rpc('qh_detail',{p_id:c.id})};}catch{return null;}}));
  const winnerLabels={},stats=new Map();
@@ -103,7 +178,7 @@ async function showHome(){screen='home';active=null;questionIndex=0;if(!session)
    }
  }
  const statsHtml=[...stats.values()].sort((a,b)=>b.played-a.played).map(s=>`<div class="friend-row" style="display:block"><strong>${esc(s.name)}</strong><p>${s.played} utfordringer · ${s.won} seire · ${s.tied} uavgjort · ${s.lost} tap</p><small>Riktige svar: deg ${s.max?Math.round(100*s.own/s.max):0}% · ${esc(s.name)} ${s.max?Math.round(100*s.their/s.max):0}%</small></div>`).join('');
- shell(`<div class="eyebrow">Pålogget som ${esc(profile.username)}</div><h1 class="heading">Spill med venner</h1><p class="sub">Utfordre venner – svar når det passer.</p><div class="ol-home-actions">${homeAction('Ny utfordring','new','swords',true)}${homeAction('Bli med med kode','join','hash')}${homeAction('Mine venner'+(friendsData.incoming.length?' ('+friendsData.incoming.length+')':''),'friends','users')}${homeAction('Inviter venner','sharegeneral','share')}${homeAction('Oppdater','refresh','refresh')}</div><h2>Mine utfordringer</h2>${current.length?current.map(c=>`<button class="ol-challenge" data-ol="open" data-id="${esc(c.id)}"><span><strong>${c.mode==='sports'?'🏆 Sport':c.mode==='geography'?'🌍 Geografi':'🧠 Allmenn'}</strong><small>Fra ${esc(c.owner)} · ${c.player_count} spillere · ${new Date(c.expires_at).toLocaleString('nb-NO')}</small></span><span class="pill ol-status ${c.closed?'ol-status--done':c.submitted?'ol-status--sent':'ol-status--open'}">${c.closed?('Ferdig'+(winnerLabels[c.id]?' · '+winnerLabels[c.id]:'')):c.submitted?'Levert':'Svar nå'}</span></button>`).join(''):'<div class="panel"><p class="muted">Ingen utfordringer ennå. Opprett en eller bli invitert av en venn.</p></div>'}<details class="ol-settings"><summary>${olIcon('bell')} Varslingsinnstillinger</summary>${pushPanel(session.user.id)}</details><div class="panel"><h2>Statistikk mot venner</h2><p class="tiny">Basert på inntil 35 nylige, ferdige utfordringer. Poengandel gjør at runder med ulikt antall spørsmål kan sammenlignes.</p>${statsHtml||'<p class="muted">Ingen fullførte dueller å sammenligne ennå.</p>'}</div><div class="actions">${button('Logg ut','logout','class="btn ghost"')}</div>`);
+ shell(`<div class="eyebrow">Pålogget som ${esc(profile.username)}</div><h1 class="heading">Spill med venner</h1><p class="sub">Utfordre venner – svar når det passer.</p><div class="ol-home-actions">${homeAction('Ny utfordring','new','swords',true)}${homeAction('Bli med med kode','join','hash')}${homeAction('Mine venner'+(friendsData.incoming.length?' ('+friendsData.incoming.length+')':''),'friends','users')}${homeAction('Inviter venner','sharegeneral','share')}${homeAction('Oppdater','refresh','refresh')}</div>${generatorAllowed()?`<div class="actions">${button("Quizgenerator · privat","generator")}</div>`:""}<h2>Mine utfordringer</h2>${current.length?current.map(c=>`<button class="ol-challenge" data-ol="open" data-id="${esc(c.id)}"><span><strong>${c.mode==='sports'?'🏆 Sport':c.mode==='geography'?'🌍 Geografi':'🧠 Allmenn'}</strong><small>Fra ${esc(c.owner)} · ${c.player_count} spillere · ${new Date(c.expires_at).toLocaleString('nb-NO')}</small></span><span class="pill ol-status ${c.closed?'ol-status--done':c.submitted?'ol-status--sent':'ol-status--open'}">${c.closed?('Ferdig'+(winnerLabels[c.id]?' · '+winnerLabels[c.id]:'')):c.submitted?'Levert':'Svar nå'}</span></button>`).join(''):'<div class="panel"><p class="muted">Ingen utfordringer ennå. Opprett en eller bli invitert av en venn.</p></div>'}<details class="ol-settings"><summary>${olIcon('bell')} Varslingsinnstillinger</summary>${pushPanel(session.user.id)}</details><div class="panel"><h2>Statistikk mot venner</h2><p class="tiny">Basert på inntil 35 nylige, ferdige utfordringer. Poengandel gjør at runder med ulikt antall spørsmål kan sammenlignes.</p>${statsHtml||'<p class="muted">Ingen fullførte dueller å sammenligne ennå.</p>'}</div><div class="actions">${button('Logg ut','logout','class="btn ghost"')}</div>`);
  const target=new URL(window.location.href);const challenge=target.searchParams.get('challenge'),friends=target.searchParams.get('friends');
  if(challenge||friends){target.searchParams.delete('challenge');target.searchParams.delete('friends');history.replaceState(null,'',target.pathname+target.search+target.hash);try{if(challenge)await openChallenge(challenge);else await friendsView();}catch(e){note(err(e));await showHome();}return;}
  const pending=getPendingInvite();
@@ -144,6 +219,7 @@ function challengeView(){const d=active;if(!d){showHome();return;}const dt=new D
 }
 function saveAnswer(){if(!active||active.submitted||active.closed)return;const el=document.getElementById('ol-answer');if(el&&questionIndex<answers.length){answers[questionIndex]=el.value;localStorage.setItem(draftKey(active.id),JSON.stringify(answers));}}
 async function doAction(el){if(busy)return;const a=el.dataset.ol;notice='';try{
+ if(a==='generator'||a.startsWith('gen')){await genAction(a,el);return;}
  if(a==='exit'){window.location.assign('/');return;}
  if(a==='refresh'){await showHome();return;}
  if(a==='retryconnection'){busy=true;try{await auth.currentUser?.getIdToken(true);session=auth.currentUser?{user:{id:auth.currentUser.uid}}:null;await getProfile();busy=false;await showHome();}catch(e){busy=false;note(err(e));connectionIssueView(err(e));}return;}
@@ -167,8 +243,9 @@ async function doAction(el){if(busy)return;const a=el.dataset.ol;notice='';try{
  if(a==='logout'){await removePush(firebaseApp,session.user.id,rpc);pushRefreshedUid=null;await signOut(auth);session=null;profile=null;await showHome();return;}
  if(a==='submit'){saveAnswer();const blank=answers.filter(x=>!x.trim()).length;if(!confirm(`Levere ${answers.length} svar nå${blank?` (${blank} tomme svar)`:''}? Du kan ikke endre dem senere.`))return;busy=true;await rpc('qh_submit',{p_id:active.id,p_answers:answers});localStorage.removeItem(draftKey(active.id));busy=false;await openChallenge(active.id);return;}
  if(a==='approve'||a==='reject'||a==='undo'){busy=true;await rpc('qh_review',{p_id:active.id,username:el.dataset.username,p_position:Number(el.dataset.pos),p_accept:a==='approve',p_undo:a==='undo'});busy=false;await openChallenge(active.id);return;}
- }catch(e){busy=false;note(err(e));if(active&&screen==='challenge')challengeView();else if(screen==='new')await createView();else if(screen==='friends')await friendsView();else if(screen==='join')joinView();else await showHome();}}
+ }catch(e){busy=false;note(err(e));if(active&&screen==='challenge')challengeView();else if(screen==='generator')generatorView();else if(screen==='new')await createView();else if(screen==='friends')await friendsView();else if(screen==='join')joinView();else await showHome();}}
 async function doForm(form){if(busy)return;busy=true;notice='';const data=Object.fromEntries(new FormData(form));try{
+ if(form.id==='ol-generator'){if(!generatorAllowed())throw new Error('Ingen tilgang.');genBuild();busy=false;return;}
  if(form.id==='ol-login'||form.id==='ol-signup'){
   if(form.id==='ol-signup'){
     const cred=await createUserWithEmailAndPassword(auth,data.email,data.password);
@@ -211,8 +288,8 @@ async function doForm(form){if(busy)return;busy=true;notice='';const data=Object
    return;
  }
  if(form.id==='ol-join'){const id=await rpc('qh_join',{p_code:data.code});busy=false;await openChallenge(id);return;}
- }catch(e){busy=false;note(err(e));if(form.id==='ol-username')usernameView(data.username);else if(form.id==='ol-create')await createView();else if(form.id==='ol-friend-search')await friendsView();else if(form.id==='ol-join')joinView();else authView();}}
+ }catch(e){busy=false;note(err(e));if(form.id==='ol-generator')generatorView();else if(form.id==='ol-username')usernameView(data.username);else if(form.id==='ol-create')await createView();else if(form.id==='ol-friend-search')await friendsView();else if(form.id==='ol-join')joinView();else authView();}}
 root.addEventListener('click',e=>{const el=e.target.closest('[data-ol]');if(el){e.preventDefault();doAction(el);}});
 root.addEventListener('submit',e=>{if(e.target.id.startsWith('ol-')){e.preventDefault();doForm(e.target);}});
-root.addEventListener('input',e=>{if(e.target.id==='ol-answer')saveAnswer();});
+root.addEventListener('input',e=>{if(e.target.id==='ol-answer')saveAnswer();if(e.target.closest('#ol-generator')){const f=new FormData(e.target.closest('form'));let a=0,b=0;for(const [k,v] of f){if(k.startsWith('cat-'))a+=Number(v)||0;else if(generatorLevels.includes(k))b+=Number(v)||0;}const t=document.querySelector('#gen-total');if(t)t.textContent='Kategorier: '+a+' · Nivåer: '+b;}});
 export function startOnline(){return init();}
