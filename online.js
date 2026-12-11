@@ -95,9 +95,12 @@ let generatorDraft=null, generatorConfig=null;
 const generatorLevels=['easy','medium','hard'];
 const generatorNames={easy:'Enkel',medium:'Middels',hard:'Vanskelig'};
 let generatorPool=null;
+let generatorModule=null;
 async function generatorInit(){
  if(!generatorAllowed())throw new Error('Ingen tilgang.');
- const m=await import('./data.js?v=62');
+ const m=await import('./data.js?v=64');
+ generatorModule=m;
+ if(!await m.refreshClassifications())note('Klassifiseringer kunne ikke synkroniseres. Kontroller serveroppdateringen.');
  generatorPool=m.questions.general.filter(q=>q.id&&q.question&&q.answer&&q.category);
  const cats=[...new Set(generatorPool.map(q=>q.category))].sort((a,b)=>a.localeCompare(b,'nb'));
  const initial=Object.fromEntries(cats.map(c=>[c,1]));
@@ -148,7 +151,30 @@ function genBuild(){
 }
 function generatorPreview(){
  const hist=genHistory();
- return `<section class="panel"><h2>Forhåndsvisning · ${generatorDraft.length} spørsmål</h2><p class="tiny">Tidligere brukte: ${generatorDraft.filter(q=>hist[q.id]).length}. Bytt spørsmål uten å endre kategori eller nivå.</p>${generatorDraft.map((q,i)=>`<div class="gen-preview"><small>${esc(q.category)} · ${generatorNames[genDifficulty(q)]}</small><strong>${i+1}. ${esc(questionTitle(q))}</strong>${q.yearClues?.length?`<ol>${q.yearClues.map(c=>`<li>${esc(c)}</li>`).join('')}</ol>`:''}<div class="ol-key">${esc(q.answer)}</div>${button('Bytt spørsmål','genreplace',`data-index="${i}"`)}</div>`).join('')}<div class="actions">${button('Start quiz','genstart')}${button('Kopier spørsmål og fasit','gencopy')}${button('Marker som brukt','genused')}</div></section>`;
+ return `<section class="panel"><h2>Forhåndsvisning · ${generatorDraft.length} spørsmål</h2><p class="tiny">Tidligere brukte: ${generatorDraft.filter(q=>hist[q.id]).length}. Bytt spørsmål uten å endre kategori eller nivå.</p>${generatorDraft.map((q,i)=>`<div class="gen-preview" id="gen-question-${i}"><small>${esc(q.category)} · ${generatorNames[genDifficulty(q)]}</small><strong>${i+1}. ${esc(questionTitle(q))}</strong>${q.yearClues?.length?`<ol>${q.yearClues.map(c=>`<li>${esc(c)}</li>`).join('')}</ol>`:''}<div class="ol-key">${esc(q.answer)}</div>${button('Bytt spørsmål','genreplace',`data-index="${i}"`)}${genClassEditor(q,i)}</div>`).join('')}<div class="actions">${button('Start quiz','genstart')}${button('Kopier spørsmål og fasit','gencopy')}${button('Marker som brukt','genused')}</div></section>`;
+}
+function genClassEditor(q,i){
+ const cats=[...new Set(generatorPool.map(x=>x.category))].sort((a,b)=>a.localeCompare(b,'nb'));
+ return `<details class="gen-classification"><summary>✎ Klassifisering</summary><label>Kategori<select data-gen-category>${cats.map(c=>`<option value="${esc(c)}" ${c===q.category?'selected':''}>${esc(c)}</option>`).join('')}</select></label><label>Vanskelighetsgrad<select data-gen-difficulty>${generatorLevels.map(k=>`<option value="${k}" ${k===genDifficulty(q)?'selected':''}>${generatorNames[k]}</option>`).join('')}</select></label><p class="tiny">Endringen gjelder fremtidige quizer. Spørsmålet byttes om nødvendig for å bevare fordelingen.</p>${button('Lagre klassifisering','genclasssave',`data-index="${i}"`)}</details>`;
+}
+async function genClassSave(el){
+ const i=Number(el.dataset.index),q=generatorDraft?.[i],editor=el.closest('.gen-classification');if(!q||!editor)return;
+ genRead();
+ const category=editor.querySelector('[data-gen-category]').value,difficulty=editor.querySelector('[data-gen-difficulty]').value;
+ const oldCategory=q.category,oldDifficulty=genDifficulty(q);
+ if(category===oldCategory&&difficulty===oldDifficulty){editor.open=false;return;}
+ busy=true;el.disabled=true;
+ try{
+  const saved=await rpc('classification_save',{id:q.id,category,difficulty});
+  if(saved?.question_id!==q.id||saved.category!==category||saved.difficulty!==difficulty)throw new Error('Serveren bekreftet ikke klassifiseringen.');
+  generatorModule.applyClassifications([saved]);
+  const used=new Set(generatorDraft.map(x=>x.id));
+  const candidates=genOrder(generatorPool.filter(x=>x.category===oldCategory&&genDifficulty(x)===oldDifficulty&&!used.has(x.id)),genHistory(),generatorConfig.fresh);
+  if(candidates.length){generatorDraft[i]=candidates[0];note('Klassifisering lagret permanent. Spørsmålet er erstattet for å bevare fordelingen.');}
+  else note('Klassifisering lagret permanent. Ingen erstatning i samme kategori og nivå; generer på nytt hvis du vil beholde nøyaktig fordeling.');
+  generatorView();document.getElementById('gen-question-'+i)?.scrollIntoView({block:'center'});
+ }catch(e){note(err(e));generatorView();document.getElementById('gen-question-'+i)?.scrollIntoView({block:'center'});}
+ finally{busy=false;el.disabled=false;}
 }
 function genMark(){const h=genHistory();for(const q of generatorDraft)h[q.id]=Date.now();localStorage.setItem(genHistoryKey(),JSON.stringify(h))}
 function genReplace(i){genRead();const q=generatorDraft?.[i];if(!q)return;const used=new Set(generatorDraft.map(x=>x.id));const options=genOrder(generatorPool.filter(x=>x.category===q.category&&genDifficulty(x)===genDifficulty(q)&&!used.has(x.id)),genHistory(),generatorConfig.fresh);if(!options.length)throw new Error('Ingen andre spørsmål i denne kategorien og vanskelighetsgraden.');generatorDraft[i]=options[0];generatorView();}
@@ -158,6 +184,7 @@ async function genAction(a,el){
  if(a==='genbalance'){genRead();const n=Object.values(generatorConfig.counts).reduce((a,b)=>a+b,0);const easy=Math.round(n*.6),hard=Math.round(n*.05);generatorConfig.levels={easy,medium:n-easy-hard,hard};generatorView();return;}
  if(a==='gensave'){genRead();localStorage.setItem('qh-generator-template-'+session.user.id,JSON.stringify(generatorConfig));note('Mal lagret på denne enheten.');generatorView();return;}
  if(a==='genreplace'){genReplace(Number(el.dataset.index));return;}
+ if(a==='genclasssave'){await genClassSave(el);return;}
  if(!generatorDraft?.length)return;
  if(a==='genused'){genMark();note('Spørsmålene er registrert som brukt.');generatorView();return;}
  if(a==='gencopy'){const t=generatorDraft.map((q,i)=>[i+1+'. '+questionTitle(q),...(q.yearClues||[]),'Fasit: '+q.answer].join('\n')).join('\n\n');if(navigator.clipboard?.writeText)await navigator.clipboard.writeText(t);else window.prompt('Kopier quizen:',t);note('Quiz klar til kopiering.');generatorView();return;}
