@@ -1,6 +1,6 @@
 import {questionTitle, previousYearTitle, yearTitle} from './question-title.js';
-import {quizzes,questions,getDifficulty,refreshClassifications} from './data.js?v=64';
-import {filmQuestions} from './film-data.js?v=31';
+import {quizzes,questions,getDifficulty,refreshClassifications} from './data.js?v=65';
+import {editQuestionButton,questionAdminButton,checkQuestionAdmin,isQuestionAdmin} from './question-editor.js?v=65';
 const KEY='quizhub-save-v1'; // Behold gamle spillere og lagrede poeng ved oppdatering
 // Separat historikk: beholdes også når spillere og poengtavle nullstilles.
 const HISTORY_KEY='quizhub-question-history-v1';
@@ -20,9 +20,11 @@ function legacyQuestionKey(type,q){
  for(let i=0;i<identity.length;i++){const c=identity.charCodeAt(i);a=Math.imul(a^c,16777619);b=Math.imul(b,33)^c;}
  return type+':'+(a>>>0).toString(36)+':'+(b>>>0).toString(36);
 }
-function seenValue(type,q){return Number(history[questionKey(type,q)]||history[legacyQuestionKey(type,q)]||0);}
+function stableHistoryKey(type,q){return q?.id?'question-id:'+q.id:questionKey(type,q);}
+function seenValue(type,q){return Number(history[stableHistoryKey(type,q)]||history[questionKey(type,q)]||history[legacyQuestionKey(type,q)]||0);}
 function markSeen(type,q){
  if(!q)return;
+ history[stableHistoryKey(type,q)]=Date.now();
  history[questionKey(type,q)]=Date.now();
  try{localStorage.setItem(HISTORY_KEY,JSON.stringify(history));}catch(e){console.warn('Kunne ikke lagre spørsmålhistorikk',e);}
 }
@@ -32,7 +34,7 @@ function freshFirst(type,pool,indices){
  return shuffled.sort((a,b)=>{const av=seenValue(type,pool[a]),bv=seenValue(type,pool[b]);return (!av?-1:!bv?1:av-bv);});
 }
 
-const blank=()=>({mode:null,players:[],scores:{},rounds:[],quiz:null,index:0,revealed:false,clue:0,selected:null,awarded:{},category:'',locks:{},complete:false,deck:null,roundSize:10,level:'',filmFormat:''});
+const blank=()=>({mode:null,players:[],scores:{},rounds:[],quiz:null,index:0,revealed:false,clue:0,selected:null,awarded:{},category:'',locks:{},complete:false,deck:null,deckSnapshot:null,reviewed:[],roundSize:10,level:'',filmFormat:''});
 let state;
 try{state={...blank(),...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch{state=blank()}
 // Gamle økter i fjernet quiztype skal ikke stoppe den oppdaterte appen.
@@ -46,16 +48,19 @@ state.bankSchema=24;
 try{localStorage.setItem(KEY,JSON.stringify(state));}catch{}
 const app=document.querySelector('#app');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function save(){localStorage.setItem(KEY,JSON.stringify(state));}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){console.warn('Kunne ikke lagre lokal quiz',e);}}
 function update(obj){Object.assign(state,obj);save();render();}
 const filmMeta={id:'film',name:'Filmquiz',emoji:'🎬',subtitle:'Filmsitater og skjulte filmroller'};
 const quiz=id=>id==='film'?filmMeta:quizzes.find(x=>x.id===id);
 const leveled=['general','geography','sports'];
 const difficultyNames={easy:'Enkel',medium:'Middels',hard:'Vanskelig'};
 const configs={family:{name:'Familiequiz',description:'80 % enkle og 20 % middels spørsmål',weights:{easy:8,medium:2,hard:0}},normal:{name:'Vanlig quiz',description:'60 % enkle, 35 % middels og 5 % vanskelige',weights:{easy:6,medium:3.5,hard:0.5}},expert:{name:'Ekspertquiz',description:'30 % middels og 70 % vanskelige',weights:{easy:0,medium:3,hard:7}}};
-const list=()=>state.quiz==='general'&&Array.isArray(state.generatedIds)?state.generatedIds.map(id=>questions.general.find(q=>q.id===id)).filter(Boolean):state.quiz==='film'?filmQuestions.filter(q=>!state.filmFormat||state.filmFormat==='all'||q.format===state.filmFormat):state.quiz==='fiveone'?(questions.fiveone||[]).filter(q=>state.category==='Blandet'||q.category===state.category):(questions[state.quiz]||[]);
-const active=()=>list()[Array.isArray(state.deck)?state.deck[state.index]:state.index];
-const count=()=>Array.isArray(state.deck)?state.deck.length:list().length;
+const list=()=>state.quiz==='general'&&Array.isArray(state.generatedIds)?state.generatedIds.map(id=>questions.general.find(q=>q.id===id)).filter(Boolean):state.quiz==='film'?questions.film.filter(q=>!state.filmFormat||state.filmFormat==='all'||q.format===state.filmFormat):state.quiz==='fiveone'?(questions.fiveone||[]).filter(q=>state.category==='Blandet'||q.category===state.category):(questions[state.quiz]||[]);
+const active=()=>Array.isArray(state.deck)&&Array.isArray(state.deckSnapshot)?state.deckSnapshot[state.index]:list()[Array.isArray(state.deck)?state.deck[state.index]:state.index];
+const count=()=>Array.isArray(state.deck)?(state.deckSnapshot?.length??state.deck.length):list().length;
+function snapshotDeck(pool){state.deckSnapshot=state.deck.map(i=>pool[i]).filter(Boolean).map(q=>JSON.parse(JSON.stringify(q)));}
+if(!Array.isArray(state.reviewed))state.reviewed=[];
+if(state.quiz&&Array.isArray(state.deck)&&!Array.isArray(state.deckSnapshot))snapshotDeck(list());
 function shuffle(items){const a=[...items];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
 function makeDeck(type,pool,requested){const length=pool.length;return freshFirst(type,pool,Array.from({length},(_,i)=>i)).slice(0,requested==='all'?length:Math.min(length,Number(requested)||10));}
 // Trekk en blanding uten gjentakelser. Bruk nærmeste tilgjengelige nivå hvis et nivå går tomt.
@@ -132,7 +137,7 @@ const safeColor=(s)=>{const n=String(s).toLowerCase().replace(/\s*\(.*?\)/g,'');
 function jersey(club,i){const [primary,secondary,kind]=safeColor(club);const id='kit'+i;let pattern=kind==='stripes'?`<path d="M30 23h10v54H30zm20 0h10v54H50z" fill="${secondary}" opacity=".9"/>`:kind==='hoops'?`<path d="M20 38h50v10H20zm0 20h50v10H20z" fill="${secondary}"/>`:'';
  return `<div class="kit-item"><div class="kit-number">${i+1}</div><svg class="kit-icon" viewBox="0 0 92 91" role="img" aria-label="Drakt til ${esc(club)}"><defs><clipPath id="${id}"><path d="M29 10 14 18 4 36 20 44 25 34 25 80 67 80 67 34 72 44 88 36 78 18 63 10 57 18 35 18Z"/></clipPath></defs><path d="M29 10 14 18 4 36 20 44 25 34 25 80 67 80 67 34 72 44 88 36 78 18 63 10 57 18 35 18Z" fill="${primary}" stroke="#ffffff" stroke-width="2.1" stroke-opacity=".55"/><g clip-path="url(#${id})">${pattern}</g><path d="M35 18Q46 33 57 18" fill="none" stroke="${secondary}" stroke-width="5"/><path d="M25 74h42" stroke="${secondary}" stroke-width="3"/></svg><span class="kit-name">${esc(club)}</span></div>`;}
 
-const header=()=>`<header class="top"><div class="logo">QUIZ<b>HUB</b><div class="tag">Én app. Uendelig med quizglede.</div></div><button class="btn ghost" data-action="home">Hjem</button></header>`;
+const header=()=>`<header class="top"><div class="logo">QUIZ<b>HUB</b><div class="tag">Én app. Uendelig med quizglede.</div></div>${questionAdminButton()}<button class="btn ghost" data-action="home">Hjem</button></header>`;
 const back=(action='home')=>`<button class="back" data-action="${action}">← Tilbake</button>`;
 const quizzTiles=()=>`<div class="grid qh-quiz-grid">${[...quizzes,filmMeta].map(q=>`<button class="tile" data-action="choose" data-id="${q.id}"><div class="em">${q.emoji}</div><strong>${esc(q.name)}</strong><small>${esc(q.subtitle)}</small></button>`).join('')}</div>`;
 const board=()=>`<table class="board"><thead><tr><th>Spiller</th><th>Poeng</th></tr></thead><tbody>${[...state.players].sort((a,b)=>(state.scores[b]||0)-(state.scores[a]||0)).map((p,i)=>`<tr><td>${i+1}. ${esc(p)}</td><td><strong>${state.scores[p]||0}</strong></td></tr>`).join('')}</tbody></table>`;
@@ -142,13 +147,13 @@ function home(){return `<section class="qh-hero"><div class="qh-hero-copy"><div 
 function setup(){return `${back()}<div class="eyebrow">${state.mode==='night'?'Quizkveld':'Enkeltquiz'}</div><h1 class="heading">Hvem er med?</h1><p class="sub">Registrer spillerne. Quizmaster kan også delta, og fasiten forblir skjult til dere åpner den.</p><div class="panel"><h2>Spillere</h2><form id="addplayer" class="field"><input id="playername" placeholder="Skriv navn" maxlength="30" autocomplete="off" aria-label="Spillernavn" required><button class="btn" type="submit">Legg til</button></form><div>${state.players.map(p=>`<span class="pill">${esc(p)} <button data-action="remove" data-id="${encodeURIComponent(p)}" aria-label="Fjern ${esc(p)}">×</button></span>`).join('')||'<p class="empty">Ingen spillere lagt til ennå.</p>'}</div></div><div class="actions"><button class="btn" data-action="start" ${!state.players.length?'disabled':''}>Velg quiz →</button></div><p class="notice">Poeng lagres på denne enheten. Dette er laget for én felles skjerm, ikke direkte synkronisering mellom ulike telefoner.</p>`;}
 function selection(){return `${back('setup')}<div class="eyebrow">${state.mode==='night'?'Quizkveld':'Enkeltquiz'}</div><h1 class="heading">Velg quiz</h1>${state.mode==='night'?`<div class="panel"><div class="roundhead"><h2>🏆 Samlet poengtavle</h2><span class="tiny">${state.rounds.length} fullførte runder</span></div>${board()}<button class="btn ghost" data-action="finish">Avslutt quizkvelden</button></div>`:''}${quizzTiles()}`;}
 function categorySelection(){
- const cats=['Kjendiser','Geografi','Fotball','Blandet'];
- const icons=['🌟','🌍','⚽','🎲'];
- return `${back('selection')}<div class="eyebrow">${esc(quiz(state.quiz).name)}</div><h1 class="heading">Velg kategori</h1><p class="sub">Fem ledetråder per spørsmål. Lås svar på ønsket poengnivå.</p><div class="grid">${cats.map((c,i)=>`<button class="tile" data-action="category" data-id="${esc(c)}"><div class="em">${icons[i]}</div><strong>${esc(c)}</strong><small>${c==='Blandet'?'Alle spørsmål':questions.fiveone.filter(q=>q.category===c).length+' spørsmål'}</small></button>`).join('')}</div>`;
+ const cats=[...new Set(['Kjendiser','Geografi','Fotball',...questions.fiveone.map(q=>q.category).filter(Boolean)])].filter(c=>c!=='Blandet');cats.push('Blandet');
+ const icons={'Kjendiser':'🌟','Geografi':'🌍','Fotball':'⚽','Blandet':'🎲'};
+ return `${back('selection')}<div class="eyebrow">${esc(quiz(state.quiz).name)}</div><h1 class="heading">Velg kategori</h1><p class="sub">Fem ledetråder per spørsmål. Lås svar på ønsket poengnivå.</p><div class="grid">${cats.map((c,i)=>`<button class="tile" data-action="category" data-id="${esc(c)}"><div class="em">${icons[c]||"🔎"}</div><strong>${esc(c)}</strong><small>${c==='Blandet'?'Alle spørsmål':questions.fiveone.filter(q=>q.category===c).length+' spørsmål'}</small></button>`).join('')}</div>`;
 }
 function filmSelection(){
- const quotes=filmQuestions.filter(q=>q.format==='quote').length;
- const roles=filmQuestions.filter(q=>q.format==='roles').length;
+ const quotes=questions.film.filter(q=>q.format==='quote').length;
+ const roles=questions.film.filter(q=>q.format==='roles').length;
  return `${back('selection')}<div class="eyebrow">🎬 Filmquiz · egen forsøksbank</div><h1 class="heading">Hvordan vil du gjette filmen?</h1><p class="sub">Filmspørsmålene er helt atskilt fra de ${questions.general.length} vanlige faktaspørsmålene. Ingen av dem går inn i Allmennquiz eller Sportsquiz.</p><div class="grid"><button class="tile" data-action="filmformat" data-id="quote"><div class="em">💬</div><strong>Hvilken film er sitatet fra?</strong><small>${quotes} filmsitater</small></button><button class="tile" data-action="filmformat" data-id="roles"><div class="em">🎭</div><strong>Gjett filmen via andre roller</strong><small>${roles} omskrevne filmplott</small></button><button class="tile" data-action="filmformat" data-id="all"><div class="em">🎬</div><strong>Blandet filmquiz</strong><small>Begge formatene, tilfeldig blandet</small></button></div><p class="notice">Foreløpig i Enkeltquiz og Quizkveld på én skjerm. Denne separate banken inngår ikke i online-utfordringene.</p>`;
 }
 function levelSelection(){return `${back('selection')}<div class="eyebrow">${esc(quiz(state.quiz).name)}</div><h1 class="heading">Velg vanskelighetsgrad</h1><p class="sub">Spørsmålene er sortert etter forventet vanskelighetsgrad. Trekningen blir tilfeldig innenfor nivåene.</p><div class="level-grid">${Object.entries(configs).map(([key,v])=>`<button class="level-tile" data-action="setlevel" data-id="${key}"><strong>${key==='family'?'👨‍👩‍👧‍👦':key==='normal'?'🧠':'🎓'} ${v.name}</strong><span>${v.description}</span></button>`).join('')}</div><p class="notice">Vanskelighetsgrad er et anslag. For små spørsmålsutvalg kan fordelingen avvike hvis det ikke finnes nok spørsmål på et nivå.</p>`;}
@@ -158,17 +163,17 @@ function play(){let q=active();if(!q)return `<h2>Ingen flere spørsmål</h2><but
  let content='';
  if(type==='fiveone'){
   const visible=Math.min(state.clue+1,5);
-  content+=`<span class="pill">${esc(q.category)}</span><h2>Hvem eller hva er svaret?</h2><p class="muted">Avgi svar skriftlig utenfor skjermen. Lås poengnivået for hver spiller når de vil svare.</p>`;
+  content+=`<span class="pill">${esc(q.category)}</span><h2>${esc(q.question||"Hvem eller hva er svaret?")}</h2><p class="muted">Avgi svar skriftlig utenfor skjermen. Lås poengnivået for hver spiller når de vil svare.</p>`;
   content+=q.clues.slice(0,visible).map((c,i)=>`<div class="clue"><strong>${5-i} poeng</strong><p style="margin:6px 0 0">${esc(c)}</p></div>`).join('');
   if(!state.revealed&&state.clue<4)content+=`<button class="btn secondary" data-action="clue">Vis neste ledetråd (${4-state.clue} poeng)</button>`;
   content+=`<h3>Låste svar</h3>${state.players.map(p=>{const lock=state.locks[p];return `<div class="scoreops"><strong class="player-label">${esc(p)}</strong>${lock?`<span class="pill">🔒 ${lock.points} poeng</span>`:`<button class="btn secondary" data-action="lock" data-id="${encodeURIComponent(p)}" ${state.revealed?'disabled':''}>Lås svar (${5-state.clue} p)</button>`}</div>`}).join('')}`;
  }else if(type==='film'){
   content+=`<span class="pill">${q.format==='quote'?'💬 Filmsitat':'🎭 Andre roller'}</span>`;
-  if(q.format==='quote'){content+=`<p class="muted">Hvilken film kommer denne replikken fra?</p><blockquote class="film-quote">«${esc(q.quote)}»</blockquote>`;}
+  if(q.format==='quote'){content+=`<p class="muted">${esc(q.question||"Hvilken film kommer denne replikken fra?")}</p><blockquote class="film-quote">«${esc(q.quote)}»</blockquote>`;}
   else {content+=`<h2 class="open-question">${esc(questionTitle(q))}</h2><p class="muted">Navnene tilhører roller skuespillerne har spilt i andre filmer. Hvilken film beskrives?</p>`;}
   content+=`<p class="tiny">Skriv svaret på papir. Fasit og rollekoblinger kommer når du trykker «Vis fasit».</p>`;
  }else if(type==='career'){
-  content+=`<p class="muted">Hvilken spiller har denne karrieren?</p>`;
+  content+=`<p class="muted">${esc(q.question||"Hvilken spiller har denne karrieren?")}</p>`;
   content+=`<div class="career-kits">${q.clues.map((club,i)=>jersey(club,i)).join('<span class="kit-arrow" aria-hidden="true">→</span>')}</div>`;
  }else if(['general','geography','sports'].includes(type)){
   content+=`<h2 class="open-question">${esc(questionTitle(q))}</h2>`;
@@ -187,6 +192,7 @@ function play(){let q=active();if(!q)return `<h2>Ingen flere spørsmål</h2><but
  content+=`<div class="answer">${esc(q.answer)}</div>`;
  if(type==='music')content+=`<p class="muted">Bonusfasit: <strong>${esc(q.bonusAnswer)}</strong></p>`;
  if(q.fact)content+=`<p class="muted">💡 ${esc(q.fact)}</p>`;
+ content+=editQuestionButton(q);
  if(type==='film'&&q.hint)content+=`<p class="muted">💡 ${esc(q.hint)}</p>`;
  content+=`<h3>Gi poeng</h3><p class="tiny">Quizmaster registrerer poeng manuelt etter at alle har svart.</p>`;
  for(const p of state.players){const max=type==='fiveone'?(state.locks[p]?.points||0):type==='music'?2:1;
@@ -195,21 +201,24 @@ function play(){let q=active();if(!q)return `<h2>Ingen flere spørsmål</h2><but
  }
  return `${back('selection')}<div class="roundhead"><div><div class="eyebrow">${esc(quiz(type).name)}${leveled.includes(type)?' · '+esc(configs[state.level]?.name||'Vanlig quiz'):''}</div><h2>Spørsmål ${state.index+1} av ${total}</h2></div><span class="pill">${state.mode==='night'?'🏆 Quizkveld':'🎯 Enkeltquiz'}</span></div><div class="panel">${content}</div><div class="actions"><button class="btn" data-action="next" ${!state.revealed?'disabled':''}>${state.index===total-1?'Fullfør quiz':'Lagre poeng og neste →'}</button><button class="btn ghost" data-action="selection">Til quizoversikt</button></div>`;
 }
-function results(){return `${back('selection')}<div class="eyebrow">${state.mode==='night'?'Quizkveld':'Enkeltquiz'}</div><h1 class="heading">${state.mode==='night'?'Quizkveldens resultat':'Resultat'}</h1><div class="panel">${board()}${state.mode==='night'?`<h3>Fullførte runder</h3>${state.rounds.map((r,i)=>`<p>${i+1}. ${esc(quiz(r)?.name||r)}</p>`).join('')||'<p class="muted">Ingen fullførte runder.</p>'}`:''}</div><div class="actions">${state.mode==='night'?'<button class="btn" data-action="selection">Spill en ny runde</button>':'<button class="btn" data-action="new">Ny enkeltquiz</button>'}<button class="btn secondary" data-action="reset">Start helt på nytt</button></div>`;}
-function render(){app.innerHTML=header()+(state.complete?results():!state.mode?home():state.quiz?(state.quiz==='fiveone'&&!state.category?categorySelection():state.quiz==='film'&&!state.filmFormat?filmSelection():leveled.includes(state.quiz)&&!state.level?levelSelection():!Array.isArray(state.deck)?roundSetup():play()):state.players.length&&state.started?selection():setup());}
-function resetQuestion(){state.index=0;state.revealed=false;state.clue=0;state.selected=null;state.awarded={};state.locks={};state.category='';state.deck=null;state.level='';state.filmFormat='';state.complete=false;}
-function dispatch(action,el){switch(action){
+function reviewPanel(){const rows=state.reviewed||[];if(!isQuestionAdmin()||!rows.length)return '';return `<section class="panel"><h3>Spørsmål og fasit</h3>${rows.map((q,i)=>`<div class="ol-review"><strong>${i+1}. ${esc(q.question||q.quote||q.clues?.join(' · ')||'Spørsmål')}</strong><div class="ol-key">${esc(q.answer)}</div>${editQuestionButton(q)}</div>`).join('')}</section>`;}
+function results(){return `${back('selection')}<div class="eyebrow">${state.mode==='night'?'Quizkveld':'Enkeltquiz'}</div><h1 class="heading">${state.mode==='night'?'Quizkveldens resultat':'Resultat'}</h1><div class="panel">${board()}${state.mode==='night'?`<h3>Fullførte runder</h3>${state.rounds.map((r,i)=>`<p>${i+1}. ${esc(quiz(r)?.name||r)}</p>`).join('')||'<p class="muted">Ingen fullførte runder.</p>'}`:''}</div>${reviewPanel()}<div class="actions">${state.mode==='night'?'<button class="btn" data-action="selection">Spill en ny runde</button>':'<button class="btn" data-action="new">Ny enkeltquiz</button>'}<button class="btn secondary" data-action="reset">Start helt på nytt</button></div>`;}
+let localView=true,preparingRound=false;
+function render(){localView=true;app.innerHTML=header()+(state.complete?results():!state.mode?home():state.quiz?(state.quiz==='fiveone'&&!state.category?categorySelection():state.quiz==='film'&&!state.filmFormat?filmSelection():leveled.includes(state.quiz)&&!state.level?levelSelection():!Array.isArray(state.deck)?roundSetup():play()):state.players.length&&state.started?selection():setup());}
+function resetQuestion(){state.index=0;state.revealed=false;state.clue=0;state.selected=null;state.awarded={};state.locks={};state.category='';state.deck=null;state.deckSnapshot=null;state.level='';state.filmFormat='';state.complete=false;}
+async function dispatch(action,el){switch(action){
  case 'live': {
-  app.innerHTML=header()+'<main class="online-layout"><h1 class="heading">Live flerspiller</h1><p>Åpner flerspillermodusen …</p></main>';
-  import('./live.js?v=52').then(m=>m.startLive()).catch(e=>{
+  localView=false;app.innerHTML=header()+'<main class="online-layout"><h1 class="heading">Live flerspiller</h1><p>Åpner flerspillermodusen …</p></main>';
+  import('./live.js?v=65').then(m=>m.startLive()).catch(e=>{
     console.error(e);app.innerHTML=header()+'<main class="online-layout"><h1>Kunne ikke åpne live quiz</h1><div class="panel"><p>'+esc(e.message)+'</p><button class="btn" data-action="home">Tilbake</button></div></main>';
   });
   break;
  }
  case 'online': {
+  localView=false;
   // Vis respons med én gang. Også nettverks-/importfeil må være synlige.
   app.innerHTML = header() + `<main class="online-layout"><h1 class="heading">Utfordre venner</h1><div class="panel"><p role="status">Åpner online-utfordringer …</p></div></main>`;
-  import('./online.js?v=64').then(module=>module.startOnline()).catch(error=>{
+  import('./online.js?v=65').then(module=>module.startOnline()).catch(error=>{
     console.error('QuizHub: kunne ikke starte online-modus',error);
     const message=esc(error?.message||'Ukjent feil');
     app.innerHTML=header()+`<main class="online-layout"><h1 class="heading">Online-utfordringer kunne ikke åpnes</h1><div class="panel"><p>Nettsiden klarte ikke å laste inn online-delen.</p><p class="notice" role="alert">Feil: ${message}</p><p>Kontroller at <code>online.js</code> og <code>config.js</code> ligger på GitHub og at Firebase er tilgjengelig.</p><div class="actions"><button class="btn" data-action="online">Prøv igjen</button><button class="btn secondary" data-action="home">Tilbake</button></div></div></main>`;
@@ -229,14 +238,14 @@ function dispatch(action,el){switch(action){
  case 'setmode':state=blank();update({mode:el.dataset.mode});break;
  case 'resume':render();break;
  case 'setup':update({started:false,quiz:null,complete:false});break;
- case 'start':if(Array.isArray(state.generatedIds)&&state.generatedIds.length){state.quiz='general';state.level='custom';state.deck=list().map((_,i)=>i);state.index=0;update({started:true});}else update({started:true});break;
+ case 'start':if(Array.isArray(state.generatedIds)&&state.generatedIds.length){if(preparingRound)break;preparingRound=true;const previous=state;try{await refreshClassifications();if(previous!==state||!localView)break;state.quiz='general';state.level='custom';const pool=list();if(pool.length!==state.generatedIds.length){alert('Spørsmålsbanken er endret. Generer quizen på nytt.');delete state.generatedIds;state.quiz=null;state.deck=null;state.deckSnapshot=null;update({started:true});break;}state.deck=pool.map((_,i)=>i);snapshotDeck(pool);state.reviewed=[];state.index=0;update({started:true});}finally{preparingRound=false;}}else update({started:true});break;
  case 'choose':delete state.generatedIds;resetQuestion();state.quiz=el.dataset.id;save();render();break;
  case 'filmformats':state.deck=null;state.filmFormat='';save();render();break;
  case 'filmformat':state.filmFormat=el.dataset.id;state.deck=null;state.index=0;save();render();break;
  case 'levels':state.deck=null;state.level='';save();render();break;
  case 'categories':state.deck=null;state.category='';save();render();break;
  case 'clearhistory':if(confirm('Nullstille oversikten over tidligere spilte spørsmål på denne enheten? Poeng og spillere beholdes.')){history={};try{localStorage.removeItem(HISTORY_KEY);}catch{}render();}break;
- case 'beginround':{const pool=list();if(!pool.length){alert('Ingen spørsmål i denne kategorien ennå.');break;}state.deck=leveled.includes(state.quiz)?makeLeveledDeck(state.quiz,el.dataset.size,state.level):makeDeck(state.quiz,pool,el.dataset.size);state.roundSize=el.dataset.size;state.index=0;state.clue=0;state.revealed=false;state.locks={};state.awarded={};save();render();break;}
+ case 'beginround':{if(preparingRound)break;preparingRound=true;el.disabled=true;const previous=state,type=state.quiz,category=state.category,level=state.level,format=state.filmFormat;try{await refreshClassifications();if(previous!==state||!localView||type!==state.quiz||category!==state.category||level!==state.level||format!==state.filmFormat)break;const pool=list();if(!pool.length){alert('Ingen spørsmål i denne kategorien ennå.');render();break;}state.deck=leveled.includes(state.quiz)?makeLeveledDeck(state.quiz,el.dataset.size,state.level):makeDeck(state.quiz,pool,el.dataset.size);snapshotDeck(pool);if(state.mode==='single')state.reviewed=[];state.roundSize=el.dataset.size;state.index=0;state.clue=0;state.revealed=false;state.locks={};state.awarded={};save();render();}finally{preparingRound=false;el.disabled=false;}break;}
  case 'setlevel':state.level=el.dataset.id;state.deck=null;state.index=0;state.revealed=false;save();render();break;
  case 'category':state.category=el.dataset.id;state.deck=null;state.index=0;state.clue=0;state.locks={};state.awarded={};state.revealed=false;save();render();break;
  case 'lock':{if(state.revealed||state.quiz!=='fiveone')break;const p=decodeURIComponent(el.dataset.id);if(!state.players.includes(p)||state.locks[p])break;state.locks[p]={points:5-state.clue};save();render();break;}
@@ -247,7 +256,7 @@ function dispatch(action,el){switch(action){
  case 'reveal':update({revealed:!state.revealed});break;
  case 'next':{
    if(!state.revealed)return;
-   markSeen(state.quiz,active());
+   const played=active();if(played){markSeen(state.quiz,played);state.reviewed.push(played);}
    state.players.forEach(p=>state.scores[p]=(state.scores[p]||0)+Number(state.awarded[p]||0));
    state.index++;state.revealed=false;state.clue=0;state.selected=null;state.awarded={};state.locks={};
    if(state.index>=count()){if(state.mode==='night'){state.rounds.push(state.quiz);state.quiz=null;state.started=true}else{state.complete=true;state.quiz=null;}}
@@ -268,6 +277,7 @@ document.addEventListener('change',e=>{if(e.target.matches('[data-award-player]'
 if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{})); 
 await refreshClassifications();
 render();
+checkQuestionAdmin().then(ok=>{if(ok&&localView&&(!state.mode||state.revealed||state.complete||!document.querySelector('#playername')?.value))render();});
 // Åpne online-delen automatisk ved lenke fra en venn, også før registrering.
 const startupParams=new URL(window.location.href).searchParams;
 if(startupParams.has('live')){dispatch('live',null);}
