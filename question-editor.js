@@ -35,7 +35,7 @@ export function applyClassifications(rows){
  revision++;saveCache();
 }
 async function api(action,params={},user=null){
- const ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),12000);
+ const ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),user?12000:3500);
  try{
   const headers={'Content-Type':'application/json'};
   if(user)headers.Authorization='Bearer '+await user.getIdToken();
@@ -88,7 +88,7 @@ function modal(title){
  dialog=document.createElement('dialog');
  Object.assign(dialog.style,{width:'min(92vw, 680px)',maxHeight:'85vh',overflow:'auto',background:'#18243a',color:'#fff',border:'1px solid #67748e',borderRadius:'16px',padding:'20px'});
  dialog.innerHTML='<div class="roundhead"><h2>'+esc(title)+'</h2><button type="button" class="btn ghost" data-qh-close>Lukk</button></div><div data-qh-body></div>';
- document.body.append(dialog);dialog.querySelector('[data-qh-close]').onclick=()=>dialog.close();dialog.addEventListener('close',()=>{dialog?.remove();dialog=null;},{once:true});dialog.showModal();return dialog.querySelector('[data-qh-body]');
+ document.body.append(dialog);dialog.querySelector('[data-qh-close]').onclick=()=>dialog.close();const current=dialog;dialog.addEventListener('close',()=>{current.remove();if(dialog===current)dialog=null;},{once:true});dialog.showModal();return dialog.querySelector('[data-qh-body]');
 }
 function field(key,label,value,lines=1){
  return '<label>'+esc(label)+(lines>1?'<textarea name="'+key+'" rows="'+lines+'">'+esc(value)+'</textarea>':'<input name="'+key+'" value="'+esc(value)+'">')+'</label>';
@@ -132,7 +132,7 @@ async function openEditor(id){
     const synced=await refreshQuestionEdits();
     status.textContent=synced?'Lagret permanent.':'Lagret på serveren, men lokal synkronisering må prøves igjen.';
     window.dispatchEvent(new CustomEvent('qh-question-edited',{detail:{id,action,synced}}));
-    const close=dialog;if(close?.open)close.close();
+    if(!synced){alert('Endringen er lagret på serveren. Synkroniser igjen før neste quiz.');}const close=body.closest('dialog');if(close?.open)close.close();
    }catch(e){status.textContent=e.message||'Kunne ikke lagre.';buttons.forEach(b=>b.disabled=false);}
    finally{busy=false;}
   }
