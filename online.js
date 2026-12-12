@@ -1,6 +1,7 @@
+import {editQuestionButton,questionAdminButton,setQuestionAdmin} from './question-editor.js?v=65';
 import {questionTitle} from './question-title.js';
 import {FIREBASE_CONFIG,ONLINE_API_URL} from './config.js';
-import {initializeApp} from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js';
+import {initializeApp,getApps,getApp} from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js';
 import {getAuth,signInWithEmailAndPassword,createUserWithEmailAndPassword,signOut,sendEmailVerification,onAuthStateChanged} from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js';
 import {pushPanel,savePush,removePush,refreshPush} from './push-client.js';
 let auth, firebaseApp, pushRefreshedUid=null;
@@ -40,7 +41,7 @@ async function copyInvite(url){
 }
 function generalInviteUrl(){const url=new URL(window.location.pathname,window.location.origin);url.searchParams.set('online','1');return url.toString();}
 function challengeInviteUrl(){const url=new URL(window.location.pathname,window.location.origin);url.searchParams.set('join',active.code);return url.toString();}
-function shell(content){root.innerHTML=`<header class="top"><div class="logo">QUIZ<b>HUB</b><div class="tag">Utfordre venner – spill når det passer</div></div><button class="btn ghost" data-ol="exit">Hjem</button></header><main class="online-layout">${notice?`<div class="notice" role="status">${esc(notice)}</div>`:''}${content}</main>`;}
+function shell(content){root.innerHTML=`<header class="top"><div class="logo">QUIZ<b>HUB</b><div class="tag">Utfordre venner – spill når det passer</div></div>${questionAdminButton()}<button class="btn ghost" data-ol="exit">Hjem</button></header><main class="online-layout">${notice?`<div class="notice" role="status">${esc(notice)}</div>`:''}${content}</main>`;}
 function button(text,act,props=''){return `<button type="button" class="btn" data-ol="${act}" ${props}>${text}</button>`;}
 function err(e){
  const t=String(e?.message||e||'Ukjent feil');
@@ -65,11 +66,11 @@ async function rpc(name,params={}){
  const response=await fetch(ONLINE_API_URL.replace(/\/$/,'')+'/api',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+await user.getIdToken()},body:JSON.stringify({action:actions[name]||name,params:mapped})});
  const body=await response.json().catch(()=>({error:'Ugyldig serversvar'}));if(!response.ok)throw new Error(body.error||'Serverfeil');return body.data;
 }
-async function getProfile(){if(!auth?.currentUser){profile=null;return;}profile=await rpc('profile');}
+async function getProfile(){if(!auth?.currentUser){profile=null;setQuestionAdmin(null,null);return;}profile=await rpc('profile');setQuestionAdmin(profile,auth.currentUser);}
 async function init(){
  if(!configured()){shell(`<h1 class="heading">Online-utfordringer</h1><div class="panel"><h2>Firebase-oppsett mangler</h2><p>Fyll ut Firebase-verdiene og Cloudflare Worker-adressen i <code>config.js</code>.</p><p>Se <code>README.md</code> i v26-pakken for stegvis oppsett av Firebase Authentication og Cloudflare D1.</p>${button('Tilbake til QuizHub','exit')}</div>`);return;}
  try{
-  firebaseApp=initializeApp(FIREBASE_CONFIG);auth=getAuth(firebaseApp);
+  firebaseApp=getApps().length?getApp():initializeApp(FIREBASE_CONFIG);auth=getAuth(firebaseApp);
   await new Promise(resolve=>onAuthStateChanged(auth,()=>resolve(),()=>resolve()));
   if(auth.currentUser){await auth.currentUser.reload();if(!auth.currentUser.emailVerified){await signOut(auth);note('Bekreft e-posten din før du logger inn.');}}
   session=auth.currentUser?{user:{id:auth.currentUser.uid}}:null;
@@ -98,9 +99,9 @@ let generatorPool=null;
 let generatorModule=null;
 async function generatorInit(){
  if(!generatorAllowed())throw new Error('Ingen tilgang.');
- const m=await import('./data.js?v=64');
+ const m=await import('./data.js?v=65');
  generatorModule=m;
- if(!await m.refreshClassifications())note('Klassifiseringer kunne ikke synkroniseres. Kontroller serveroppdateringen.');
+ if(!await m.refreshClassifications())note('Kunne ikke synkronisere spørsmål. Bruker sist tilgjengelige spørsmålsbank.');
  generatorPool=m.questions.general.filter(q=>q.id&&q.question&&q.answer&&q.category);
  const cats=[...new Set(generatorPool.map(q=>q.category))].sort((a,b)=>a.localeCompare(b,'nb'));
  const initial=Object.fromEntries(cats.map(c=>[c,1]));
@@ -151,31 +152,30 @@ function genBuild(){
 }
 function generatorPreview(){
  const hist=genHistory();
- return `<section class="panel"><h2>Forhåndsvisning · ${generatorDraft.length} spørsmål</h2><p class="tiny">Tidligere brukte: ${generatorDraft.filter(q=>hist[q.id]).length}. Bytt spørsmål uten å endre kategori eller nivå.</p>${generatorDraft.map((q,i)=>`<div class="gen-preview" id="gen-question-${i}"><small>${esc(q.category)} · ${generatorNames[genDifficulty(q)]}</small><strong>${i+1}. ${esc(questionTitle(q))}</strong>${q.yearClues?.length?`<ol>${q.yearClues.map(c=>`<li>${esc(c)}</li>`).join('')}</ol>`:''}<div class="ol-key">${esc(q.answer)}</div>${button('Bytt spørsmål','genreplace',`data-index="${i}"`)}${genClassEditor(q,i)}</div>`).join('')}<div class="actions">${button('Start quiz','genstart')}${button('Kopier spørsmål og fasit','gencopy')}${button('Marker som brukt','genused')}</div></section>`;
+ return `<section class="panel"><h2>Forhåndsvisning · ${generatorDraft.length} spørsmål</h2><p class="tiny">Tidligere brukte: ${generatorDraft.filter(q=>hist[q.id]).length}. Bytt spørsmål uten å endre kategori eller nivå.</p>${generatorDraft.map((q,i)=>`<div class="gen-preview" id="gen-question-${i}"><small>${esc(q.category)} · ${generatorNames[genDifficulty(q)]}</small><strong>${i+1}. ${esc(questionTitle(q))}</strong>${q.yearClues?.length?`<ol>${q.yearClues.map(c=>`<li>${esc(c)}</li>`).join('')}</ol>`:''}<div class="ol-key">${esc(q.answer)}</div>${button('Bytt spørsmål','genreplace',`data-index="${i}"`)}${editQuestionButton(q)}</div>`).join('')}<div class="actions">${button('Start quiz','genstart')}${button('Kopier spørsmål og fasit','gencopy')}${button('Marker som brukt','genused')}</div></section>`;
 }
-function genClassEditor(q,i){
- const cats=[...new Set(generatorPool.map(x=>x.category))].sort((a,b)=>a.localeCompare(b,'nb'));
- return `<details class="gen-classification"><summary>✎ Klassifisering</summary><label>Kategori<select data-gen-category>${cats.map(c=>`<option value="${esc(c)}" ${c===q.category?'selected':''}>${esc(c)}</option>`).join('')}</select></label><label>Vanskelighetsgrad<select data-gen-difficulty>${generatorLevels.map(k=>`<option value="${k}" ${k===genDifficulty(q)?'selected':''}>${generatorNames[k]}</option>`).join('')}</select></label><p class="tiny">Endringen gjelder fremtidige quizer. Spørsmålet byttes om nødvendig for å bevare fordelingen.</p>${button('Lagre klassifisering','genclasssave',`data-index="${i}"`)}</details>`;
+function updateGeneratorPool(){
+ generatorPool=generatorModule.questions.general.filter(q=>q.id&&q.question&&q.answer&&q.category);
+ if(generatorConfig)for(const c of new Set(generatorPool.map(q=>q.category)))if(!(c in generatorConfig.counts))generatorConfig.counts[c]=0;
 }
-async function genClassSave(el){
- const i=Number(el.dataset.index),q=generatorDraft?.[i],editor=el.closest('.gen-classification');if(!q||!editor)return;
- genRead();
- const category=editor.querySelector('[data-gen-category]').value,difficulty=editor.querySelector('[data-gen-difficulty]').value;
- const oldCategory=q.category,oldDifficulty=genDifficulty(q);
- if(category===oldCategory&&difficulty===oldDifficulty){editor.open=false;return;}
- busy=true;el.disabled=true;
- try{
-  const saved=await rpc('classification_save',{id:q.id,category,difficulty});
-  if(saved?.question_id!==q.id||saved.category!==category||saved.difficulty!==difficulty)throw new Error('Serveren bekreftet ikke klassifiseringen.');
-  generatorModule.applyClassifications([saved]);
-  const used=new Set(generatorDraft.map(x=>x.id));
-  const candidates=genOrder(generatorPool.filter(x=>x.category===oldCategory&&genDifficulty(x)===oldDifficulty&&!used.has(x.id)),genHistory(),generatorConfig.fresh);
-  if(candidates.length){generatorDraft[i]=candidates[0];note('Klassifisering lagret permanent. Spørsmålet er erstattet for å bevare fordelingen.');}
-  else note('Klassifisering lagret permanent. Ingen erstatning i samme kategori og nivå; generer på nytt hvis du vil beholde nøyaktig fordeling.');
-  generatorView();document.getElementById('gen-question-'+i)?.scrollIntoView({block:'center'});
- }catch(e){note(err(e));generatorView();document.getElementById('gen-question-'+i)?.scrollIntoView({block:'center'});}
- finally{busy=false;el.disabled=false;}
+function reconcileGenerator(){
+ if(!generatorDraft)return true;
+ const byId=new Map(generatorPool.map(q=>[q.id,q])),used=new Set(generatorDraft.map(q=>q.id)),next=[];
+ let replaced=false;
+ for(const q of generatorDraft){
+  const updated=byId.get(q.id);
+  if(updated&&updated.category===q.category&&genDifficulty(updated)===genDifficulty(q)){next.push(updated);continue;}
+  const candidates=genOrder(generatorPool.filter(x=>x.category===q.category&&genDifficulty(x)===genDifficulty(q)&&!used.has(x.id)),genHistory(),generatorConfig.fresh);
+  if(!candidates.length){generatorDraft=null;note('Spørsmålsbanken er endret. Generer på nytt for å beholde riktig fordeling.');return false;}
+  next.push(candidates[0]);used.add(candidates[0].id);replaced=true;
+ }
+ generatorDraft=next;if(replaced)note('Endringer lagret. Spørsmål er byttet for å beholde kategori og nivå.');
+ return true;
 }
+window.addEventListener('qh-question-edited',e=>{
+ if(screen==='generator'&&generatorModule){try{genRead();updateGeneratorPool();const ok=reconcileGenerator();if(ok&&!notice)note('Spørsmålet er oppdatert.');generatorView();}catch(ex){note(err(ex));generatorView();}}
+ else if(screen==='challenge'&&active?.closed){note('Endringen gjelder fremtidige quizer. Resultatene her er uendret.');challengeView();}
+});
 function genMark(){const h=genHistory();for(const q of generatorDraft)h[q.id]=Date.now();localStorage.setItem(genHistoryKey(),JSON.stringify(h))}
 function genReplace(i){genRead();const q=generatorDraft?.[i];if(!q)return;const used=new Set(generatorDraft.map(x=>x.id));const options=genOrder(generatorPool.filter(x=>x.category===q.category&&genDifficulty(x)===genDifficulty(q)&&!used.has(x.id)),genHistory(),generatorConfig.fresh);if(!options.length)throw new Error('Ingen andre spørsmål i denne kategorien og vanskelighetsgraden.');generatorDraft[i]=options[0];generatorView();}
 async function genAction(a,el){
@@ -183,12 +183,11 @@ async function genAction(a,el){
  if(a==='generator'){await generatorInit();return;}
  if(a==='genbalance'){genRead();const n=Object.values(generatorConfig.counts).reduce((a,b)=>a+b,0);const easy=Math.round(n*.6),hard=Math.round(n*.05);generatorConfig.levels={easy,medium:n-easy-hard,hard};generatorView();return;}
  if(a==='gensave'){genRead();localStorage.setItem('qh-generator-template-'+session.user.id,JSON.stringify(generatorConfig));note('Mal lagret på denne enheten.');generatorView();return;}
- if(a==='genreplace'){genReplace(Number(el.dataset.index));return;}
- if(a==='genclasssave'){await genClassSave(el);return;}
+ if(a==='genreplace'){genRead();await generatorModule.refreshClassifications();updateGeneratorPool();if(!reconcileGenerator()){generatorView();return;}genReplace(Number(el.dataset.index));return;}
  if(!generatorDraft?.length)return;
  if(a==='genused'){genMark();note('Spørsmålene er registrert som brukt.');generatorView();return;}
  if(a==='gencopy'){const t=generatorDraft.map((q,i)=>[i+1+'. '+questionTitle(q),...(q.yearClues||[]),'Fasit: '+q.answer].join('\n')).join('\n\n');if(navigator.clipboard?.writeText)await navigator.clipboard.writeText(t);else window.prompt('Kopier quizen:',t);note('Quiz klar til kopiering.');generatorView();return;}
- if(a==='genstart'){if(!confirm('Start denne quizen som enkeltquiz? En eventuell pågående lokal quiz erstattes.'))return;const ids=generatorDraft.map(q=>q.id);genMark();window.dispatchEvent(new CustomEvent('qh-generator-start',{detail:{ids}}));return;}
+ if(a==='genstart'){genRead();await generatorModule.refreshClassifications();updateGeneratorPool();if(!reconcileGenerator()){generatorView();return;}if(!confirm('Start denne quizen som enkeltquiz? En eventuell pågående lokal quiz erstattes.'))return;const ids=generatorDraft.map(q=>q.id);genMark();window.dispatchEvent(new CustomEvent('qh-generator-start',{detail:{ids}}));return;}
 }
 
 async function showHome(){screen='home';active=null;questionIndex=0;if(!session){authView();return;}if(!profile){usernameView();return;}if(pushRefreshedUid!==session.user.id){pushRefreshedUid=session.user.id;refreshPush(firebaseApp,session.user.id,rpc).catch(()=>{});}const [listing,fd]=await Promise.all([rpc('qh_list'),rpc('qh_friends_list')]);friendsData=fd||{friends:[],incoming:[],outgoing:[]};const current=Array.isArray(listing)?listing:[];
@@ -236,7 +235,7 @@ function draftKey(id){return `quizhub-online-draft-${session?.user?.id}-${id}`;}
 function loadDraft(detail){try{const x=JSON.parse(localStorage.getItem(draftKey(detail.id)));return Array.isArray(x)&&x.length===detail.questions.length?x:Array(detail.questions.length).fill('');}catch{return Array(detail.questions.length).fill('');}}
 async function openChallenge(id){const data=await rpc('qh_detail',{p_id:id});active=data;screen='challenge';answers=loadDraft(data);questionIndex=0;challengeView();}
 function challengeView(){const d=active;if(!d){showHome();return;}const dt=new Date(d.expires_at).toLocaleString('nb-NO');const players=d.players||[],q=d.questions[questionIndex];let html=`${button('← Mine utfordringer','home','class="btn ghost"')}<h1 class="heading">${d.mode==='sports'?'🏆 Sportsquiz':d.mode==='geography'?'🌍 Geografi':'🧠 Allmennquiz'}</h1><p class="sub">${d.questions.length} spørsmål · Frist: ${esc(dt)}</p><div class="panel"><strong>Invitasjonskode: <span class="ol-code">${esc(d.code)}</span></strong><div class="actions">${button('📤 Del utfordring','sharechallenge','class="btn secondary"')}${button('Kopier invitasjonslenke','copy','class="btn ghost"')}</div><p class="tiny">Del invitasjonslenken med venner, også før de er registrert. De oppretter konto, bekrefter e-post og blir med i utfordringen. Del lenken før noen leverer svar.</p><h3>Deltagere</h3>${players.map(p=>`<span class="pill">${esc(p.username)} · ${p.submitted?'Levert':'Venter'}</span>`).join(' ')}</div>`;
- if(d.closed){const ranking=[...players].sort((a,b)=>(b.score??-1)-(a.score??-1));html+=`<div class="panel"><h2>Resultater</h2><table class="board"><thead><tr><th>Spiller</th><th>Poeng</th></tr></thead><tbody>${ranking.map((p,i)=>`<tr><td>${i+1}. ${esc(p.username)}</td><td>${p.submitted?`${p.score}/${d.questions.length}`:'Ikke levert'}</td></tr>`).join('')}</tbody></table><h3>Spørsmål og svar</h3>${d.questions.map((item,i)=>`<div class="ol-review"><strong>${i+1}. ${esc(questionTitle(item))}</strong>${Array.isArray(item.yearClues)&&item.yearClues.length?`<ol class="ol-year-review">${item.yearClues.map(clue=>`<li>${esc(clue)}</li>`).join('')}</ol>`:''}<div class="ol-key">Fasit: ${esc(item.answer)}</div>${players.map(p=>{const ans=(p.responses||[]).find(a=>a.position===item.position);return `<div class="ol-answer"><span>${esc(p.username)}: ${esc(ans?.response||'–')} · ${ans?.verdict==='correct'?'✓ Riktig':ans?.verdict==='review'?'? Trenger vurdering':ans?.verdict==='incorrect'?'✗ Feil':'Ikke levert'}</span>${ans&&d.submitted?`<span class="ol-manual">${ans.verdict!=='correct'?button('Godkjenn','approve',`data-username="${esc(p.username)}" data-pos="${item.position}"`):''} ${ans.verdict!=='incorrect'?button('Avvis','reject',`class="btn secondary" data-username="${esc(p.username)}" data-pos="${item.position}"`):''} ${ans.manualOverride?button('Angre','undo',`class="btn secondary" data-username="${esc(p.username)}" data-pos="${item.position}"`):''}</span>`:''}</div>`}).join('')}</div>`).join('')}</div>`;
+ if(d.closed){const ranking=[...players].sort((a,b)=>(b.score??-1)-(a.score??-1));html+=`<div class="panel"><h2>Resultater</h2><table class="board"><thead><tr><th>Spiller</th><th>Poeng</th></tr></thead><tbody>${ranking.map((p,i)=>`<tr><td>${i+1}. ${esc(p.username)}</td><td>${p.submitted?`${p.score}/${d.questions.length}`:'Ikke levert'}</td></tr>`).join('')}</tbody></table><h3>Spørsmål og svar</h3>${d.questions.map((item,i)=>`<div class="ol-review"><strong>${i+1}. ${esc(questionTitle(item))}</strong>${Array.isArray(item.yearClues)&&item.yearClues.length?`<ol class="ol-year-review">${item.yearClues.map(clue=>`<li>${esc(clue)}</li>`).join('')}</ol>`:''}<div class="ol-key">Fasit: ${esc(item.answer)}</div>${editQuestionButton(item)}${players.map(p=>{const ans=(p.responses||[]).find(a=>a.position===item.position);return `<div class="ol-answer"><span>${esc(p.username)}: ${esc(ans?.response||'–')} · ${ans?.verdict==='correct'?'✓ Riktig':ans?.verdict==='review'?'? Trenger vurdering':ans?.verdict==='incorrect'?'✗ Feil':'Ikke levert'}</span>${ans&&d.submitted?`<span class="ol-manual">${ans.verdict!=='correct'?button('Godkjenn','approve',`data-username="${esc(p.username)}" data-pos="${item.position}"`):''} ${ans.verdict!=='incorrect'?button('Avvis','reject',`class="btn secondary" data-username="${esc(p.username)}" data-pos="${item.position}"`):''} ${ans.manualOverride?button('Angre','undo',`class="btn secondary" data-username="${esc(p.username)}" data-pos="${item.position}"`):''}</span>`:''}</div>`}).join('')}</div>`).join('')}</div>`;
  }else if(d.submitted){html+=`<div class="panel"><h2>Du har levert ✓</h2><p>Resultatene blir tilgjengelige når alle har levert, eller når svarfristen går ut.</p>${button('Oppdater status','reload','class="btn secondary"')}</div>`;
  }else {if(q){html+=`<div class="panel"><div class="eyebrow">Spørsmål ${questionIndex+1} av ${d.questions.length}</div><div class="ol-progress"><div style="width:${((questionIndex+1)/d.questions.length)*100}%"></div></div><h2>${esc(questionTitle(q))}</h2>${Array.isArray(q.yearClues)&&q.yearClues.length?`<div class="ol-year-clues" aria-label="Alle hendelsene">${q.yearClues.map((clue,i)=>`<div class="clue"><strong>Hendelse ${i+1}</strong><p>${esc(clue)}</p></div>`).join('')}</div>`:''}<label class="ol-answer-label">Ditt svar<textarea id="ol-answer" rows="3" maxlength="500" placeholder="Skriv et åpent svar…">${esc(answers[questionIndex])}</textarea></label><p class="tiny">Du kan skrive bare etternavn ved personspørsmål. Små skrivefeil kan godkjennes. Ikke skriv flere alternative svar.</p><div class="actions">${button('← Forrige','prev',questionIndex===0?'disabled':'')}${button(questionIndex===d.questions.length-1?'Se gjennom svar →':'Neste →','next')}</div></div>`;
  }
@@ -267,12 +266,12 @@ async function doAction(el){if(busy)return;const a=el.dataset.ol;notice='';try{
  if(a==='sharegeneral'){note(await shareInvite(generalInviteUrl(),'Bli med på QuizHub! Registrer deg og utfordre venner til quiz.'));if(screen==='home')await showHome();return;}
  if(a==='loginview'){authView();return;}
  if(a==='pushsave'||a==='pushremove'){busy=true;try{if(a==='pushsave')await savePush(firebaseApp,session.user.id,rpc);else await removePush(firebaseApp,session.user.id,rpc);note(a==='pushsave'?'Varslingsvalg lagret.':'Varsler deaktivert.');}catch(e){note(err(e));}busy=false;await showHome();return;}
- if(a==='logout'){await removePush(firebaseApp,session.user.id,rpc);pushRefreshedUid=null;await signOut(auth);session=null;profile=null;await showHome();return;}
+ if(a==='logout'){await removePush(firebaseApp,session.user.id,rpc);pushRefreshedUid=null;await signOut(auth);session=null;profile=null;setQuestionAdmin(null,null);await showHome();return;}
  if(a==='submit'){saveAnswer();const blank=answers.filter(x=>!x.trim()).length;if(!confirm(`Levere ${answers.length} svar nå${blank?` (${blank} tomme svar)`:''}? Du kan ikke endre dem senere.`))return;busy=true;await rpc('qh_submit',{p_id:active.id,p_answers:answers});localStorage.removeItem(draftKey(active.id));busy=false;await openChallenge(active.id);return;}
  if(a==='approve'||a==='reject'||a==='undo'){busy=true;await rpc('qh_review',{p_id:active.id,username:el.dataset.username,p_position:Number(el.dataset.pos),p_accept:a==='approve',p_undo:a==='undo'});busy=false;await openChallenge(active.id);return;}
  }catch(e){busy=false;note(err(e));if(active&&screen==='challenge')challengeView();else if(screen==='generator')generatorView();else if(screen==='new')await createView();else if(screen==='friends')await friendsView();else if(screen==='join')joinView();else await showHome();}}
 async function doForm(form){if(busy)return;busy=true;notice='';const data=Object.fromEntries(new FormData(form));try{
- if(form.id==='ol-generator'){if(!generatorAllowed())throw new Error('Ingen tilgang.');genBuild();busy=false;return;}
+ if(form.id==='ol-generator'){if(!generatorAllowed())throw new Error('Ingen tilgang.');genRead();await generatorModule.refreshClassifications();const oldKeys=Object.keys(generatorConfig.counts).length;updateGeneratorPool();if(Object.keys(generatorConfig.counts).length!==oldKeys){generatorView();}genBuild();busy=false;return;}
  if(form.id==='ol-login'||form.id==='ol-signup'){
   if(form.id==='ol-signup'){
     const cred=await createUserWithEmailAndPassword(auth,data.email,data.password);

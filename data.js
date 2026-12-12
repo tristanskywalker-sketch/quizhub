@@ -1,3 +1,5 @@
+import {registerPublicQuestions,editedPool,applyClassifications,refreshQuestionEdits} from './question-editor.js?v=65';
+import {filmQuestions} from './film-data.js?v=31';
 import {ONLINE_API_URL} from './config.js';
 import { archiveQuestions } from './archive-questions.js';
 import {travelQuestions} from './travel-questions.js?v=62';
@@ -17233,44 +17235,21 @@ export const specialBanks = {
 };
 factBank.push(...bookQuestions, ...travelQuestions, ...archiveQuestions);
 
-// Dynamiske, lesbare filtre: ingen spørsmål oppbevares i flere fagbanker.
-export const questions = {
-  get general(){ return factBank; },
-  get geography(){ return factBank.filter(q=>q.category==='Geografi'); },
-  get sports(){ return factBank.filter(q=>q.category==='Sport'); },
-  get fiveone(){ return specialBanks.fiveone; },
-  get career(){ return specialBanks.career; },
-  get music(){ return specialBanks.music; }
+// A shared immutable bank overlay; all modes use the same stable question IDs.
+registerPublicQuestions(factBank);
+registerPublicQuestions(specialBanks.fiveone,'Kjendiser');
+registerPublicQuestions(specialBanks.career,'Fotball');
+registerPublicQuestions(specialBanks.music,'Musikk');
+registerPublicQuestions(filmQuestions,'Film');
+export const questions={
+ get general(){return editedPool(factBank);},
+ get geography(){return editedPool(factBank).filter(q=>q.category==='Geografi');},
+ get sports(){return editedPool(factBank).filter(q=>q.category==='Sport');},
+ get fiveone(){return editedPool(specialBanks.fiveone,'Kjendiser');},
+ get career(){return editedPool(specialBanks.career,'Fotball');},
+ get music(){return editedPool(specialBanks.music,'Musikk');},
+ get film(){return editedPool(filmQuestions,'Film');}
 };
-export const getDifficulty = (type,q,index) => ['easy','medium','hard'].includes(q?.difficulty) ? q.difficulty : 'medium';
-
-// Permanent metadata overrides; answers and question IDs are never modified.
-const classificationCacheKey='qh-classifications-v64';
-const validClassificationLevels=new Set(['easy','medium','hard']);
-const classificationIndex=new Map(factBank.map(q=>[q.id,q]));
-let currentClassifications=new Map();
-export function applyClassifications(rows){
- if(!Array.isArray(rows))return;
- for(const r of rows){
-   if(!r||typeof r.question_id!=='string'||typeof r.category!=='string'||!validClassificationLevels.has(r.difficulty))continue;
-   const q=classificationIndex.get(r.question_id);if(!q)continue;
-   q.category=r.category;q.difficulty=r.difficulty;
-   currentClassifications.set(r.question_id,{question_id:r.question_id,category:r.category,difficulty:r.difficulty});
- }
- try{localStorage.setItem(classificationCacheKey,JSON.stringify([...currentClassifications.values()]));}catch{}
-}
-try{applyClassifications(JSON.parse(localStorage.getItem(classificationCacheKey)||'[]'));}catch{}
-let pendingClassifications=null;
-export async function refreshClassifications(){
- if(pendingClassifications)return pendingClassifications;
- pendingClassifications=(async()=>{
-   const ctl=new AbortController();const timer=setTimeout(()=>ctl.abort(),3000);
-   try{
-     const res=await fetch(ONLINE_API_URL.replace(/\/$/,'')+'/api',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'classifications_list'}),signal:ctl.signal});
-     if(!res.ok)return false;
-     const body=await res.json();if(!Array.isArray(body.data))return false;
-     applyClassifications(body.data);return true;
-   }catch{return false;}finally{clearTimeout(timer);}
- })();
- try{return await pendingClassifications;}finally{pendingClassifications=null;}
-}
+export const getDifficulty=(type,q,index)=>['easy','medium','hard'].includes(q?.difficulty)?q.difficulty:'medium';
+export {applyClassifications};
+export const refreshClassifications=refreshQuestionEdits;
