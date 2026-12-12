@@ -1,6 +1,7 @@
 import {questionTitle} from './question-title.js';
 import {FIREBASE_CONFIG} from './config.js';
-import {questions} from './data.js?v=52';
+import {questions,refreshClassifications} from './data.js?v=65';
+import {editQuestionButton,questionAdminButton,checkQuestionAdmin} from './question-editor.js?v=65';
 import {checkOpenAnswer} from './answer-check.js';
 import {initializeApp,getApps,getApp} from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js';
 import {getAuth,onAuthStateChanged} from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js';
@@ -11,7 +12,7 @@ const app=getApps().length?getApp():initializeApp(FIREBASE_CONFIG);
 const auth=getAuth(app),db=getFirestore(app);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const code=()=>Array.from(crypto.getRandomValues(new Uint8Array(8)),v=>'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[v%32]).join('');
-const pools={general:questions.general,geography:questions.geography,sports:questions.sports};
+const pools={get general(){return questions.general;},get geography(){return questions.geography;},get sports(){return questions.sports;}};
 const modeNames={general:'Blandet quiz',geography:'Geografi',sports:'Sport'};
 let uid=null, roomCode='',room=null, players=[],responses=[],secret=null,user=null,unsubs=[],answerOff=null,keyOff=null,error='',draft='',mode='landing',sending=false,grading=false,keyLoading=false;
 const cleanup=()=>{if(answerOff){answerOff();answerOff=null;}if(keyOff){keyOff();keyOff=null;}unsubs.forEach(fn=>fn());unsubs=[];};
@@ -22,7 +23,7 @@ const answersRef=(i,id)=>doc(answers(),i+'_'+id);
 const secretRef=i=>doc(db,'liveRooms',roomCode,'keys',String(i));
 const short=s=>String(s||'').trim().slice(0,36);
 function layout(inner){
- root.innerHTML='<header class="top"><div class="logo">QUIZ<b>HUB</b><div class="tag">Live quiz · alle på hver sin mobil</div></div><button class="btn ghost" data-live="leave">Hjem</button></header><main class="online-layout">'+(error?'<div class="notice" role="alert">'+esc(error)+'</div>':'')+inner+'</main>';
+ root.innerHTML='<header class="top"><div class="logo">QUIZ<b>HUB</b><div class="tag">Live quiz · alle på hver sin mobil</div></div>'+questionAdminButton()+'<button class="btn ghost" data-live="leave">Hjem</button></header><main class="online-layout">'+(error?'<div class="notice" role="alert">'+esc(error)+'</div>':'')+inner+'</main>';
 }
 function btn(label,act,attr=''){return '<button class="btn" type="button" data-live="'+act+'" '+attr+'>'+label+'</button>';}
 function link(){return location.origin+location.pathname+'?live='+encodeURIComponent(roomCode);}
@@ -63,7 +64,7 @@ function render(){
    (submitted?'<p class="notice">✓ Svaret ditt er levert. Fasit vises når runden er avsluttet.</p>':
     '<form id="live-answer-form" class="ol-form"><label>Ditt svar<textarea name="answer" id="live-answer" maxlength="500" required rows="3" placeholder="Skriv svaret her …">'+esc(draft)+'</textarea></label>'+(error?'<p class="notice" role="alert">'+esc(error)+'</p>':'')+'<button class="btn" type="submit" '+(sending?'disabled aria-busy="true"':'')+'>'+(sending?'Sender svar …':'Lever svar')+'</button></form>')+
    (host?'<div class="actions">'+btn(allReady?'Vis fasit og rett svar':'Avslutt svarrunden og vis fasit','reveal','class="btn secondary"')+'</div>':'<p class="tiny">Venter på at alle svarer og quizmaster avslutter runden.</p>'):
-   '<div class="answer">Fasit: '+esc(secret?.answer||(keyLoading?'Henter fasit …':'Fasit ikke tilgjengelig ennå'))+'</div><h3>Alle svar</h3>'+listHtml+
+   '<div class="answer">Fasit: '+esc(secret?.answer||(keyLoading?'Henter fasit …':'Fasit ikke tilgjengelig ennå'))+'</div>'+editQuestionButton(secret)+'<h3>Alle svar</h3>'+listHtml+
    (host?'<p class="tiny">Du kan rette alle svar manuelt. Poengene oppdateres for alle.</p><div class="actions">'+((!secret&&!keyLoading)?btn('Hent fasit på nytt','reloadkey'):'')+(error?btn(grading?'Retter svar …':'Rett svar automatisk på nytt','regrade',grading?'disabled aria-busy="true"':''):'')+btn(idx===room.total-1?'Vis sluttresultat':'Neste spørsmål →','next')+'</div>':'<p class="muted">Venter på neste spørsmål.</p>'))+
   '</div><div class="panel"><h3>Poengtavle</h3>'+playerTable()+'</div>');
 }
@@ -96,7 +97,7 @@ function listenRoom(id){
  unsubs.push(onSnapshot(members(),s=>{players=s.docs.map(d=>d.data());render();},e=>{error=e.message;render();}));
 }
 async function create(form){
- const data=Object.fromEntries(new FormData(form)),type=data.type,count=Number(data.count),pool=pools[type]||[];
+ const data=Object.fromEntries(new FormData(form)),type=data.type,count=Number(data.count);await refreshClassifications();const pool=pools[type]||[];
  if(!pool.length)throw new Error('Spørsmålsbanken er tom.');
  const shuffled=[...pool].sort(()=>Math.random()-.5).slice(0,Math.min(count,pool.length));
  const id=code(),prompts=shuffled.map(q=>({question:q.question,yearClues:q.yearClues||[]}));
@@ -104,7 +105,7 @@ async function create(form){
  const batch=writeBatch(db);const base=doc(db,'liveRooms',id);
  batch.set(base,{owner:uid,type,total:prompts.length,prompts,phase:'lobby',index:0,revealed:false,createdAt:serverTimestamp()});
  batch.set(doc(db,'liveRooms',id,'players',uid),{uid,name,score:0,submitted:-1,graded:{}});
- shuffled.forEach((q,i)=>batch.set(doc(db,'liveRooms',id,'keys',String(i)),{answer:q.answer,acceptedAnswers:q.acceptedAnswers||[],yearRange:q.yearRange||null,question:q.question}));
+ shuffled.forEach((q,i)=>batch.set(doc(db,'liveRooms',id,'keys',String(i)),{id:q.id||'',answer:q.answer,acceptedAnswers:q.acceptedAnswers||[],yearRange:q.yearRange||null,question:q.question,category:q.category||'',difficulty:q.difficulty||'medium'}));
  await batch.commit();listenRoom(id);
 }
 async function join(form){
@@ -209,6 +210,6 @@ root.addEventListener('submit',async e=>{
 });
 root.addEventListener('input',e=>{if(e.target.id==='live-answer')draft=e.target.value;});
 export function startLive(){
- onAuthStateChanged(auth,u=>{user=u;uid=u?.uid||null;if(mode==='landing'){render();const requested=new URL(location.href).searchParams.get('live');if(requested&&u){const inp=document.querySelector('#live-join [name=code]');if(inp)inp.value=requested;}}});
+ onAuthStateChanged(auth,u=>{user=u;uid=u?.uid||null;checkQuestionAdmin().then(ok=>{if(ok&&mode!=='landing')render();else if(ok&&mode==='landing'&&!document.activeElement?.matches('input,textarea,select'))render();});if(mode==='landing'){render();const requested=new URL(location.href).searchParams.get('live');if(requested&&u){const inp=document.querySelector('#live-join [name=code]');if(inp)inp.value=requested;}}});
  render();
 }
